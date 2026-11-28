@@ -32,6 +32,12 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   - `agent/estimates.md` lines must follow the DR-005 format.
 - **Eval case** `skills/core/ordnung-board/evals/batch-member-grows`: a batched dev task turns
   out to touch the production upgrade script. Written; not yet run.
+- **`gh-python`** (`personas/game-hosting/skills/gh-python/`), taking game-hosting to 0.3.0-draft:
+  the v1 persona's always-loaded `python.md`, condensed into a triggered skill — toolchain and lock
+  as reviewed supply-chain surface, src layout with env parsed once at the edge, strict typing,
+  safe-by-default APIs, secrets, container-runtime access behind one allowlisted module, pytest tiers
+  that need no Docker, the commit-blocking gate and its suppression debt. Closes the last
+  game-hosting module that was waiting on a Python panel in a field project (`docs/lineage.md`).
 
 ### Changed
 - game-hosting, advisory, iac and contract-authoring go to 0.2.0-draft, because the shared

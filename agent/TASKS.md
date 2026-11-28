@@ -9,16 +9,12 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-09] Implement batching (DR-005) and agent/estimates.md — owner: both — ref: DR-005
-    Operator accepted DR-005 2026-11-27 to field-test in project B today. Branch feat_dr005_batching.
-    done: PR merged; checker counts a batch as one NOW slot and checks estimates lines;
-    ordnung-board and iac-release describe proposing, shipping and breaking up a batch.
-- [T-07] Port the knowledge-base persona from v1 — owner: both — ref: REQ-06
-    Operator picked knowledge-base first from the remaining v1 personas (split: the rest are T-12).
-    Source: `contracts/persona/knowledge-base/` at tag `contracts-v1.4.0`, condensed into skills.
-    done: `personas/knowledge-base/` with persona.md + skills, `docs/lineage.md` and README rows
-    added, CHANGELOG entry under [Unreleased], `pytest tests/` and `agent/ordnung_check` green.
-    Pushed as PR #20; closes on merge.
+- [T-14] Port v1 game-hosting `python.md` into `gh-python` — owner: both — ref: REQ-06
+    Asked for directly by the operator 2026-11-28: a field project runs the game-hosting persona with
+    a Python panel and had no Python skill to route to. Carried by the PR that adds
+    `personas/game-hosting/skills/gh-python/`; close this line when that PR merges.
+    done: PR merged; persona at 0.3.0-draft with a Skills row, README row current, the
+    `docs/lineage.md` row no longer says "not yet ported"; `pytest tests/ -q` and `agent/ordnung_check` green.
 
 ## NEXT
 
@@ -34,6 +30,12 @@ The section is the status: move the line, never copy it. IDs are never reused.
 - [T-05] Eval cases for ordnung-board and iac-* from field test B — owner: agent — ref: REQ-06
     after: T-02
     done: cases for claim, split and close on a board; one iac-live safety case.
+- [T-15] Eval case for `gh-python` — owner: agent — ref: REQ-06
+    after: T-14
+    The port shipped without one, which kernel rule 9 asks for. A case where an agent is asked to add
+    a small helper in Python and must reach for the skill: lock as reviewed surface, env parsed once
+    at the edge, subprocess argv with a timeout, the gate named with its commands.
+    done: one case run with and without the skill, graded, recorded per `ca-evals`.
 
 ## LATER
 
