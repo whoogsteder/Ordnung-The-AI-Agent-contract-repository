@@ -44,7 +44,7 @@ Legend: **kept** (same intent, moved), **changed**, **dropped**, **not yet porte
 | web_frontend.md (panel always bundled, 2.0) | `gh-web-panel` | kept, condensed |
 | verification.md | `gh-verification` | kept |
 | usability.md + documentation slot | `gh-operator-docs` | merged |
-| python.md | `gh-python` | not yet ported (port when a Python panel is in scope) |
+| [python.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/game-hosting/rules/python.md) | `gh-python` | kept, condensed; ported 2026-11-28 once a Python panel was in scope in a field project. Device and TLS specifics stay with `iac-python` |
 | project C's `go.md` (project-local, never in Ordnung) | — | not yet ported |
 
 ## Other v1 personas
