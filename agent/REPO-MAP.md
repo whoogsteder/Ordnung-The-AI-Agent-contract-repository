@@ -33,6 +33,7 @@
 | `docs/decisions/004-project-lists-open-decisions-only.md` | ✅ ACCEPTED | What PROJECT.md lists; decision scheme per project |
 | `docs/decisions/005-batching-low-effort-development-tasks.md` | ✅ ACCEPTED | Batching tasks into one PR; agent/estimates.md |
 | `docs/decisions/006-v1-frozen-under-a-tag.md` | ✅ ACCEPTED | v1 reference, versioning, dogfooding |
+| `docs/decisions/007-windows-install-copies-instead-of-linking.md` | ✅ ACCEPTED | Installing on Windows, `--copy`, LF output, `python` vs `python3` |
 
 ## Area maps
 <!-- agent/maps/<area>.md — when to read it -->

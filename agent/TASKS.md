@@ -16,6 +16,13 @@ The section is the status: move the line, never copy it. IDs are never reused.
     done: the operator approves the proposal; README.md rewritten on `main`; `agent/ordnung_check`
     and `pytest tests/ -q` green.
 
+- [T-17] Windows support: its own installer that copies instead of symlinking — owner: both — ref: REQ-02
+    Operator's decision 2026-12-03: Windows is a supported target; the friendly fix is a separate
+    Windows script that copies the skills into `.claude/skills` rather than linking, redundancy
+    accepted. The POSIX installer keeps its symlink behaviour. Recorded as DR-007.
+    done: `tools/install.ps1` installs a persona on Windows without Developer Mode; a test in
+    `tests/test_tools.py` covers the copy path; README says how to run it; checker and pytest green.
+
 ## NEXT
 
 - [T-02] Eval iteration 2 for resume/checkpoint/delegate — owner: agent — ref: REQ-06
@@ -56,15 +63,5 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## WAITING
 
-- [T-17] Make the tooling's OS support match what the README says — owner: both — ref: REQ-02, Q-01
-    decision: Q-01 — is Windows a supported target, or is POSIX/WSL the documented requirement?
-    Today the installer cannot finish on a stock Windows box: `tools/install` always creates the
-    `.claude/skills -> .agents/skills` symlink (line 115) with no fallback and no way to skip it,
-    and `--link` only appends. The hook it writes is `#!/bin/sh` calling `python3`, which is not the
-    Windows command name. Either document the requirement or make it work; the README currently
-    says nothing about OS either way, which is how this stayed invisible.
-    done: the operator answers Q-01; then either the README states the requirement, or
-    `tools/install` succeeds on Windows without Developer Mode and `tests/test_tools.py` covers the
-    fallback.
 - [T-10] Release contracts-v2.0.0 (final) — owner: both — ref: DR-006
     waits: field feedback from A and B on the rc; personas to 1.0.0 at that point.
