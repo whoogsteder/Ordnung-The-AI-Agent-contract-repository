@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib.machinery
 import importlib.util
 import os
+import shutil
 import time
 from datetime import datetime
 from pathlib import Path
@@ -145,6 +146,61 @@ def test_install_never_overwrites_existing_agents_md(tmp_path):
     install_mod.install(tmp_path, "game-hosting", [], force=False)
     assert (tmp_path / "AGENTS.md").read_text() == "mine"
     assert (tmp_path / "AGENTS.md.ordnung-new").is_file()
+
+
+def test_copy_link_makes_a_real_directory_not_a_symlink(tmp_path):
+    """DR-007: the Windows path cannot create symlinks, so --copy duplicates the skill tree."""
+    install_mod.install(tmp_path, "iac", [".claude/skills"], force=False, copy=True)
+    link = tmp_path / ".claude/skills"
+    assert link.is_dir() and not link.is_symlink()
+    assert (link / "iac-terraform" / "SKILL.md").is_file()
+    assert (link / install_mod.COPY_MARKER).is_file()
+    src = (tmp_path / ".agents/skills/ordnung-resume/SKILL.md").read_text()
+    assert (link / "ordnung-resume/SKILL.md").read_text() == src
+    assert not (link / "ordnung-resume/evals").exists()
+
+
+def test_copy_link_replaces_only_its_own_copy(tmp_path):
+    """A hand-written `.claude/skills` is never destroyed: the installer skips it until it is gone."""
+    link = tmp_path / ".claude/skills"
+    (link / "mine").mkdir(parents=True)
+    (link / "mine/SKILL.md").write_text("hand-written, not ours\n")
+    for _ in range(2):
+        done = install_mod.install(tmp_path, "iac", [".claude/skills"], force=False, copy=True)
+        assert any("SKIPPED" in d for d in done)
+        assert (link / "mine/SKILL.md").is_file() and not (link / install_mod.COPY_MARKER).exists()
+    shutil.rmtree(link)
+    install_mod.install(tmp_path, "iac", [".claude/skills"], force=False, copy=True)
+    assert (link / install_mod.COPY_MARKER).is_file()
+
+
+def test_generated_files_are_written_with_lf(tmp_path):
+    """A CRLF shebang makes the pre-commit hook unrunnable under Git for Windows (DR-007)."""
+    install_mod.install(tmp_path, "iac", [".claude/skills"], force=False)
+    for rel in ("AGENTS.md", "CLAUDE.md", "agent/ordnung.toml"):
+        assert b"\r" not in (tmp_path / rel).read_bytes(), rel
+
+
+def test_py_cmd_is_the_interpreter_the_host_actually_has(monkeypatch):
+    monkeypatch.setattr(check_mod.sys, "platform", "win32")
+    assert check_mod.py_cmd() == "python"
+    monkeypatch.setattr(check_mod.sys, "platform", "linux")
+    assert check_mod.py_cmd() == "python3"
+
+
+def test_installed_hook_is_lf_and_names_the_host_interpreter(tmp_path, monkeypatch):
+    hooked(tmp_path, None)
+    monkeypatch.setattr(check_mod.sys, "platform", "win32")
+    assert check_mod.install_hook(tmp_path) == 0
+    raw = (tmp_path / ".git/hooks/pre-commit").read_bytes()
+    assert b"\r" not in raw
+    assert b"exec python agent/ordnung_check" in raw
+
+
+def test_windows_wrapper_delegates_with_copy():
+    """install.ps1 must stay a wrapper: one installer, not two that drift."""
+    text = (ZWEI / "tools/install.ps1").read_text()
+    assert "--copy" in text and '"install"' in text
 
 
 PERSONAS = sorted(p.parent.name for p in ZWEI.glob("personas/*/persona.md"))

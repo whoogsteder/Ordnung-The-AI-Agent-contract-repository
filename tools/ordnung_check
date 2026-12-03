@@ -83,12 +83,18 @@ def settings(root: Path) -> tuple[str, str]:
     return d.get("prefix", "DR"), d.get("dir", "docs/decisions")
 
 
+def py_cmd() -> str:
+    """The interpreter an agent can type on this host (DR-007). Stock CPython on Windows installs
+    `python`/`py`, not `python3`; POSIX distros usually ship `python3` only."""
+    return "python" if sys.platform.startswith("win") else "python3"
+
+
 def hook_text(root: Path) -> str:
     """The pre-commit hook: this check, then each [hook] run command; the first failure stops it."""
     run = [c for c in load_settings(root).get("hook", {}).get("run", []) if isinstance(c, str)]
     if not run:
-        return f"#!/bin/sh\n{HOOK_MARK}\nexec python3 agent/ordnung_check\n"
-    return "\n".join(["#!/bin/sh", HOOK_MARK, "set -e", "python3 agent/ordnung_check", *run]) + "\n"
+        return f"#!/bin/sh\n{HOOK_MARK}\nexec {py_cmd()} agent/ordnung_check\n"
+    return "\n".join(["#!/bin/sh", HOOK_MARK, "set -e", f"{py_cmd()} agent/ordnung_check", *run]) + "\n"
 
 
 def parse_board(text: str) -> dict[str, list[tuple[str, str]]]:
@@ -253,7 +259,7 @@ def check(root: Path, now: datetime | None = None) -> tuple[int, list[str]]:
     hook = root / ".git/hooks/pre-commit"
     if hook.is_file() and HOOK_MARK in (t := hook.read_text(encoding="utf-8")) and t != hook_text(root):
         out.append("pre-commit hook does not match agent/ordnung.toml [hook] run — "
-                   "rerun python3 agent/ordnung_check --install-hook")
+                   f"rerun {py_cmd()} agent/ordnung_check --install-hook")
 
     return (1 if out else 0), out
 
@@ -265,9 +271,9 @@ def install_hook(root: Path) -> int:
         return 1
     hook = hooks / "pre-commit"
     if hook.exists() and "ordnung_check" not in hook.read_text(encoding="utf-8"):
-        print(f"{hook} exists and is not ours — add 'python3 agent/ordnung_check' to it by hand")
+        print(f"{hook} exists and is not ours — add '{py_cmd()} agent/ordnung_check' to it by hand")
         return 1
-    hook.write_text(hook_text(root), encoding="utf-8")
+    hook.write_text(hook_text(root), encoding="utf-8", newline="\n")
     hook.chmod(0o755)
     print(f"installed {hook}")
     return 0

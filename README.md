@@ -42,6 +42,18 @@ Current release: `contracts-v2.0.0-rc.1` — a release candidate in field test. 
    tools/install /path/to/project --persona iac
    ```
 
+   On Windows, from PowerShell:
+
+   ```powershell
+   .\tools\install.ps1 C:\projects\myapp -Persona iac
+   ```
+
+   `install.ps1` is the same installer with `--copy`: the skills are **copied** into
+   `.claude/skills` instead of symlinked, because creating a symlink on Windows needs Developer Mode
+   or admin. The skills then exist twice — `.agents/skills/` is the one to edit, and the copy carries
+   a `.ordnung-copy` marker saying so. It needs Python 3.10+ on PATH (the checker needs it anyway)
+   and Git for Windows, which ships the `sh` that runs the pre-commit hook.
+
    It writes `AGENTS.md` (the kernel, rendered with that persona's lines), the pointer files
    (`CLAUDE.md`, `.github/copilot-instructions.md`), the core and persona skills under
    `.agents/skills/` with a `.claude/skills` symlink, `agent/ordnung_check`, and empty memory
@@ -143,6 +155,10 @@ Both checks must pass before a contract or tooling change is committed:
 python3 agent/ordnung_check                                        # size, schema, freshness, IDs
 uv run --with pytest --no-project python -m pytest tests/ -q       # checker and installer tests
 ```
+
+Where a command in this repository says `python3`, a Windows host normally wants `python` (or `py`).
+The pre-commit hook the checker installs already picks the right one for the machine it was written
+on.
 
 ## From Ordnung v1?
 

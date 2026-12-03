@@ -11,7 +11,7 @@
 | `personas/<p>/` | `persona.md` (frontmatter, kernel rules 9-12, skills rows, bootstrap questions) + `skills/`: game-hosting (`gh-*`), advisory (`adv-*`), iac (`iac-*`), knowledge-base (`kb-*`), contract-authoring (`ca-*`, this repo) |
 | `templates/agent/` | PROJECT, TASKS, STATUS, REPO-MAP, estimates templates copied into projects at bootstrap |
 | `img/` | `ordnung_logo.png`, the README banner (kept out of the contract itself) |
-| `tools/` | `ordnung_check` (the contract gate, stdlib) and `install` (puts a contract into a project; `--dev` for this repo) |
+| `tools/` | `ordnung_check` (the contract gate, stdlib), `install` (puts a contract into a project; `--dev` for this repo, `--copy` for Windows) and `install.ps1` (the Windows wrapper, DR-007) |
 | `tests/test_tools.py` | Tests for the checker, the installer and repo integrity (`uv run --with pytest --no-project python -m pytest tests/ -q`) |
 | `agent/` | This repo's memory: PROJECT, TASKS, STATUS, REPO-MAP; `ordnung.toml`; symlinks `ordnung_check`, `templates`, `persona.md` |
 | `docs/decisions/` | Decision records DR-NNN (`ordnung-ledger`) |

@@ -3,26 +3,27 @@
 ## HANDOFF
 task: T-17 — Windows support: its own installer that copies instead of symlinking
 status: IN_PROGRESS
-next_action: Integrate the two OS-assumption audits, then write `tools/install.ps1` with a copy-only skill install and a test in `tests/test_tools.py`.
-skills: [ordnung-checkpoint, ordnung-board, ordnung-ledger, ordnung-delegate, ca-skill-authoring]
+next_action: On the operator's go, push `docs_readme_introduction` and open the PR covering T-16 and T-17.
+skills: [ordnung-checkpoint, ordnung-board, ca-release, ca-skill-authoring]
 constraints:
-  - Windows support is copy-only, no symlinks, as its own script (DR-007); the POSIX installer keeps its symlink behaviour.
+  - Windows support is copy-only via install.ps1 (DR-007); the POSIX installer's symlink default is unchanged, so installed projects need no migration.
   - Public repository: no field-project names, hostnames or account names in anything committed (kernel rule 11).
-  - Push and PR need the operator's explicit go (kernel rule 7); T-16 is committed locally only.
-files: tools/install.ps1, tools/ordnung_check, tests/test_tools.py, README.md, CHANGELOG.md, docs/decisions/007-*.md
-evidence: `python3 agent/ordnung_check` → ok; `pytest tests/ -q` → 48 passed (branch docs_readme_introduction)
-last_update: 2026-12-03T20:37
+  - Push and PR need the operator's explicit go (kernel rule 7); three commits are local only.
+files: tools/install, tools/install.ps1, tools/ordnung_check, tests/test_tools.py, README.md, CHANGELOG.md
+evidence: `uv run --with pytest --no-project python -m pytest tests/ -q` → 54 passed; `python3 agent/ordnung_check` → ok (2026-12-03)
+last_update: 2026-12-03T20:44
 
 ## Plan
-- [x] T-16 README rewrite committed (2a68f95), push awaits the operator
-- [x] Operator decided: Windows is a target; separate script, copy `.claude/skills` instead of linking (DR-007)
-- [x] T-17 moved to NOW; the open question is closed
-- [ ] DR-007 written; REPO-MAP decision index row
-- [ ] Two audits integrated: which skill instructions assume POSIX (commands, paths, shell)
-- [ ] `tools/install.ps1` + test; README says how to run it
+- [x] T-16 README rewrite committed (2a68f95); DR-007 + REQ-08 recorded
+- [x] Both OS audits integrated; findings filed as T-18, T-19, T-20, T-21
+- [x] `tools/install --copy` (marker `.ordnung-copy`, never overwrites a foreign `.claude/skills`),
+  `tools/install.ps1` wrapper, LF on every generated file, hook calls `python` on Windows only
+- [x] 6 tests added (48 → 54); README Windows install + `python3` note; CHANGELOG entry
+- [ ] Push and PR on the operator's go
+- [ ] T-21 (the skill-side command sweep) awaits the operator's steer on kernel line cost
 
 ## Notes for the next action
-Two audit workers are running: core + contract-authoring skills, and the four shipped personas.
-Their reports are findings only, no edits. Promote a requirement to PROJECT.md, file work on the
-board; do not let the reports sit in STATUS. The POSIX installer's symlink default stays as it is —
-the Windows path is a separate script, redundancy accepted by the operator.
+`--dev` (this repo's own dogfood install) still symlinks, so a Windows contributor working *in this
+repository* needs Developer Mode; only the project-install path is symlink-free. The hook-comparison
+check compares against `hook_text()`, which is platform-dependent now — a hook installed on one OS and
+checked on another reports stale. That is intended and self-healing via `--install-hook`.

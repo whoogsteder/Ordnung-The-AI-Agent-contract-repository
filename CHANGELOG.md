@@ -38,6 +38,15 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   safe-by-default APIs, secrets, container-runtime access behind one allowlisted module, pytest tiers
   that need no Docker, the commit-blocking gate and its suppression debt. Closes the last
   game-hosting module that was waiting on a Python panel in a field project (`docs/lineage.md`).
+- **Windows install** (DR-007, REQ-08): `tools/install.ps1`, a PowerShell wrapper that runs
+  `tools/install --copy`, so `.claude/skills` is a copy of `.agents/skills` rather than a symlink —
+  creating a symlink on Windows needs Developer Mode or admin, which stopped a default install
+  partway. The copy carries a `.ordnung-copy` marker, and a `.claude/skills` that is not ours is
+  skipped rather than overwritten. Also fixed for Windows: generated files (`AGENTS.md`, the pointer
+  files, `agent/ordnung.toml`, the pre-commit hook) are written with LF, because `Path.write_text`
+  would otherwise give the hook a CRLF shebang Git for Windows cannot exec, and the hook now calls
+  `python` on Windows instead of `python3`. The POSIX installer's default is unchanged — symlink,
+  same hook text as before — so installed projects need no migration.
 
 ### Changed
 - **README.md** rewritten as an introduction to the project rather than a 2.0 migration note: what a
