@@ -12,7 +12,7 @@ constraints:
 files: README.md, img/ordnung_logo.png, CHANGELOG.md, agent/REPO-MAP.md
 evidence: `python3 agent/ordnung_check` → ok; `pytest tests/ -q` → 48 passed; every relative README
 link resolves (checked 2026-12-03)
-last_update: 2026-12-03T19:57
+last_update: 2026-12-03T20:15
 
 ## Plan
 - [x] T-14 archived (PR #22 merged 2026-11-29); T-16 claimed into NOW
@@ -23,6 +23,8 @@ last_update: 2026-12-03T19:57
   invitation, self-hosting, both checks, v1 demoted to one section, where to read more
 - [x] `img/ordnung_logo.png` restored from the v1 tag; REPO-MAP rows (img/, knowledge-base, README);
   CHANGELOG [Unreleased] Changed entry
+- [x] Checked the OS question the operator raised: no README (v1 or 2.x) ever claimed Windows or
+  Linux support; filed as Q-01 + T-17 rather than silently adding a prerequisites line
 - [ ] Push and PR on the operator's go
 
 ## Notes for the next action
@@ -30,3 +32,5 @@ The persona table deliberately has no version column: `personas/<p>/persona.md` 
 version is written, because the old table drifted (it said game-hosting 0.1.0-draft against 0.3.0-draft).
 The harness list in the agent-agnostic paragraph is desk research only — T-03 still has to fill the
 Tested column in `docs/harness-matrix.md`, so the README hedges it rather than claiming it works.
+If Q-01 comes back as "document POSIX/WSL", the README gets a prerequisites line in Getting started;
+do not write one before the operator answers.

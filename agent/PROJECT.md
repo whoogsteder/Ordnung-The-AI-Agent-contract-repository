@@ -21,7 +21,10 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 
 ## Waiting on the user
 <!-- Q-NN: the question — options — blocking what — since YYYY-MM-DD -->
-- none
+- Q-01: Is Windows a supported target for the tooling (`tools/install`, the hook)? — (a) document
+  POSIX/WSL as the requirement and say so in the README; (b) make the installer Windows-safe
+  (symlink fallback, `python` vs `python3`) and support it; (c) both, in that order — blocks T-17,
+  and any OS statement in the README — since 2026-12-03
 
 ## Tracks
 <!-- name — state — tasks — detail -->

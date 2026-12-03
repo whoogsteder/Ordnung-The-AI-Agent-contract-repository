@@ -56,5 +56,15 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## WAITING
 
+- [T-17] Make the tooling's OS support match what the README says — owner: both — ref: REQ-02, Q-01
+    decision: Q-01 — is Windows a supported target, or is POSIX/WSL the documented requirement?
+    Today the installer cannot finish on a stock Windows box: `tools/install` always creates the
+    `.claude/skills -> .agents/skills` symlink (line 115) with no fallback and no way to skip it,
+    and `--link` only appends. The hook it writes is `#!/bin/sh` calling `python3`, which is not the
+    Windows command name. Either document the requirement or make it work; the README currently
+    says nothing about OS either way, which is how this stayed invisible.
+    done: the operator answers Q-01; then either the README states the requirement, or
+    `tools/install` succeeds on Windows without Developer Mode and `tests/test_tools.py` covers the
+    fallback.
 - [T-10] Release contracts-v2.0.0 (final) — owner: both — ref: DR-006
     waits: field feedback from A and B on the rc; personas to 1.0.0 at that point.
