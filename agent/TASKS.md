@@ -9,12 +9,12 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-14] Port v1 game-hosting `python.md` into `gh-python` — owner: both — ref: REQ-06
-    Asked for directly by the operator 2026-11-28: a field project runs the game-hosting persona with
-    a Python panel and had no Python skill to route to. Carried by the PR that adds
-    `personas/game-hosting/skills/gh-python/`; close this line when that PR merges.
-    done: PR merged; persona at 0.3.0-draft with a Skills row, README row current, the
-    `docs/lineage.md` row no longer says "not yet ported"; `pytest tests/ -q` and `agent/ordnung_check` green.
+- [T-16] Rewrite README.md as an introduction, not a release note — owner: both — ref: DR-006
+    The 2.0 rewrite made the README speak to someone who already knows v1 (status line, "Looking for
+    v1?", lineage links). The pre-2.x README opened by saying what the project is and who it is for.
+    Restore that reader; move the migration material to the docs that already hold it.
+    done: the operator approves the proposal; README.md rewritten on `main`; `agent/ordnung_check`
+    and `pytest tests/ -q` green.
 
 ## NEXT
 

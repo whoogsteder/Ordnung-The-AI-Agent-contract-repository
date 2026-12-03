@@ -12,3 +12,6 @@ asks; scripts may grep it for IDs.
 - 2026-11-28 · [T-07] Port the knowledge-base persona from v1: PR #20 merged 2026-11-27
   (merge 398dd8d) — `personas/knowledge-base/` with persona.md and nine `kb-*` skills, lineage rows
   with v1 tag links, README row and CHANGELOG entry. Eval cases remain T-13.
+- 2026-12-03 · [T-14] Port v1 game-hosting `python.md` into `gh-python`: PR #22 merged 2026-11-29
+  (merge a39db61) — `personas/game-hosting/skills/gh-python/`, persona 0.3.0-draft, lineage row and
+  README row current. Eval case remains T-15.
