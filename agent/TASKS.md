@@ -22,6 +22,9 @@ The section is the status: move the line, never copy it. IDs are never reused.
     accepted. The POSIX installer keeps its symlink behaviour. Recorded as DR-007.
     done: `tools/install.ps1` installs a persona on Windows without Developer Mode; a test in
     `tests/test_tools.py` covers the copy path; README says how to run it; checker and pytest green.
+    Not closeable from Linux: the copy path and the LF hook are derived from documented stdlib
+    behaviour, not run on Windows. Needs one operator smoke test — `.\tools\install.ps1 <proj>
+    -Persona iac`, then `git commit` in that project to prove the hook fires.
 
 ## NEXT
 
