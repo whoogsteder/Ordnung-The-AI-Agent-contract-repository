@@ -40,6 +40,12 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   game-hosting module that was waiting on a Python panel in a field project (`docs/lineage.md`).
 
 ### Changed
+- **README.md** rewritten as an introduction to the project rather than a 2.0 migration note: what a
+  contract is and what it does for a first-time reader, getting started in three steps, personas by
+  role and skill coverage (their versions now live only in `persona.md`, not in a stale table), the
+  layer model and the session loop, and an invitation to author a persona. The v1 pointer is one
+  section at the bottom instead of the second thing a stranger reads. `img/ordnung_logo.png` restored
+  from tag `contracts-v1.4.0`.
 - game-hosting, advisory, iac and contract-authoring go to 0.2.0-draft, because the shared
   `ordnung-board` changed.
 - **Migration** for installed projects: re-run `tools/install <project> --persona <p>`. The

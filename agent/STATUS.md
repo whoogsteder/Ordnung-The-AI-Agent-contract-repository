@@ -1,25 +1,32 @@
 # STATUS — the task in hand (≤ 40 lines; strategic facts go to PROJECT.md)
 
 ## HANDOFF
-task: T-14 — port v1 game-hosting `python.md` into `gh-python`
+task: T-16 — Rewrite README.md as an introduction, not a release note
 status: IN_PROGRESS
-next_action: Merge the `gh-python` PR on the operator's go and archive T-14
-skills: [ordnung-checkpoint, ordnung-board, ca-skill-authoring, ca-release]
+next_action: On the operator's go, push the branch and open the PR; archive T-16 when it merges.
+skills: [ordnung-checkpoint, ordnung-board, ca-release]
 constraints:
-  - Public repository: no field-project names, hostnames or account names in anything committed (kernel rule 11)
-  - Link v1 material by tag URL at `contracts-v1.4.0`, never by branch (DR-006)
-  - Kernel rule 9 wants an eval case per behaviour change; this port ships without one, filed as T-15, and the PR says so plainly
-files: personas/game-hosting/skills/gh-python/SKILL.md, personas/game-hosting/persona.md, docs/lineage.md, README.md, CHANGELOG.md
-evidence: `uv run --with pytest --no-project python -m pytest tests/ -q` → 48 passed; `python3 agent/ordnung_check` → ok (2026-11-28T21:35)
-last_update: 2026-11-28T21:35
+  - Public repository: no field-project names, hostnames or account names in anything committed (kernel rule 11).
+  - Link v1 material by tag URL at `contracts-v1.4.0`, never by branch (DR-006).
+  - Push and PR need the operator's explicit go (kernel rule 7); the rewrite is committed locally only.
+files: README.md, img/ordnung_logo.png, CHANGELOG.md, agent/REPO-MAP.md
+evidence: `python3 agent/ordnung_check` → ok; `pytest tests/ -q` → 48 passed; every relative README
+link resolves (checked 2026-12-03)
+last_update: 2026-12-03T19:57
 
 ## Plan
-- [x] T-07 and T-09 archived — PRs #20 and #21 merged 2026-11-27 but their board lines were left open on main
-- [x] `gh-python` written from the v1 module; persona 0.3.0-draft, lineage row flipped, README row current, CHANGELOG entry
-- [x] T-14 claimed into NOW, the missing eval case filed as T-15
-- [ ] PR opened, merged on the operator's go, T-14 archived
+- [x] T-14 archived (PR #22 merged 2026-11-29); T-16 claimed into NOW
+- [x] Current README (74 lines) compared with `contracts-v1.4.0:README.md` (186 lines); proposal sent
+- [x] Operator approved 1–11, the logo and pointing at the `ca-*` skills instead of CONTRIBUTING.md
+- [x] README rewritten (162 lines): hook, what a contract is, agent-agnostic, getting started,
+  persona table by role and coverage, layer model + loop (mermaid and plain text), authoring
+  invitation, self-hosting, both checks, v1 demoted to one section, where to read more
+- [x] `img/ordnung_logo.png` restored from the v1 tag; REPO-MAP rows (img/, knowledge-base, README);
+  CHANGELOG [Unreleased] Changed entry
+- [ ] Push and PR on the operator's go
 
 ## Notes for the next action
-This file held two stacked HANDOFF blocks (T-09 and T-07), which put it over its 40-line cap and made
-`agent/ordnung_check` fail on main. Both describe merged work, now archived, so the file is back to one
-HANDOFF. The unrun eval case `batch-member-grows` from T-09 is still T-05's to run.
+The persona table deliberately has no version column: `personas/<p>/persona.md` is the only place a
+version is written, because the old table drifted (it said game-hosting 0.1.0-draft against 0.3.0-draft).
+The harness list in the agent-agnostic paragraph is desk research only — T-03 still has to fill the
+Tested column in `docs/harness-matrix.md`, so the README hedges it rather than claiming it works.

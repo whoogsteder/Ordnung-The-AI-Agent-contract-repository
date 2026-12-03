@@ -8,8 +8,9 @@
 | `.agents/skills/` | Symlinks (dev install) to `skills/core/*` and `personas/contract-authoring/skills/*`; `.claude/skills` links here |
 | `kernel/` | `AGENTS.md.tmpl` (the kernel every project gets) and `licenses/` (offered at bootstrap) |
 | `skills/core/<name>/` | Core skills shipped to every project: resume, checkpoint, board, ledger, delegate, bootstrap; `evals/<case>/` per skill |
-| `personas/<p>/` | `persona.md` (frontmatter, kernel rules 9-12, skills rows, bootstrap questions) + `skills/`: game-hosting (`gh-*`), advisory (`adv-*`), iac (`iac-*`), contract-authoring (`ca-*`, this repo) |
-| `templates/agent/` | PROJECT, TASKS, STATUS, REPO-MAP templates copied into projects at bootstrap |
+| `personas/<p>/` | `persona.md` (frontmatter, kernel rules 9-12, skills rows, bootstrap questions) + `skills/`: game-hosting (`gh-*`), advisory (`adv-*`), iac (`iac-*`), knowledge-base (`kb-*`), contract-authoring (`ca-*`, this repo) |
+| `templates/agent/` | PROJECT, TASKS, STATUS, REPO-MAP, estimates templates copied into projects at bootstrap |
+| `img/` | `ordnung_logo.png`, the README banner (kept out of the contract itself) |
 | `tools/` | `ordnung_check` (the contract gate, stdlib) and `install` (puts a contract into a project; `--dev` for this repo) |
 | `tests/test_tools.py` | Tests for the checker, the installer and repo integrity (`uv run --with pytest --no-project python -m pytest tests/ -q`) |
 | `agent/` | This repo's memory: PROJECT, TASKS, STATUS, REPO-MAP; `ordnung.toml`; symlinks `ordnung_check`, `templates`, `persona.md` |
@@ -20,7 +21,7 @@
 <!-- path — one line — ✅ IMPLEMENTED | 🟡 PARTIAL | 📋 PLANNED | 🗄️ ARCHIVED -->
 | Document | Status | Read when |
 |---|---|---|
-| `README.md` | ✅ | Landing page: what Zwei is, install, personas |
+| `README.md` | ✅ | Landing page: what Ordnung-Zwei is, getting started, personas, how the loop works |
 | `CHANGELOG.md` | ✅ | Releasing; what changed since v1 (v1 history below the 2.0 entries) |
 | `docs/design.md` | 🟡 PARTIAL — the design as drafted 2026-11-25; DR-001..006 supersede where they differ | Questions about why the contract is shaped this way |
 | `docs/harness-matrix.md` | 🟡 PARTIAL — desk research, Tested column empty | Any claim about how a harness loads skills (kernel rule 10) |
