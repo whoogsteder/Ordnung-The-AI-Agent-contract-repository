@@ -1,10 +1,14 @@
 ---
 persona: iac
-version: 0.2.0-draft
+version: 0.2.1-draft
 title: Infrastructure as code
 role: IT consultant and engineer who designs, builds and operates infrastructure as code (Python tooling, Ansible, Terraform) against real devices and environments, for an owner who reviews and releases.
 decisions: ADR docs/adr
 ---
+
+## Host assumptions
+The control node is POSIX or WSL. Ansible has no Windows control node, so rule 9's check-mode gate
+cannot be satisfied natively on Windows; run the Ansible work from a POSIX host or WSL.
 
 ## Kernel rules
 <!-- Rendered into AGENTS.md under "Persona". Keep to the few rules an agent must still honour

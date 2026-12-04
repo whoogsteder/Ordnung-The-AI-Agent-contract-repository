@@ -34,6 +34,7 @@
 | `docs/decisions/005-batching-low-effort-development-tasks.md` | ✅ ACCEPTED | Batching tasks into one PR; agent/estimates.md |
 | `docs/decisions/006-v1-frozen-under-a-tag.md` | ✅ ACCEPTED | v1 reference, versioning, dogfooding |
 | `docs/decisions/007-windows-install-copies-instead-of-linking.md` | ✅ ACCEPTED | Installing on Windows, `--copy`, LF output, `python` vs `python3` |
+| `docs/decisions/008-commands-assume-a-posix-shell.md` | ✅ ACCEPTED | The kernel's shell assumption, iac control node, why no per-command sweep |
 
 ## Area maps
 <!-- agent/maps/<area>.md — when to read it -->

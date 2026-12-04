@@ -70,7 +70,8 @@ A label never authorises sending. Sending or uploading happens only on the user'
 - Keep one source, Markdown by default, and one recorded export recipe per target. For example:
   `pandoc doc.md -o doc.docx --reference-doc templates/reference.docx --toc`
   Give the install command if a tool is missing.
-- **Round-trip every export.** Extract the text (`pandoc out.docx -t plain`, or `pdftotext`), then
+- **Round-trip every export.** Extract the text with whatever extractor the host has — `pandoc
+  out.docx -t plain`, or for PDF `pdftotext`, `pandoc`, or a Python library — then
   confirm that the headings, tables, figures and classification footer survived. Report the command
   and its result.
 - Never fake an export, and never ship a file whose extension doesn't match its content.

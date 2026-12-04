@@ -15,3 +15,12 @@ asks; scripts may grep it for IDs.
 - 2026-12-03 · [T-14] Port v1 game-hosting `python.md` into `gh-python`: PR #22 merged 2026-11-29
   (merge a39db61) — `personas/game-hosting/skills/gh-python/`, persona 0.3.0-draft, lineage row and
   README row current. Eval case remains T-15.
+- 2026-12-04 · [T-19] Decide the iac persona's stance on a Windows control node: operator picked (a) —
+  `personas/iac/persona.md` gained a *Host assumptions* section (POSIX or WSL control node, because
+  Ansible has none on Windows). Applied under T-17, DR-008.
+- 2026-12-04 · [T-20] Decide the PDF round-trip tool in `adv-review`: operator picked (b) — the rule
+  names the action and lists `pandoc`, `pdftotext` or a Python library as the host allows.
+  Applied under T-17.
+- 2026-12-04 · [T-21] Make the contract's own commands runnable on a Windows host: scrapped — the
+  operator chose to state the assumption once in the kernel (DR-008) rather than pay a line per
+  command in every project; the kernel line ships under T-17.

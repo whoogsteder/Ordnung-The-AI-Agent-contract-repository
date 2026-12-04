@@ -49,6 +49,14 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   same hook text as before — so installed projects need no migration.
 
 ### Changed
+- **The kernel states its shell assumption** (DR-008, REQ-09): one line saying the commands the
+  contract names assume a POSIX shell, and that on Windows they run in Git Bash or WSL, or with
+  `python` where they say `python3`. Chosen over rewriting every `python3`, `date +%FT%R` and
+  `grep … | sort -V | tail -1` in the core skills, which would cost a line per command in every
+  project. `AGENTS.md` is re-rendered; the template is 46 lines against its 80-line cap.
+  The iac persona gained a *Host assumptions* section (POSIX or WSL control node: Ansible has none on
+  Windows), and `adv-review` names the round-trip action instead of `pdftotext`. All five personas
+  bump PATCH, because the kernel is shared material.
 - **README.md** rewritten as an introduction to the project rather than a 2.0 migration note: what a
   contract is and what it does for a first-time reader, getting started in three steps, personas by
   role and skill coverage (their versions now live only in `persona.md`, not in a stale table), the

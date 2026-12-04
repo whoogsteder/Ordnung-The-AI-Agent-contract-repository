@@ -20,6 +20,9 @@ The section is the status: move the line, never copy it. IDs are never reused.
     Operator's decision 2026-12-03: Windows is a supported target; the friendly fix is a separate
     Windows script that copies the skills into `.claude/skills` rather than linking, redundancy
     accepted. The POSIX installer keeps its symlink behaviour. Recorded as DR-007.
+    Grew on 2026-12-04 to carry the operator's three follow-up decisions from the OS audit (DR-008):
+    the kernel's POSIX-shell line, the iac control-node note, and naming the extractor rather than
+    `pdftotext` in `adv-review`. T-19, T-20 and T-21 closed into this line.
     done: `tools/install.ps1` installs a persona on Windows without Developer Mode; a test in
     `tests/test_tools.py` covers the copy path; README says how to run it; checker and pytest green.
     Not closeable from Linux: the copy path and the LF hook are derived from documented stdlib
@@ -28,16 +31,6 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NEXT
 
-- [T-21] Make the contract's own commands runnable on a Windows host — owner: both — ref: REQ-02, DR-007
-    The audit of the shipped contract found the instructions themselves are POSIX-shaped, so on
-    Windows an agent following them literally fails at the first step of every skill:
-    `kernel/AGENTS.md.tmpl:44`, `ordnung-resume:15`, `ordnung-checkpoint:41` (`date +%FT%R`) and
-    `:60`, `ordnung-board:122` (`grep … | sort -V | tail -1`), `ordnung-bootstrap:21` (brace
-    expansion), `:28` and `:31`, `ca-skill-authoring:35`, `ca-evals:18` (`place-files.sh`),
-    `ca-release:29`, `docs/harness-matrix.md:58` (`/tmp`). Mostly `python3` → a form that names
-    both, but the kernel has a line budget and every "or on Windows" costs context in every project.
-    done: each line above is OS-neutral, has a Windows form beside it, or is exempted with a reason;
-    `pytest tests/ -q` and `agent/ordnung_check` green; kernel still within its 80-line cap.
 - [T-18] Fix the phantom "kernel rule 13" citation in `kb-corpus` — owner: agent — ref: REQ-06
     `personas/knowledge-base/skills/kb-corpus/SKILL.md:43` cites kernel rule 13; the knowledge-base
     persona defines 9-12 only, so the rule it leans on for "drop the old index" does not exist.
@@ -82,15 +75,5 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## WAITING
 
-- [T-19] Decide the iac persona's stance on a Windows control node — owner: both — ref: REQ-02
-    decision: Ansible has no native Windows control node, so `iac-ansible`'s `--check` gate and
-    persona rule 9's "check mode passes" cannot be satisfied on Windows at all. Pick: (a) state in
-    `personas/iac/persona.md` that the persona presumes a POSIX or WSL control node; (b) add a
-    Windows/WSL note to `iac-ansible`; (c) leave it and let the field test hit it.
-- [T-20] Decide the PDF round-trip tool in `adv-review` — owner: both — ref: REQ-02
-    decision: `adv-review/SKILL.md:73` names `pdftotext`, which is not on a stock Windows host
-    (line 72 already says to give the install command for a missing tool). Pick: (a) keep it and let
-    that rule cover it; (b) name the action ("extract the text with any PDF extractor") and let the
-    agent choose per platform; (c) name a cross-platform tool already in the project's dependencies.
 - [T-10] Release contracts-v2.0.0 (final) — owner: both — ref: DR-006
     waits: field feedback from A and B on the rc; personas to 1.0.0 at that point.

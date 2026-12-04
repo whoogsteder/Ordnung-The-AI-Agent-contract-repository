@@ -52,3 +52,5 @@ If your harness does not load skills by itself, read `.agents/skills/<name>/SKIL
 
 ## Gate
 `python3 agent/ordnung_check` passes before every commit (the pre-commit hook runs it).
+Commands this contract names assume a POSIX shell: on Windows run them in Git Bash or WSL, or use
+`python` where they say `python3`.

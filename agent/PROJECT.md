@@ -15,6 +15,7 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 - REQ-06: Create and change skills with the skill-creator workflow (draft, evals, iterate) — operator, 2026-11-25 — active
 - REQ-07: Field tests run on self-hosted models too (Qwen3.8-flash via OpenCode); keep context cost low — operator, 2026-11-26 — active
 - REQ-08: The tooling installs and runs on Windows as well as Linux/macOS, without Developer Mode or admin — operator, 2026-12-03 (DR-007) — active
+- REQ-09: The contract states its host assumptions instead of paying context for every alternative — operator, 2026-12-04 (DR-008) — active
 
 ## Decisions
 <!-- Open decisions only (DR-NNN in docs/decisions/, DR-004). Accepted ones: REPO-MAP index. -->
