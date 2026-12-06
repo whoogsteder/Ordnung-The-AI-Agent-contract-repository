@@ -33,7 +33,7 @@ def handoff(**over: str) -> str:
         "task": "T-1 add backup cron",
         "status": "IN_PROGRESS",
         "next_action": "Run docker compose config in the throwaway dir.",
-        "skills": "[ordnung-checkpoint, gh-compose]",
+        "skills": "[ordnung-checkpoint, ord-gh-compose]",
         "constraints": "\n  - do not touch live saves",
         "files": "docker-compose.yml",
         "evidence": "none",
@@ -123,7 +123,7 @@ def test_cited_ids_must_resolve(tmp_path):
 
 
 def test_checkpoint_skill_must_be_listed(tmp_path):
-    code, out = run(make(tmp_path, handoff(skills="[gh-compose]"), project()))
+    code, out = run(make(tmp_path, handoff(skills="[ord-gh-compose]"), project()))
     assert code == 1 and any("ordnung-checkpoint" in o for o in out)
 
 
@@ -132,10 +132,10 @@ def test_install_renders_kernel_and_skills(tmp_path):
     agents = (tmp_path / "AGENTS.md").read_text()
     assert "{{" not in agents
     assert "Save data is the user's crown jewel" in agents
-    assert "| `gh-compose` |" in agents and "| `ordnung-resume` |" in agents
+    assert "| `ord-gh-compose` |" in agents and "| `ordnung-resume` |" in agents
     assert len(agents.splitlines()) <= check_mod.CAPS["AGENTS.md"]
     names = {p.name for p in (tmp_path / ".agents/skills").iterdir()}
-    assert {"ordnung-resume", "ordnung-checkpoint", "gh-compose"} <= names
+    assert {"ordnung-resume", "ordnung-checkpoint", "ord-gh-compose"} <= names
     assert (tmp_path / ".claude/skills/ordnung-resume/SKILL.md").is_file()
     assert not (tmp_path / ".agents/skills/ordnung-resume/evals").exists()
     assert (tmp_path / "licenses").is_dir()
@@ -153,7 +153,7 @@ def test_copy_link_makes_a_real_directory_not_a_symlink(tmp_path):
     install_mod.install(tmp_path, "iac", [".claude/skills"], force=False, copy=True)
     link = tmp_path / ".claude/skills"
     assert link.is_dir() and not link.is_symlink()
-    assert (link / "iac-terraform" / "SKILL.md").is_file()
+    assert (link / "ord-iac-terraform" / "SKILL.md").is_file()
     assert (link / install_mod.COPY_MARKER).is_file()
     src = (tmp_path / ".agents/skills/ordnung-resume/SKILL.md").read_text()
     assert (link / "ordnung-resume/SKILL.md").read_text() == src
@@ -213,6 +213,7 @@ def test_every_skill_listed_in_kernel_exists(persona):
     text = (REPO_ROOT / "personas" / persona / "persona.md").read_text()
     listed = set(re.findall(r"^\| `([a-z-]+)` \|", tmpl + text, re.M))
     shipped = {p.parent.name for p in [*REPO_ROOT.glob("skills/core/*/SKILL.md"),
+                                       *REPO_ROOT.glob("skills/generic/*/SKILL.md"),
                                        *REPO_ROOT.glob(f"personas/{persona}/skills/*/SKILL.md")]}
     assert listed == shipped
 
@@ -357,6 +358,7 @@ def test_root_agents_md_is_the_rendered_kernel():
 def test_dev_install_links_every_shipped_skill():
     skills = REPO_ROOT / ".agents/skills"
     expected = {p.parent.name for p in [*REPO_ROOT.glob("skills/core/*/SKILL.md"),
+                                        *REPO_ROOT.glob("skills/generic/*/SKILL.md"),
                                         *REPO_ROOT.glob("personas/contract-authoring/skills/*/SKILL.md")]}
     assert {p.name for p in skills.iterdir()} == expected
     assert all((skills / n).is_symlink() for n in expected)

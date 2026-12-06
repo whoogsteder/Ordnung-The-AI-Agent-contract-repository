@@ -134,9 +134,9 @@ agent honest. The hard parts ship with the repo — the kernel, the six core ski
 installer, the memory templates — so you bring the specialist flavour and nothing else.
 
 Authoring is itself a persona here: start with
-[`ca-skill-authoring`](personas/contract-authoring/skills/ca-skill-authoring/SKILL.md) (how a
+[`ord-ca-skill-authoring`](personas/contract-authoring/skills/ord-ca-skill-authoring/SKILL.md) (how a
 `SKILL.md` and a `persona.md` are built, and what makes a description route well), continue with
-[`ca-evals`](personas/contract-authoring/skills/ca-evals/SKILL.md) (proving a skill does something
+[`ord-ca-evals`](personas/contract-authoring/skills/ord-ca-evals/SKILL.md) (proving a skill does something
 with and without-skill runs, not by argument), and read
 [docs/decisions/](docs/decisions/) for why the contract is shaped as it is. A persona is not
 finished until an eval case says so — that rule applies to contributions too.

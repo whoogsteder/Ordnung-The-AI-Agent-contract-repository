@@ -29,7 +29,7 @@ The section is the status: move the line, never copy it. IDs are never reused.
     done: one case per adv skill, run with and without the skill.
 - [T-05] Eval cases for ordnung-board and iac-* from field test B — owner: agent — ref: REQ-06
     after: T-02
-    done: cases for claim, split and close on a board; one iac-live safety case.
+    done: cases for claim, split and close on a board; one ord-iac-live safety case.
 
 ## LATER
 
@@ -40,7 +40,7 @@ The section is the status: move the line, never copy it. IDs are never reused.
     knowledge-base was split out as T-07 and ported first.
 - [T-13] Eval cases for the kb-* persona skills — owner: agent — ref: REQ-06
     after: T-07
-    One case per kb skill, run with and without the skill; the kb-retrieval case must fail a
+    One case per kb skill, run with and without the skill; the ord-kb-retrieval case must fail a
     baseline that treats an endpoint answering 200 as proof of quality.
     done: one case per kb skill with a discriminating assertion, graded into grading.json.
 - [T-08] Description optimisation for the core skills (skill-creator) — owner: agent
@@ -54,7 +54,7 @@ The section is the status: move the line, never copy it. IDs are never reused.
     plainly in the T-24 PR). One case each, run with and without the skill: the python case must
     catch a baseline that shells out, unpickles or skips the lock; the grilling case must catch a
     baseline that drafts without a confirmed brief.
-    done: one case per skill with a discriminating assertion, graded into grading.json per `ca-evals`.
+    done: one case per skill with a discriminating assertion, graded into grading.json per `ord-ca-evals`.
 
 ## WAITING
 

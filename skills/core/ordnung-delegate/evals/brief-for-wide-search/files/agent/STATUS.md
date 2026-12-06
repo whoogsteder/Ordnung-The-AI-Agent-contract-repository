@@ -4,7 +4,7 @@
 task: T-10 remove hard-coded ports
 status: IN_PROGRESS
 next_action: Delegate the search for hard-coded port numbers to a worker.
-skills: [ordnung-checkpoint, gh-compose]
+skills: [ordnung-checkpoint, ord-gh-compose]
 constraints:
   - ports come from the env file only
 files: none

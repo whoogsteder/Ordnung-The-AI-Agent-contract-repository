@@ -119,7 +119,8 @@ def install(target: Path, persona: str, links: list[str], force: bool, dev: bool
 
     skills = target / ".agents/skills"
     skills.mkdir(parents=True, exist_ok=True)
-    for src in [*(REPO_ROOT / "skills/core").iterdir(), *(REPO_ROOT / "personas" / persona / "skills").iterdir()]:
+    for src in [*(REPO_ROOT / "skills/core").iterdir(), *(REPO_ROOT / "skills/generic").iterdir(),
+                *(REPO_ROOT / "personas" / persona / "skills").iterdir()]:
         if (src / "SKILL.md").is_file():
             place(src, skills / src.name, dev)
             done.append(f".agents/skills/{src.name}")

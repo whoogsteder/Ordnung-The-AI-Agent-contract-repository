@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). A release of the
 contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidates are
 `contracts-vX.Y.Z-rc.N`. From 2.0.0 each persona carries its own `version` in
-`personas/<p>/persona.md` (`ca-release`). Entries for 1.x describe the v1 layout
+`personas/<p>/persona.md` (`ord-ca-release`). Entries for 1.x describe the v1 layout
 (`contracts/persona/*`), browsable at tag `contracts-v1.4.0`.
 
 ## [Unreleased]
@@ -22,7 +22,7 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   - A task that proves bigger than predicted stops, leaves the batch, goes back to NEXT, and is
     logged in **`agent/estimates.md`**, which uses a fixed one-line format and has a new
     template, `templates/agent/estimates.md`.
-  - Where this lives: `ordnung-board` (Batches), `iac-release` (what may share a PR: never ops
+  - Where this lives: `ordnung-board` (Batches), `ord-iac-release` (what may share a PR: never ops
     work or live systems except dev/test hosts and, on the operator's word, acceptance; never
     production) and iac kernel rule 12.
 - **`ordnung_check`:**
@@ -32,12 +32,12 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   - `agent/estimates.md` lines must follow the DR-005 format.
 - **Eval case** `skills/core/ordnung-board/evals/batch-member-grows`: a batched dev task turns
   out to touch the production upgrade script. Written; not yet run.
-- **`gh-python`** (`personas/game-hosting/skills/gh-python/`), taking game-hosting to 0.3.0-draft:
-  the v1 persona's always-loaded `python.md`, condensed into a triggered skill — toolchain and lock
-  as reviewed supply-chain surface, src layout with env parsed once at the edge, strict typing,
-  safe-by-default APIs, secrets, container-runtime access behind one allowlisted module, pytest tiers
-  that need no Docker, the commit-blocking gate and its suppression debt. Closes the last
-  game-hosting module that was waiting on a Python panel in a field project (`docs/lineage.md`).
+- **`ordnung-python`** (`skills/generic/`): one Python skill for every project, merging the three
+  persona-specific `*-python` skills (DR-010) — toolchain and lock as reviewed supply-chain surface,
+  src/scripts/tests layout with env parsed once at the edge, strict typing with validated models at
+  the edge, safe-by-default APIs, secrets, reproducible derivatives, serving and privileged access
+  behind one allowlisted module, pytest tiers that need no Docker, the commit-blocking gate and its
+  suppression debt, and paired docs. No eval case covers it yet (T-25).
 - **Windows install** (DR-007, REQ-08): `tools/install.ps1`, a PowerShell wrapper that runs
   `tools/install --copy`, so `.claude/skills` is a copy of `.agents/skills` rather than a symlink —
   creating a symlink on Windows needs Developer Mode or admin, which stopped a default install
@@ -55,7 +55,7 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   `grep … | sort -V | tail -1` in the core skills, which would cost a line per command in every
   project. `AGENTS.md` is re-rendered; the template is 46 lines against its 80-line cap.
   The iac persona gained a *Host assumptions* section (POSIX or WSL control node: Ansible has none on
-  Windows), and `adv-review` names the round-trip action instead of `pdftotext`. All five personas
+  Windows), and `ord-adv-review` names the round-trip action instead of `pdftotext`. All five personas
   bump PATCH, because the kernel is shared material.
 - **README.md** rewritten as an introduction to the project rather than a 2.0 migration note: what a
   contract is and what it does for a first-time reader, getting started in three steps, personas by
@@ -67,6 +67,18 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   `ordnung-board` changed.
 - **Migration** for installed projects: re-run `tools/install <project> --persona <p>`. The
   changes are additive: a board with no `batch:` lines behaves exactly as before.
+- **BREAKING — skill naming and three categories** (DR-010):
+  - Persona skills are now named `ord-<prefix>-<name>`: `ord-iac-ansible`, `ord-kb-corpus`,
+    `ord-gh-steamcmd`, `ord-adv-review`, `ord-ca-release`, and so on. Core keeps `ordnung-*`.
+  - New category `skills/generic/` ships to every project like core and never cites a persona:
+    `ordnung-python` (merges the three `*-python` skills) and `ordnung-grilling` (was
+    `adv-grilling`).
+  - All five personas bump MINOR.
+  - **Migration:** re-run `tools/install <project> --persona <p>`, then delete the old skill
+    directories from `.agents/skills/` (and re-run `tools/install.ps1` on Windows so the
+    `.claude/skills` copy refreshes). The installer adds the new names; it does not remove the
+    old ones. References to old names in `agent/` memory files are project data and are updated
+    as tasks are touched.
 
 ## [2.0.0-rc.1] - 2026-11-27
 

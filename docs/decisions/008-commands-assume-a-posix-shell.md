@@ -5,7 +5,7 @@ DR-007 made the installer work on Windows. Auditing the rest of the contract (20
 instructions themselves are POSIX-shaped: `python3` appears in the kernel template's Gate line and in
 four core skills and two `ca-*` skills, `ordnung-checkpoint` says to read the clock with `date +%FT%R`,
 `ordnung-board` finds task IDs with `grep … | sort -V | tail -1`, `ordnung-bootstrap` uses brace
-expansion, and `ca-evals` prepares fixtures with a `.sh` script. On a Windows host an agent following
+expansion, and `ord-ca-evals` prepares fixtures with a `.sh` script. On a Windows host an agent following
 those literally fails at the first step of every skill.
 
 Sweeping every command to name both forms was considered and costed: each "or on Windows" costs a line
@@ -30,7 +30,7 @@ including the small self-hosted models REQ-07 targets.
   every installed `AGENTS.md` because it is in the template).
 - Known weakness: a persona section below `## Kernel rules` is not rendered into `AGENTS.md`, so the
   iac host note is visible only to an agent that reads `agent/persona.md`. If that proves too weak in
-  the field, the line moves into `iac-ansible`.
+  the field, the line moves into `ord-iac-ansible`.
 - Not covered: an eval case for this change. It states an environment assumption rather than a
   discipline, and there is no Windows fixture to test it against.
 

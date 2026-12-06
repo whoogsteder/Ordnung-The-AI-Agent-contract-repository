@@ -31,7 +31,7 @@ tasks in one go and review them afterwards.
    always gets control task by task.
 
 ## Consequences
-- This would touch `ordnung-board` (proposing and closing a batch), `iac-release` (the batch PR),
+- This would touch `ordnung-board` (proposing and closing a batch), `ord-iac-release` (the batch PR),
   the templates (`agent/estimates.md`) and the checker (the estimates line format).
 - A batch takes one NOW slot: tasks carrying the same `batch:` line count once against the cap
   of 2 (DR-003).

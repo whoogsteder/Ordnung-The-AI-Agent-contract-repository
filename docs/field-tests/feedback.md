@@ -37,7 +37,7 @@ generic on purpose: this repository is public. Field projects:
   operator has instructed the agent several times to do a set in one go.
 - **The pain is the merge:** every merge to main needs a second reviewer on the company GitHub.
 - **Outcome:** DR-005, PROPOSED and then ACCEPTED the same day, so it can be field-tested in
-  project B. It is implemented in `ordnung-board`, `iac-release` and the checker. It includes
+  project B. It is implemented in `ordnung-board`, `ord-iac-release` and the checker. It includes
   `agent/estimates.md`, so that misjudged estimates leave a record that feeds the improvement
   process.
 

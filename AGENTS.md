@@ -44,9 +44,11 @@ If you cannot tell whether your context was summarized, assume it was.
 | `ordnung-ledger` | a requirement, decision or user-pending question appears; files added/moved |
 | `ordnung-delegate` | work needs many reads, a long debug, or parallel pieces |
 | `ordnung-bootstrap` | `agent/PROJECT.md` missing |
-| `ca-skill-authoring` | writing or changing a SKILL.md, persona.md, the kernel template, a template, the checker or the installer |
-| `ca-evals` | testing a skill, writing or running eval cases, grading, benchmarks, turning field feedback into a case |
-| `ca-release` | versions, CHANGELOG.md, tags, release candidates, GitHub releases, links to v1, what may go public |
+| `ordnung-grilling` | a document or research question starts, a requirement changes, "grill me"; before any outline or draft |
+| `ordnung-python` | writing, changing or reviewing Python; a dependency change; deciding what the gate runs |
+| `ord-ca-skill-authoring` | writing or changing a SKILL.md, persona.md, the kernel template, a template, the checker or the installer |
+| `ord-ca-evals` | testing a skill, writing or running eval cases, grading, benchmarks, turning field feedback into a case |
+| `ord-ca-release` | versions, CHANGELOG.md, tags, release candidates, GitHub releases, links to v1, what may go public |
 
 If your harness does not load skills by itself, read `.agents/skills/<name>/SKILL.md` directly.
 

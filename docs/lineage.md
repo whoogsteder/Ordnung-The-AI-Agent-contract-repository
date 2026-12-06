@@ -38,13 +38,13 @@ Legend: **kept** (same intent, moved), **changed**, **dropped**, **not yet porte
 
 | v1 module | Ordnung skill | Verdict |
 |---|---|---|
-| base.md role + state-history slot | `personas/game-hosting/persona.md` (kernel lines) + `gh-compose` | changed |
-| docker_compose.md | `gh-compose` | kept, condensed |
-| steamcmd.md | `gh-steamcmd` | kept, condensed |
-| web_frontend.md (panel always bundled, 2.0) | `gh-web-panel` | kept, condensed |
-| verification.md | `gh-verification` | kept |
-| usability.md + documentation slot | `gh-operator-docs` | merged |
-| [python.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/game-hosting/rules/python.md) | `gh-python` | kept, condensed; ported 2026-11-28 once a Python panel was in scope in a field project. Device and TLS specifics stay with `iac-python` |
+| base.md role + state-history slot | `personas/game-hosting/persona.md` (kernel lines) + `ord-gh-compose` | changed |
+| docker_compose.md | `ord-gh-compose` | kept, condensed |
+| steamcmd.md | `ord-gh-steamcmd` | kept, condensed |
+| web_frontend.md (panel always bundled, 2.0) | `ord-gh-web-panel` | kept, condensed |
+| verification.md | `ord-gh-verification` | kept |
+| usability.md + documentation slot | `ord-gh-operator-docs` | merged |
+| [python.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/game-hosting/rules/python.md) | `ordnung-python` | kept, condensed; ported 2026-11-28 once a Python panel was in scope in a field project. Device and TLS specifics stay with `ordnung-python` |
 | project C's `go.md` (project-local, never in Ordnung) | — | not yet ported |
 
 ## Other v1 personas
@@ -60,13 +60,13 @@ stages, and wide searches go to workers (`ordnung-delegate`) instead of to a sec
 
 | v1 module | Ordnung location | |
 |---|---|---|
-| requirements.md, open_questions.md | `adv-grilling` (brief, gate); open decisions → Q-NN in PROJECT.md | changed: the brief is written round by round, so compaction can't lose answers |
-| research question.md, method.md, sources.md, research_pack.md | `adv-research` | condensed |
-| facts.md, comparisons.md, doc_types.md, writing.md, documents.md, visuals.md | `adv-advisory` | condensed; new "implementation impact per pick" |
-| verification.md, classification.md, output_formats.md | `adv-review` | condensed; reviewer = worker |
+| requirements.md, open_questions.md | `ordnung-grilling` (brief, gate); open decisions → Q-NN in PROJECT.md | changed: the brief is written round by round, so compaction can't lose answers |
+| research question.md, method.md, sources.md, research_pack.md | `ord-adv-research` | condensed |
+| facts.md, comparisons.md, doc_types.md, writing.md, documents.md, visuals.md | `ord-adv-advisory` | condensed; new "implementation impact per pick" |
+| verification.md, classification.md, output_formats.md | `ord-adv-review` | condensed; reviewer = worker |
 | dr.md | `ordnung-ledger` (core) | merged |
 | OQ register in REPO-MAP | Q-NN in PROJECT.md | changed |
-| research reporting.md | `adv-research` "Handing over" + `adv-advisory` | merged |
+| research reporting.md | `ord-adv-research` "Handing over" + `ord-adv-advisory` | merged |
 
 ## iac persona (v1 iac 1.5.0 + field project B's rule set → `personas/iac/`)
 
@@ -76,14 +76,14 @@ Field project B (an IaC firewall-management tool, docs/field-tests/feedback.md) 
 | v1 / project B | Ordnung location | |
 |---|---|---|
 | base.md Task board (TASKS.md: NOW/NEXT/LATER/WAITING, T-NN, owner, after, done) | **core**: `ordnung-board`, `templates/agent/TASKS.md`, board checks in `ordnung_check` | promoted from a project habit to core; NOW caps agent tasks only |
-| base.md Security | kernel rule 11 + `iac-python` (safe APIs) + `iac-live` (TLS, credentials) | split |
-| base.md Versioning & branches, ADR-005 | kernel rule 12 + `iac-release` | condensed |
-| base.md Documentation, status markers | `iac-verification` (docs ship with the change) + `ordnung-ledger` (REPO-MAP markers) | split |
-| python.md, ansible.md | `iac-python`, `iac-ansible` | kept, with additions (locking, collections, running Ansible from code) |
-| terraform_tfgrunt.md | `iac-terraform` | condensed |
-| verification.md | `iac-verification` | kept nearly whole |
+| base.md Security | kernel rule 11 + `ordnung-python` (safe APIs) + `ord-iac-live` (TLS, credentials) | split |
+| base.md Versioning & branches, ADR-005 | kernel rule 12 + `ord-iac-release` | condensed |
+| base.md Documentation, status markers | `ord-iac-verification` (docs ship with the change) + `ordnung-ledger` (REPO-MAP markers) | split |
+| python.md, ansible.md | `ordnung-python`, `ord-iac-ansible` | kept, with additions (locking, collections, running Ansible from code) |
+| terraform_tfgrunt.md | `ord-iac-terraform` | condensed |
+| verification.md | `ord-iac-verification` | kept nearly whole |
 | adr.md | `ordnung-ledger` with `agent/ordnung.toml` (`ADR` / `docs/adr`) | merged; the prefix is configurable |
-| (implicit: LAB.md, read-only repos, customer data) | `iac-live` | new: made explicit |
+| (implicit: LAB.md, read-only repos, customer data) | `ord-iac-live` | new: made explicit |
 | web.md | — | not ported yet; port it when project B starts its web scaffold (board T-06) |
 
 ## knowledge-base persona ([v1 1.0.0](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base) → `personas/knowledge-base/`)
@@ -95,15 +95,15 @@ layout exists to remove, so each module is recast as a triggered skill rather th
 | v1 | Ordnung location | |
 |---|---|---|
 | [base.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/base.md) Role, State & change history, Documentation | `persona.md` role + kernel rules 9–11 | condensed to what survives a compaction |
-| [provenance.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/provenance.md) | `kb-provenance` | kept: source/evidence/date as schema, citation on every result, staleness and superseding |
-| [corpus.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/corpus.md), [scope.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/scope.md) | `kb-corpus`, `kb-scope` | split: what is indexed and rebuilt vs what a caller may read |
-| [retrieval.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/retrieval.md) | `kb-retrieval` | kept, with the re-ranker audit told in the skill so the failure mode stays concrete |
-| [eval.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/eval.md) | `kb-eval` | kept, plus the evidence tiers v1 put in verification.md |
-| [capture.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/capture.md) | `kb-capture` | kept, including the anti-trigger for restating what the sources already say |
-| [interfaces.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/interfaces.md) | `kb-interfaces` | kept: the tool and flag surface is public API |
-| [resource_discipline.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/resource_discipline.md) | `kb-resource-discipline` | kept: batching, content-hash caching, bounded retries |
-| [python.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/python.md) | `kb-python` | generic Python rules, plus determinism for anything that reaches an index; device/TLS specifics stay with `iac-python` |
-| [verification.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/verification.md) | folded into `kb-eval` | no `kb-verification`: the KB-specific evidence rules are eval rules |
+| [provenance.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/provenance.md) | `ord-kb-provenance` | kept: source/evidence/date as schema, citation on every result, staleness and superseding |
+| [corpus.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/corpus.md), [scope.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/scope.md) | `ord-kb-corpus`, `ord-kb-scope` | split: what is indexed and rebuilt vs what a caller may read |
+| [retrieval.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/retrieval.md) | `ord-kb-retrieval` | kept, with the re-ranker audit told in the skill so the failure mode stays concrete |
+| [eval.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/eval.md) | `ord-kb-eval` | kept, plus the evidence tiers v1 put in verification.md |
+| [capture.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/capture.md) | `ord-kb-capture` | kept, including the anti-trigger for restating what the sources already say |
+| [interfaces.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/interfaces.md) | `ord-kb-interfaces` | kept: the tool and flag surface is public API |
+| [resource_discipline.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/resource_discipline.md) | `ord-kb-resource-discipline` | kept: batching, content-hash caching, bounded retries |
+| [python.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/python.md) | `ordnung-python` | generic Python rules, plus determinism for anything that reaches an index; device/TLS specifics stay with `ordnung-python` |
+| [verification.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/verification.md) | folded into `ord-kb-eval` | no `kb-verification`: the KB-specific evidence rules are eval rules |
 | [adr.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/adr.md) | `ordnung-ledger` with `agent/ordnung.toml` (`ADR` / `docs/adr`) | same scheme as iac |
 
 Eval cases were not written with the port; they are board T-13, the same order advisory and iac

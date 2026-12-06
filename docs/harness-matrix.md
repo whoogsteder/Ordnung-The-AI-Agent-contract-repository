@@ -20,7 +20,7 @@ how to test it, and the test results belong in the last column.
      the description matches the task, or someone names the skill explicitly.
    - **Resources** (on demand): files the skill points to are read only when the skill says to.
 4. **Activation by the model is a judgement call, and models often skip it.** That is acceptable
-   for persona skills (`gh-compose` when editing compose files), but not for the skills the contract
+   for persona skills (`ord-gh-compose` when editing compose files), but not for the skills the contract
    depends on. The kernel therefore never leaves `ordnung-resume` to chance: AGENTS.md, which every
    harness re-reads, names the skill and its file path. The fallback line ("no skill tool: read
    `.agents/skills/<name>/SKILL.md`") makes it work even in a harness that has no skill tool.
