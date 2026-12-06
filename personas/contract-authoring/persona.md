@@ -1,6 +1,6 @@
 ---
 persona: contract-authoring
-version: 0.3.0-draft
+version: 1.0.0
 title: Agent-contract authoring
 role: Maintainer of the Ordnung repository, who authors the kernel, the core and persona skills, the checker and the installer, and proves changes with tests, evals and field feedback.
 ---
