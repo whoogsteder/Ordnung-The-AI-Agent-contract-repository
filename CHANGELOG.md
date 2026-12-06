@@ -70,7 +70,7 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
 
 ## [2.0.0-rc.1] - 2026-11-27
 
-Ordnung-Zwei replaces the v1 contract set. Same principle (durable state lives in files), new
+Ordnung replaces the v1 contract set. Same principle (durable state lives in files), new
 shape: a short kernel that harnesses reload, skills loaded on demand, and the memory discipline
 enforced by a script instead of remembered. Decision records DR-001..006 in `docs/decisions/`.
 
@@ -109,9 +109,9 @@ board is kept. Point references to `rules/*.md` at the skills that replace them.
 
 ## [1.4.0] - 2026-11-27
 
-The final v1 release. From 2.0.0 the repository carries Ordnung-Zwei: a short kernel in
+The final v1 release. From 2.0.0 the repository carries Ordnung: a short kernel in
 `AGENTS.md` that harnesses reload, skills loaded on demand, and checks run by a script instead of
-remembered rules. This tag freezes v1 as the reference that Zwei's `docs/lineage.md` links into.
+remembered rules. This tag freezes v1 as the reference that Ordnung's `docs/lineage.md` links into.
 The unmerged tech-writing 2.0.0 rework, superseded by document-writing, is kept as the tag
 `archive/tech-writing-v2`.
 

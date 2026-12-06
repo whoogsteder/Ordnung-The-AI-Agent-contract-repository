@@ -1,6 +1,6 @@
 ---
 name: ca-release
-description: Releasing Ordnung-Zwei — SemVer for the contract set with contracts-vX.Y.Z annotated tags and release candidates, persona versions in persona.md frontmatter, Keep a Changelog entries with breaking changes and migration steps, GitHub releases, links into the frozen v1 tag, branch-and-PR flow on main, and the public-repository check before anything is pushed. Use this whenever you bump a version, edit CHANGELOG.md, tag, cut a release candidate, open or merge a PR here, link to v1 material, or push anything to the public remote.
+description: Releasing Ordnung — SemVer for the contract set with contracts-vX.Y.Z annotated tags and release candidates, persona versions in persona.md frontmatter, Keep a Changelog entries with breaking changes and migration steps, GitHub releases, links into the frozen v1 tag, branch-and-PR flow on main, and the public-repository check before anything is pushed. Use this whenever you bump a version, edit CHANGELOG.md, tag, cut a release candidate, open or merge a PR here, link to v1 material, or push anything to the public remote.
 ---
 
 # Releasing the contract set

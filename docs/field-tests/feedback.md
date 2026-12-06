@@ -1,6 +1,6 @@
 # Field-test feedback
 
-The operator's reports from using Ordnung-Zwei on real projects. Each entry holds what was
+The operator's reports from using Ordnung on real projects. Each entry holds what was
 observed and what came of it: a decision record, a board task, or "watch". Project names are
 generic on purpose: this repository is public. Field projects:
 - **A**: an advisory-document repo (advisory persona; run on Qwen3.8-flash via OpenCode,

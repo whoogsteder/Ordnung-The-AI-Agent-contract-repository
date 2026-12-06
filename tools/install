@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""install — put an Ordnung-Zwei contract into a project.
+"""install — put an Ordnung contract into a project.
 
     tools/install <target-dir> --persona <name> [--link .claude/skills ...] [--force] [--dev]
     tools/install.ps1 <target-dir> --persona <name>        (Windows: the same, with --copy)
@@ -32,7 +32,7 @@ import shutil
 import sys
 from pathlib import Path
 
-ZWEI = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
 POINTER = "@AGENTS.md\n"
 COPILOT = "Follow the agent contract in AGENTS.md at the repository root before anything else.\n"
 COPY_MARKER = ".ordnung-copy"
@@ -47,7 +47,7 @@ def write_lf(path: Path, text: str) -> None:
 
 
 def read_persona(name: str) -> tuple[dict[str, str], str, str]:
-    p = ZWEI / "personas" / name / "persona.md"
+    p = REPO_ROOT / "personas" / name / "persona.md"
     text = p.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     if not m:
@@ -70,7 +70,7 @@ def decision_scheme(meta: dict[str, str]) -> tuple[str, str]:
 
 def render_agents(name: str) -> str:
     meta, rules, skills = read_persona(name)
-    tmpl = (ZWEI / "kernel/AGENTS.md.tmpl").read_text(encoding="utf-8")
+    tmpl = (REPO_ROOT / "kernel/AGENTS.md.tmpl").read_text(encoding="utf-8")
     return (tmpl.replace("{{PERSONA_TITLE}}", meta["title"])
                 .replace("{{PERSONA_ROLE}}", meta["role"])
                 .replace("{{PERSONA_RULES}}", rules)
@@ -119,7 +119,7 @@ def install(target: Path, persona: str, links: list[str], force: bool, dev: bool
 
     skills = target / ".agents/skills"
     skills.mkdir(parents=True, exist_ok=True)
-    for src in [*(ZWEI / "skills/core").iterdir(), *(ZWEI / "personas" / persona / "skills").iterdir()]:
+    for src in [*(REPO_ROOT / "skills/core").iterdir(), *(REPO_ROOT / "personas" / persona / "skills").iterdir()]:
         if (src / "SKILL.md").is_file():
             place(src, skills / src.name, dev)
             done.append(f".agents/skills/{src.name}")
@@ -147,27 +147,27 @@ def install(target: Path, persona: str, links: list[str], force: bool, dev: bool
 
     agent = target / "agent"
     agent.mkdir(exist_ok=True)
-    place(ZWEI / "tools/ordnung_check", agent / "ordnung_check", dev)
-    place(ZWEI / "templates/agent", agent / "templates", dev)
-    place(ZWEI / "personas" / persona / "persona.md", agent / "persona.md", dev)
+    place(REPO_ROOT / "tools/ordnung_check", agent / "ordnung_check", dev)
+    place(REPO_ROOT / "templates/agent", agent / "templates", dev)
+    place(REPO_ROOT / "personas" / persona / "persona.md", agent / "persona.md", dev)
     done += ["agent/ordnung_check", "agent/templates/", "agent/persona.md"]
 
     settings = agent / "ordnung.toml"
     if not settings.exists():
         prefix, ddir = decision_scheme(read_persona(persona)[0])
-        write_lf(settings, "# Ordnung-Zwei project settings, read by agent/ordnung_check\n"
+        write_lf(settings, "# Ordnung project settings, read by agent/ordnung_check\n"
                            f'[decisions]\nprefix = "{prefix}"\ndir = "{ddir}"\n')
         done.append("agent/ordnung.toml")
 
-    if not (agent / "PROJECT.md").exists() and (ZWEI / "kernel/licenses").is_dir():
+    if not (agent / "PROJECT.md").exists() and (REPO_ROOT / "kernel/licenses").is_dir():
         if not (target / "licenses").exists() and not (target / "LICENSE").exists():
-            shutil.copytree(ZWEI / "kernel/licenses", target / "licenses")
+            shutil.copytree(REPO_ROOT / "kernel/licenses", target / "licenses")
             done.append("licenses/")
     return done
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Install an Ordnung-Zwei contract into a project.")
+    ap = argparse.ArgumentParser(description="Install an Ordnung contract into a project.")
     ap.add_argument("target", type=Path)
     ap.add_argument("--persona", required=True)
     ap.add_argument("--link", action="append", default=None,
@@ -178,9 +178,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dev", action="store_true",
                     help="symlink instead of copy (this repository's own contract only)")
     a = ap.parse_args(argv)
-    if not (ZWEI / "personas" / a.persona / "persona.md").is_file():
+    if not (REPO_ROOT / "personas" / a.persona / "persona.md").is_file():
         print(f"unknown persona {a.persona!r}; have: "
-              f"{', '.join(sorted(p.name for p in (ZWEI / 'personas').iterdir()))}")
+              f"{', '.join(sorted(p.name for p in (REPO_ROOT / 'personas').iterdir()))}")
         return 1
     for line in install(a.target.resolve(), a.persona, a.link or [".claude/skills"], a.force,
                         a.dev, a.copy):

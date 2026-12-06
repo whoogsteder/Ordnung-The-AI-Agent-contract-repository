@@ -1,5 +1,5 @@
 ---
-tags: [skill-creator, ordnung-zwei, dr-005]
+tags: [skill-creator, ordnung, dr-005]
 max_turns: 30
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]

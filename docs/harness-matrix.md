@@ -36,7 +36,7 @@ how to test it, and the test results belong in the last column.
 | Gemini CLI | `.gemini/skills/` and the alias `.agents/skills/` (the alias wins on a name clash) | `~/.gemini/skills/`, `~/.agents/skills/` | `activate_skill` tool, chosen by the model; the user is asked to approve | `/skills list` | – |
 | OpenCode | `.opencode/skills/`, plus `.claude/skills/` and `.agents/skills/`, walking up to the git worktree root | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `skill` tool, chosen by the model. `OPENCODE_DISABLE_EXTERNAL_SKILLS=1` switches off the `.claude`/`.agents` paths, and the Claude path support has changed between versions | `opencode debug skill` | – |
 
-## What this means for Ordnung-Zwei
+## What this means for Ordnung
 
 - **Keep the canonical copy in `.agents/skills/` and keep the symlink.** One copy of the files
   serves all six harnesses. A harness that reads both paths (Copilot, Cursor, OpenCode) may list
@@ -55,7 +55,7 @@ how to test it, and the test results belong in the last column.
 
 ## To test per harness (one session each, on a throwaway install)
 
-1. `tools/install /tmp/zwei-probe --persona <p>`, then start the harness in that folder.
+1. `tools/install /tmp/ordnung-probe --persona <p>`, then start the harness in that folder.
 2. Ask it to list its skills. Record whether every `ordnung-*` and persona skill shows up, once or
    twice.
 3. Say "resume". Record whether it loads `ordnung-resume` on its own, or reads the file through the

@@ -44,7 +44,7 @@ The v1 STATUS.md usually mixes the task with strategy. Do not copy it whole.
    - the current task → the new HANDOFF;
    - everything else → append to `agent/STATUS.archive.md` under `## <date> — v1 migration`.
 3. **An existing `agent/TASKS.md` board** (NOW/NEXT/LATER/WAITING with `[T-NN]` lines) is
-   already in Zwei format. Keep it and its archive, and fix whatever `ordnung_check` reports.
+   already in Ordnung format. Keep it and its archive, and fix whatever `ordnung_check` reports.
    Anything the board's header text explains is now in `ordnung-board`, so shorten the header
    to the template's.
 4. Trim REPO-MAP to 120 lines by splitting areas into `agent/maps/`. Before you move anything,

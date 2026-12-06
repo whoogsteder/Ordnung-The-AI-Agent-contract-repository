@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ordnung_check — enforce the Ordnung-Zwei memory contract by script, not by memory.
+"""ordnung_check — enforce the Ordnung memory contract by script, not by memory.
 
 Checks, relative to the project root (the parent of the directory holding this file, or --root):
   - agent/PROJECT.md exists (else: not bootstrapped, exit 2) and is within its size cap

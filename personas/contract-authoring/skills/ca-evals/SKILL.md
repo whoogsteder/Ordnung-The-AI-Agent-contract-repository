@@ -1,6 +1,6 @@
 ---
 name: ca-evals
-description: Evaluating Ordnung-Zwei skills — eval case layout (prompt.md, case.yaml, graders, files, place-files.sh), paired with-skill and baseline runs in subagents, scripted grading into grading.json, benchmarks and the review viewer, spotting non-discriminating assertions, and turning field-test feedback into new cases. Use this whenever you test a skill, claim a skill change is an improvement, write or rerun eval cases, grade runs, compare iterations, or record operator feedback from a field project.
+description: Evaluating Ordnung skills — eval case layout (prompt.md, case.yaml, graders, files, place-files.sh), paired with-skill and baseline runs in subagents, scripted grading into grading.json, benchmarks and the review viewer, spotting non-discriminating assertions, and turning field-test feedback into new cases. Use this whenever you test a skill, claim a skill change is an improvement, write or rerun eval cases, grade runs, compare iterations, or record operator feedback from a field project.
 ---
 
 # Evals and field feedback

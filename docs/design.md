@@ -1,10 +1,10 @@
-# Ordnung-Zwei — design
+# Ordnung — design
 
 Status: 🟡 DRAFT (2026-11-25). Nothing here has been field-tested yet; see "Test plan".
 
 ## The four requirements
 
-| # | Requirement | Mechanism in Zwei |
+| # | Requirement | Mechanism in Ordnung |
 |---|---|---|
 | R1 | Survive context compaction; steering rules never get lost | A tiny **kernel** in `AGENTS.md` (the one file harnesses re-inject); everything else is a skill re-loaded on demand; the HANDOFF names the skills and constraints the current task needs, so `ordnung-resume` restores *exactly* that after a summary |
 | R2 | Agent-agnostic, no lock-in | Plain files only: `AGENTS.md`, Agent Skills (`SKILL.md` + frontmatter), Markdown memory, a stdlib-Python checker, a git hook. Harness-specific hooks are optional adapters, never load-bearing |
@@ -90,6 +90,6 @@ whose harness does not auto-load skills reads the `SKILL.md` itself.
 - Q1: Should the persona kernel lines be rendered into `AGENTS.md` at install (current draft)
   or kept in a separate always-read file? Rendering keeps one re-injected file.
 - Q2: Keep REPO-MAP at all, or replace with area maps only? Draft keeps a ≤ 120-line top map.
-- Q3: Seam markers / `check_sync` from v1 — needed once there are several Zwei personas sharing
+- Q3: Seam markers / `check_sync` from v1 — needed once there are several Ordnung personas sharing
   core skills? Draft: core skills are shared *files*, not copies, so no drift check is needed
   until a persona forks one.

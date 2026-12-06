@@ -13,7 +13,7 @@ Legend: **kept** (same intent, moved), **changed**, **dropped**, **not yet porte
 
 ## Core (v1 `rules/base.md` + `agent/`)
 
-| v1 piece | Zwei location | Verdict | Why |
+| v1 piece | Ordnung location | Verdict | Why |
 |---|---|---|---|
 | AGENTS.md boot: "read every rules/*.md" | `AGENTS.md` kernel → `ordnung-resume` | changed | Read-everything at boot was the main context cost |
 | Contract digest in AGENTS.md (2.0) | `AGENTS.md` Non-negotiables | kept | Worked: it is the part harnesses re-inject |
@@ -36,7 +36,7 @@ Legend: **kept** (same intent, moved), **changed**, **dropped**, **not yet porte
 
 ## game-hosting persona (Ordnung 2.0.0 → `personas/game-hosting/`)
 
-| v1 module | Zwei skill | Verdict |
+| v1 module | Ordnung skill | Verdict |
 |---|---|---|
 | base.md role + state-history slot | `personas/game-hosting/persona.md` (kernel lines) + `gh-compose` | changed |
 | docker_compose.md | `gh-compose` | kept, condensed |
@@ -58,7 +58,7 @@ One persona covers the whole flow: grilling, research, then the advisory. In v1 
 personas and a hand-over between projects. The research pack stays as the contract between the
 stages, and wide searches go to workers (`ordnung-delegate`) instead of to a second project.
 
-| v1 module | Zwei location | |
+| v1 module | Ordnung location | |
 |---|---|---|
 | requirements.md, open_questions.md | `adv-grilling` (brief, gate); open decisions → Q-NN in PROJECT.md | changed: the brief is written round by round, so compaction can't lose answers |
 | research question.md, method.md, sources.md, research_pack.md | `adv-research` | condensed |
@@ -73,7 +73,7 @@ stages, and wide searches go to workers (`ordnung-delegate`) instead of to a sec
 Field project B (an IaC firewall-management tool, docs/field-tests/feedback.md) ran a field-hardened copy of the v1 rules. Where it differs from v1 iac
 1.5.0, its wording was used.
 
-| v1 / project B | Zwei location | |
+| v1 / project B | Ordnung location | |
 |---|---|---|
 | base.md Task board (TASKS.md: NOW/NEXT/LATER/WAITING, T-NN, owner, after, done) | **core**: `ordnung-board`, `templates/agent/TASKS.md`, board checks in `ordnung_check` | promoted from a project habit to core; NOW caps agent tasks only |
 | base.md Security | kernel rule 11 + `iac-python` (safe APIs) + `iac-live` (TLS, credentials) | split |
@@ -92,7 +92,7 @@ The v1 persona was authored but never installed in a field project, so there is 
 prefer over the v1 text. Its rules were always-loaded `rules/*.md`, which is the boot load this
 layout exists to remove, so each module is recast as a triggered skill rather than copied.
 
-| v1 | Zwei location | |
+| v1 | Ordnung location | |
 |---|---|---|
 | [base.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/base.md) Role, State & change history, Documentation | `persona.md` role + kernel rules 9–11 | condensed to what survives a compaction |
 | [provenance.md](https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/tree/contracts-v1.4.0/contracts/persona/knowledge-base/rules/provenance.md) | `kb-provenance` | kept: source/evidence/date as schema, citation on every result, staleness and superseding |

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Put an Ordnung-Zwei contract into a project from Windows (DR-007).
+    Put an Ordnung contract into a project from Windows (DR-007).
 
 .DESCRIPTION
     A thin wrapper around tools/install that passes --copy, so each skill link

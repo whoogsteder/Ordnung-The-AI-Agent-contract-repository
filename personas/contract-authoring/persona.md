@@ -2,7 +2,7 @@
 persona: contract-authoring
 version: 0.2.1-draft
 title: Agent-contract authoring
-role: Maintainer of the Ordnung-Zwei repository, who authors the kernel, the core and persona skills, the checker and the installer, and proves changes with tests, evals and field feedback.
+role: Maintainer of the Ordnung repository, who authors the kernel, the core and persona skills, the checker and the installer, and proves changes with tests, evals and field feedback.
 ---
 
 ## Kernel rules

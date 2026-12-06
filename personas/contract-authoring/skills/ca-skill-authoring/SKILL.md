@@ -1,6 +1,6 @@
 ---
 name: ca-skill-authoring
-description: Authoring rules for the Ordnung-Zwei contract itself — SKILL.md anatomy and frontmatter, descriptions that route well (triggers named, slightly pushy, no unquoted colon-space), the kernel's line budget, persona.md anatomy (frontmatter, Kernel rules 9-12, Skills rows, Bootstrap questions), keeping skills generic and agent-agnostic, and keeping the checker, installer and templates backward compatible for installed projects. Use this whenever you create, edit, rename or split a skill or persona, touch kernel/AGENTS.md.tmpl, templates/, tools/ordnung_check or tools/install, or port a piece of the v1 contract.
+description: Authoring rules for the Ordnung contract itself — SKILL.md anatomy and frontmatter, descriptions that route well (triggers named, slightly pushy, no unquoted colon-space), the kernel's line budget, persona.md anatomy (frontmatter, Kernel rules 9-12, Skills rows, Bootstrap questions), keeping skills generic and agent-agnostic, and keeping the checker, installer and templates backward compatible for installed projects. Use this whenever you create, edit, rename or split a skill or persona, touch kernel/AGENTS.md.tmpl, templates/, tools/ordnung_check or tools/install, or port a piece of the v1 contract.
 ---
 
 # Authoring the contract

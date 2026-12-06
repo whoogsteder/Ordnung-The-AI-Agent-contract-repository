@@ -11,11 +11,11 @@ from pathlib import Path
 
 import pytest
 
-ZWEI = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def load(name: str):
-    loader = importlib.machinery.SourceFileLoader(name, str(ZWEI / "tools" / name))
+    loader = importlib.machinery.SourceFileLoader(name, str(REPO_ROOT / "tools" / name))
     spec = importlib.util.spec_from_loader(name, loader)
     mod = importlib.util.module_from_spec(spec)
     loader.exec_module(mod)
@@ -72,8 +72,8 @@ def test_missing_project_means_not_bootstrapped(tmp_path):
 
 
 def test_shipped_templates_are_flagged_as_unfilled(tmp_path):
-    status = (ZWEI / "templates/agent/STATUS.md").read_text()
-    code, out = run(make(tmp_path, status, (ZWEI / "templates/agent/PROJECT.md").read_text()))
+    status = (REPO_ROOT / "templates/agent/STATUS.md").read_text()
+    code, out = run(make(tmp_path, status, (REPO_ROOT / "templates/agent/PROJECT.md").read_text()))
     assert code == 1 and any("placeholder" in o for o in out)
 
 
@@ -199,21 +199,21 @@ def test_installed_hook_is_lf_and_names_the_host_interpreter(tmp_path, monkeypat
 
 def test_windows_wrapper_delegates_with_copy():
     """install.ps1 must stay a wrapper: one installer, not two that drift."""
-    text = (ZWEI / "tools/install.ps1").read_text()
+    text = (REPO_ROOT / "tools/install.ps1").read_text()
     assert "--copy" in text and '"install"' in text
 
 
-PERSONAS = sorted(p.parent.name for p in ZWEI.glob("personas/*/persona.md"))
+PERSONAS = sorted(p.parent.name for p in REPO_ROOT.glob("personas/*/persona.md"))
 
 
 @pytest.mark.parametrize("persona", PERSONAS)
 def test_every_skill_listed_in_kernel_exists(persona):
     import re
-    tmpl = (ZWEI / "kernel/AGENTS.md.tmpl").read_text()
-    text = (ZWEI / "personas" / persona / "persona.md").read_text()
+    tmpl = (REPO_ROOT / "kernel/AGENTS.md.tmpl").read_text()
+    text = (REPO_ROOT / "personas" / persona / "persona.md").read_text()
     listed = set(re.findall(r"^\| `([a-z-]+)` \|", tmpl + text, re.M))
-    shipped = {p.parent.name for p in [*ZWEI.glob("skills/core/*/SKILL.md"),
-                                       *ZWEI.glob(f"personas/{persona}/skills/*/SKILL.md")]}
+    shipped = {p.parent.name for p in [*REPO_ROOT.glob("skills/core/*/SKILL.md"),
+                                       *REPO_ROOT.glob(f"personas/{persona}/skills/*/SKILL.md")]}
     assert listed == shipped
 
 
@@ -351,21 +351,21 @@ def test_a_foreign_hook_is_left_alone(tmp_path):
 def test_root_agents_md_is_the_rendered_kernel():
     """The repo runs its own contract; re-render after kernel or persona changes:
     tools/install . --persona contract-authoring --dev --force"""
-    assert (ZWEI / "AGENTS.md").read_text() == install_mod.render_agents("contract-authoring")
+    assert (REPO_ROOT / "AGENTS.md").read_text() == install_mod.render_agents("contract-authoring")
 
 
 def test_dev_install_links_every_shipped_skill():
-    skills = ZWEI / ".agents/skills"
-    expected = {p.parent.name for p in [*ZWEI.glob("skills/core/*/SKILL.md"),
-                                        *ZWEI.glob("personas/contract-authoring/skills/*/SKILL.md")]}
+    skills = REPO_ROOT / ".agents/skills"
+    expected = {p.parent.name for p in [*REPO_ROOT.glob("skills/core/*/SKILL.md"),
+                                        *REPO_ROOT.glob("personas/contract-authoring/skills/*/SKILL.md")]}
     assert {p.name for p in skills.iterdir()} == expected
     assert all((skills / n).is_symlink() for n in expected)
-    assert (ZWEI / "agent/ordnung_check").resolve() == (ZWEI / "tools/ordnung_check").resolve()
+    assert (REPO_ROOT / "agent/ordnung_check").resolve() == (REPO_ROOT / "tools/ordnung_check").resolve()
 
 
 def test_lineage_links_point_at_tags():
     import re
-    text = "\n".join(p.read_text() for p in [ZWEI / "docs/lineage.md", ZWEI / "README.md"])
+    text = "\n".join(p.read_text() for p in [REPO_ROOT / "docs/lineage.md", REPO_ROOT / "README.md"])
     refs = re.findall(r"Ordnung-The-AI-Agent-contract-repository/(?:tree|blob)/([^/)\s>]+)", text)
     assert refs, "lineage must link into the v1 tag"
     assert all(r.startswith(("contracts-v", "archive/")) for r in refs), refs
@@ -395,7 +395,7 @@ def _field_name_hits(text: str) -> bool:
 
 
 def test_shipped_text_names_no_field_project():
-    hits = [str(p.relative_to(ZWEI)) for p in ZWEI.rglob("*")
+    hits = [str(p.relative_to(REPO_ROOT)) for p in REPO_ROOT.rglob("*")
             if p.is_file() and not p.is_symlink() and ".git" not in p.parts
             and not any(part.endswith("-workspace") or part == "__pycache__" for part in p.parts)
             and p.suffix in {".md", ".py", ".yaml", ".yml", ".toml", ".tmpl", ".sh", ""}
