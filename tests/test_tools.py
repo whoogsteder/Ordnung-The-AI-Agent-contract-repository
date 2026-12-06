@@ -181,6 +181,35 @@ def test_generated_files_are_written_with_lf(tmp_path):
         assert b"\r" not in (tmp_path / rel).read_bytes(), rel
 
 
+def test_copied_files_are_normalised_to_lf(tmp_path):
+    """A CRLF source checkout (core.autocrlf=true) must not drag CRLF into the target —
+    ordnung_check arrived with CR bytes in the Windows field test of 2026-12-06."""
+    src = tmp_path / "ordnung_check"
+    src.write_bytes(b"#!/usr/bin/env python3\r\nprint('ok')\r\n")
+    dst = tmp_path / "placed_check"
+    install_mod.place(src, dst, dev=False)
+    assert dst.read_bytes() == b"#!/usr/bin/env python3\nprint('ok')\n"
+
+
+def test_copied_trees_are_normalised_to_lf(tmp_path):
+    src = tmp_path / "some-skill"
+    src.mkdir()
+    (src / "SKILL.md").write_bytes(b"---\r\nname: some-skill\r\n---\r\nbody\r\n")
+    dst = tmp_path / "placed-skill"
+    install_mod.copy_tree(src, dst)
+    assert b"\r" not in (dst / "SKILL.md").read_bytes()
+
+
+def test_binary_files_survive_the_copy_verbatim(tmp_path):
+    """copy_lf only touches text: a file with a NUL byte is copied byte for byte."""
+    src = tmp_path / "blob.bin"
+    payload = b"\x00\x01\r\n\x02"
+    src.write_bytes(payload)
+    dst = tmp_path / "blob-copy.bin"
+    install_mod.place(src, dst, dev=False)
+    assert dst.read_bytes() == payload
+
+
 def test_py_cmd_is_the_interpreter_the_host_actually_has(monkeypatch):
     monkeypatch.setattr(check_mod.sys, "platform", "win32")
     assert check_mod.py_cmd() == "python"

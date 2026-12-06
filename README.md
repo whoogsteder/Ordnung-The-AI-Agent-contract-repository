@@ -48,6 +48,13 @@ Current release: `contracts-v2.0.0-rc.1` — a release candidate in field test. 
    .\tools\install.ps1 C:\projects\myapp -Persona iac
    ```
 
+   If PowerShell refuses the script — *"running scripts is disabled on this system"* is the default
+   on a fresh Windows client — launch it explicitly:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\install.ps1 C:\projects\myapp -Persona iac
+   ```
+
    `install.ps1` is the same installer with `--copy`: the skills are **copied** into
    `.claude/skills` instead of symlinked, because creating a symlink on Windows needs Developer Mode
    or admin. The skills then exist twice — `.agents/skills/` is the one to edit, and the copy carries
@@ -158,7 +165,8 @@ uv run --with pytest --no-project python -m pytest tests/ -q       # checker and
 
 Where a command in this repository says `python3`, a Windows host normally wants `python` (or `py`).
 The pre-commit hook the checker installs already picks the right one for the machine it was written
-on.
+on. If tool output shows mojibake where an em dash should be, that is the console codepage, not the
+files (`chcp 65001` switches the console to UTF-8).
 
 ## From Ordnung v1?
 

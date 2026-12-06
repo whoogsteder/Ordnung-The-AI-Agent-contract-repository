@@ -9,7 +9,12 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-(empty — T-24 closed 2026-12-06; the rest of the board waits on the operator: T-16, T-17, T-10)
+- [T-26] Process the Windows install field feedback — owner: agent — ref: REQ-08
+    The operator's smoke test passed (the install path works); the feedback file lists three edges:
+    the execution policy blocks the documented command, CRLF copies into `agent/ordnung_check`,
+    console mojibake. Done criterion: README + `install.ps1` carry the Bypass form; copied files
+    are normalised to LF with tests; the feedback file is committed (account name genericised);
+    pytest and checker green.
 
 ## NEXT
 - [T-02] Eval iteration 2 for resume/checkpoint/delegate — owner: agent — ref: REQ-06

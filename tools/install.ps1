@@ -27,6 +27,11 @@
 
 .EXAMPLE
     .\tools\install.ps1 C:\projects\myapp -Persona iac
+
+    If the execution policy blocks the script (the default on a fresh Windows
+    client), launch it explicitly:
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\install.ps1 C:\projects\myapp -Persona iac
 #>
 param(
     [Parameter(Mandatory = $true, Position = 0)] [string] $Target,
