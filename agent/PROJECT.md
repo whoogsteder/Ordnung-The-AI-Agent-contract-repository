@@ -31,7 +31,7 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 - Evals — iteration 1 done for resume/checkpoint/delegate (only resume discriminates) — T-02, T-04, T-05 — skills/core/*/evals/
 - Harness support — desk research done, nothing tested yet — T-03 — docs/harness-matrix.md
 - Field tests — A (advisory), B (iac: in use to good effect, no changes needed 2026-12-06);
-  Windows install verified by smoke test — T-04, T-05, T-09 — docs/field-tests/
-- Persona ports from v1 — game-hosting, advisory, iac done; others not — T-06, T-07 — docs/lineage.md
+  Windows install verified by smoke test — T-04, T-05 — docs/field-tests/
+- Persona ports from v1 — game-hosting, advisory, iac, knowledge-base done; others not — T-06, T-12 — docs/lineage.md
 
 last_reviewed: 2026-12-06
