@@ -1,31 +1,28 @@
 # STATUS — the task in hand (≤ 40 lines; strategic facts go to PROJECT.md)
 
 ## HANDOFF
-task: T-17 — Windows support: its own installer that copies instead of symlinking
+task: T-22, T-18, T-23
 status: IN_PROGRESS
-next_action: On the operator's go, push `docs_readme_introduction` and open the PR covering T-16 and T-17.
-skills: [ordnung-checkpoint, ordnung-board, ca-release, ca-skill-authoring]
+next_action: Commit the fixes, close the three tasks, and put the Q-01 naming options and the pending PR to the operator.
+skills: [ordnung-checkpoint, ordnung-board, ca-skill-authoring]
 constraints:
-  - Windows support is copy-only via install.ps1 (DR-007); the POSIX installer's symlink default is unchanged, so installed projects need no migration.
   - Public repository: no field-project names, hostnames or account names in anything committed (kernel rule 11).
   - Push and PR need the operator's explicit go (kernel rule 7); everything is local commits only.
-files: tools/install, tools/install.ps1, tools/ordnung_check, tests/test_tools.py, kernel/AGENTS.md.tmpl, personas/, README.md, CHANGELOG.md
-evidence: `pytest tests/ -q` → 54 passed; `python3 agent/ordnung_check` → ok; AGENTS.md re-rendered, 56 lines (2026-12-04)
-last_update: 2026-12-04T11:49
+  - No skill renaming yet — the scheme is an open question (Q-01); T-24 waits for the operator's pick.
+files: tools/, tests/test_tools.py, skills/core/ordnung-board/SKILL.md, personas/knowledge-base/skills/kb-corpus/SKILL.md, docs/decisions/009-the-project-is-named-ordnung.md, agent/
+evidence: pending
+last_update: 2026-12-06T14:42
 
 ## Plan
-- [x] T-16 README rewrite committed (2a68f95); DR-007 + REQ-08 recorded
-- [x] `tools/install --copy`, `install.ps1`, LF output, `python` on Windows; 6 tests (48 → 54)
-- [x] Operator's three 2026-12-04 decisions promoted to files: DR-008 + REQ-09, REPO-MAP row
-- [x] Kernel Gate line (POSIX shell / Git Bash / `python`), `AGENTS.md` re-rendered
-- [x] iac *Host assumptions*; `adv-review` names the extractor action; all five personas PATCH-bumped
-- [x] T-19, T-20 archived as decided; T-21 scrapped in favour of the kernel line
-- [ ] Push and PR on the operator's go
-- [ ] T-17 cannot close until the operator runs the Windows smoke test named in its `done:`
+- [x] Zwei sweep: 29 tracked files renamed, `ZWEI` constant → `REPO_ROOT`, AGENTS.md re-rendered
+- [x] DR-009 written; REPO-MAP row added; Q-01 and T-24 recorded; T-16/T-17 moved to WAITING
+- [x] T-18 fixed (kb-corpus cites rule 12); `rule 1[3-9]` grep empty
+- [x] T-23 fixed (ordnung-board's iac example generalised)
+- [ ] pytest + checker green, commits, close T-22/T-18/T-23
+- [ ] Report naming options (Q-01) and ask about pushing `docs_readme_introduction`
 
 ## Notes for the next action
-DR-008 records why there is no per-command sweep, and one weakness: a persona section below
-`## Kernel rules` is not rendered into `AGENTS.md`, so the iac host note only reaches an agent that
-reads `agent/persona.md`. If the field test shows that is too weak, the line moves into `iac-ansible`.
-No eval case for the kernel line (DR-008 says why); say that plainly in the PR rather than implying
-the change is eval-proven.
+The branch `docs_readme_introduction` now also carries the naming cleanup and the two skill fixes;
+the operator may want it split before the PR. Field projects on rc.1 keep the old skill names —
+the rename (T-24) is breaking and should probably land with 2.0.0 final, not disturb the field
+tests mid-flight.

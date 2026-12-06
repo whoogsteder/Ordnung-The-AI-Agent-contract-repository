@@ -9,34 +9,27 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-16] Rewrite README.md as an introduction, not a release note — owner: both — ref: DR-006
-    The 2.0 rewrite made the README speak to someone who already knows v1 (status line, "Looking for
-    v1?", lineage links). The pre-2.x README opened by saying what the project is and who it is for.
-    Restore that reader; move the migration material to the docs that already hold it.
-    done: the operator approves the proposal; README.md rewritten on `main`; `agent/ordnung_check`
-    and `pytest tests/ -q` green.
-
-- [T-17] Windows support: its own installer that copies instead of symlinking — owner: both — ref: REQ-02
-    Operator's decision 2026-12-03: Windows is a supported target; the friendly fix is a separate
-    Windows script that copies the skills into `.claude/skills` rather than linking, redundancy
-    accepted. The POSIX installer keeps its symlink behaviour. Recorded as DR-007.
-    Grew on 2026-12-04 to carry the operator's three follow-up decisions from the OS audit (DR-008):
-    the kernel's POSIX-shell line, the iac control-node note, and naming the extractor rather than
-    `pdftotext` in `adv-review`. T-19, T-20 and T-21 closed into this line.
-    done: `tools/install.ps1` installs a persona on Windows without Developer Mode; a test in
-    `tests/test_tools.py` covers the copy path; README says how to run it; checker and pytest green.
-    Not closeable from Linux: the copy path and the LF hook are derived from documented stdlib
-    behaviour, not run on Windows. Needs one operator smoke test — `.\tools\install.ps1 <proj>
-    -Persona iac`, then `git commit` in that project to prove the hook fires.
-
-## NEXT
+- [T-22] Drop the "Zwei" suffix — the project is named Ordnung — owner: both — ref: DR-009
+    Operator's instruction 2026-12-06: the suffix crept in with the 2.0 refactor; every reference
+    states "Ordnung" (currently version 2+). Git history and published tags keep the old spelling.
+    done: no case-insensitive "zwei" in tracked files; AGENTS.md re-rendered; `pytest tests/ -q`
+    and `python3 agent/ordnung_check` green.
 
 - [T-18] Fix the phantom "kernel rule 13" citation in `kb-corpus` — owner: agent — ref: REQ-06
+    batch: docs_readme_introduction (operator 2026-12-06)
     `personas/knowledge-base/skills/kb-corpus/SKILL.md:43` cites kernel rule 13; the knowledge-base
     persona defines 9-12 only, so the rule it leans on for "drop the old index" does not exist.
     Either point it at the real rule or state the constraint inline and drop the citation.
     done: no skill in the tree cites a rule the kernel or its persona does not define (a grep for
     `rule 1[3-9]` is empty), `pytest tests/ -q` green.
+
+- [T-23] Generalise the persona-exclusion example in `ordnung-board` — owner: agent — ref: REQ-06
+    batch: docs_readme_introduction (operator 2026-12-06)
+    The core skill cited the iac persona's live-system exclusion (`iac-release`) — a persona fact
+    inside a core skill, which kernel rule 10 forbids. Found 2026-12-06 while scoping Q-01.
+    done: no persona-specific skill or rule cited in `skills/core/`; `pytest tests/ -q` green.
+
+## NEXT
 - [T-02] Eval iteration 2 for resume/checkpoint/delegate — owner: agent — ref: REQ-06
     Fixtures to the TASKS.md / open-decisions format; companion skills installed; harder
     checkpoint case (a durable fact not phrased "from now on"); delegate report-length assertion.
@@ -74,6 +67,24 @@ The section is the status: move the line, never copy it. IDs are never reused.
     Watch item from feedback 2026-11-26; build only if field use shows the gap.
 
 ## WAITING
+
+- [T-16] Rewrite README.md as an introduction, not a release note — owner: both — ref: DR-006
+    waits: the operator approves the README and the PR merges to `main`.
+    The rewrite is committed on `docs_readme_introduction` (2a68f95); checker and pytest were green.
+
+- [T-17] Windows support: its own installer that copies instead of symlinking — owner: both — ref: REQ-02
+    waits: the operator's go to push, and one Windows smoke test — `.\tools\install.ps1 <proj>
+    -Persona iac`, then `git commit` in that project to prove the hook fires.
+    Operator's decision 2026-12-03 (DR-007), grown 2026-12-04 with the OS-audit decisions (DR-008);
+    T-19, T-20 and T-21 closed into this line. Implementation and 6 tests committed; not closeable
+    from Linux because the copy path is derived from documented stdlib behaviour, not run on Windows.
+
+- [T-24] Apply the approved skill-naming scheme — owner: both — ref: REQ-02, Q-01
+    decision: Q-01 — the operator picks the scheme; `adv-grilling`'s destination (core or persona)
+    and the fate of the three `*-python` skills ride with it.
+    Renaming touches folder names, frontmatter, persona Skills rows, every cross-reference, the
+    tests and `docs/lineage.md`; it is breaking, so CHANGELOG gains a migration step (re-run the
+    installer, drop the old directories).
 
 - [T-10] Release contracts-v2.0.0 (final) — owner: both — ref: DR-006
     waits: field feedback from A and B on the rc; personas to 1.0.0 at that point.

@@ -4,7 +4,7 @@ Append-only. One line per closed task, dated, with a one-line outcome. Never rea
 asks; scripts may grep it for IDs.
 
 - 2026-11-27 · [T-01] Release contracts-v2.0.0-rc.1: v1 frozen (PR #16 knowledge-base, PR #17
-  release 1.4.0, tags contracts-v1.4.0 and archive/tech-writing-v2); Zwei brought in squashed
+  release 1.4.0, tags contracts-v1.4.0 and archive/tech-writing-v2); Ordnung brought in squashed
   (PR #18, merge d2d3ebb); tag contracts-v2.0.0-rc.1 and GitHub pre-release published.
 - 2026-11-28 · [T-09] Implement batching (DR-005) and agent/estimates.md: PR #21 merged 2026-11-27
   (merge c4529aa) — checker batch slots, `ordnung-board` Batches, `iac-release` batch-PR rule,

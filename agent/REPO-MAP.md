@@ -21,7 +21,7 @@
 <!-- path — one line — ✅ IMPLEMENTED | 🟡 PARTIAL | 📋 PLANNED | 🗄️ ARCHIVED -->
 | Document | Status | Read when |
 |---|---|---|
-| `README.md` | ✅ | Landing page: what Ordnung-Zwei is, getting started, personas, how the loop works |
+| `README.md` | ✅ | Landing page: what Ordnung is, getting started, personas, how the loop works |
 | `CHANGELOG.md` | ✅ | Releasing; what changed since v1 (v1 history below the 2.0 entries) |
 | `docs/design.md` | 🟡 PARTIAL — the design as drafted 2026-11-25; DR-001..006 supersede where they differ | Questions about why the contract is shaped this way |
 | `docs/harness-matrix.md` | 🟡 PARTIAL — desk research, Tested column empty | Any claim about how a harness loads skills (kernel rule 10) |
@@ -35,6 +35,7 @@
 | `docs/decisions/006-v1-frozen-under-a-tag.md` | ✅ ACCEPTED | v1 reference, versioning, dogfooding |
 | `docs/decisions/007-windows-install-copies-instead-of-linking.md` | ✅ ACCEPTED | Installing on Windows, `--copy`, LF output, `python` vs `python3` |
 | `docs/decisions/008-commands-assume-a-posix-shell.md` | ✅ ACCEPTED | The kernel's shell assumption, iac control node, why no per-command sweep |
+| `docs/decisions/009-the-project-is-named-ordnung.md` | ✅ ACCEPTED | The project's name: "Ordnung", the Zwei suffix dropped |
 
 ## Area maps
 <!-- agent/maps/<area>.md — when to read it -->

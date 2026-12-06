@@ -1,7 +1,7 @@
 # PROJECT — what must stay true across tasks (≤ 80 lines; one line per entry, detail in docs/)
 
 ## Purpose
-Ordnung-Zwei: a drop-in agent contract (a kernel plus skills plus a checker) for projects run by
+Ordnung: a drop-in agent contract (a kernel plus skills plus a checker) for projects run by
 AI coding agents. It keeps agents steered through compaction, across harnesses, and across
 tactical and strategic work. Personas specialise it; this repository runs its own (DR-006).
 
@@ -23,7 +23,9 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 
 ## Waiting on the user
 <!-- Q-NN: the question — options — blocking what — since YYYY-MM-DD -->
-- none
+- Q-01: Skill-naming scheme — (A) `ord-<persona>-<name>` keeping today's prefixes, (B) expand the
+  cryptic ones (`gh`→`game`, `kb`→`knowledge`?), plus: move `adv-grilling` to core under a new name,
+  and whether the three `*-python` skills consolidate into one — blocks T-24 — since 2026-12-06
 
 ## Tracks
 <!-- name — state — tasks — detail -->
@@ -33,4 +35,4 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 - Field tests — A (advisory), B (iac); feedback log — T-04, T-05, T-09 — docs/field-tests/feedback.md
 - Persona ports from v1 — game-hosting, advisory, iac done; others not — T-06, T-07 — docs/lineage.md
 
-last_reviewed: 2026-11-27
+last_reviewed: 2026-12-06
