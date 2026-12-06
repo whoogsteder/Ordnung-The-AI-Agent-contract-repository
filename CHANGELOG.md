@@ -80,6 +80,17 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
     old ones. References to old names in `agent/` memory files are project data and are updated
     as tasks are touched.
 
+### Fixed
+- **Windows install friction** (field test 2026-12-06, `docs/field-tests/feedback_windows_install.md`;
+  the install path itself works — these are the edges it found):
+  - The README and `install.ps1`'s help now carry the `-ExecutionPolicy Bypass` form: on a fresh
+    Windows client every policy scope is `Undefined` (effective `Restricted`), so the documented
+    `.\tools\install.ps1 ...` fails with "running scripts is disabled on this system".
+  - The installer normalises copied files to LF (`copy_lf`): a source checkout with
+    `core.autocrlf=true` dragged CRLF into the target's `agent/ordnung_check`. Harmless today
+    (CPython tolerates CRLF), fatal for anything executed via a shebang. Three tests cover it.
+  - README notes the console-codepage mojibake (`chcp 65001`) so it is not mistaken for a file bug.
+
 ## [2.0.0-rc.1] - 2026-11-27
 
 Ordnung replaces the v1 contract set. Same principle (durable state lives in files), new

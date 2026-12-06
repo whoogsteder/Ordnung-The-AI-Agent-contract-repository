@@ -17,7 +17,8 @@ It never touches agent/PROJECT.md, STATUS.md, REPO-MAP.md or any project file.
 --copy (DR-007, what tools/install.ps1 passes): each --link target gets a copy of the skill tree
 instead of a symlink, because creating a symlink on Windows needs Developer Mode or admin. The
 skills then exist twice; `.agents/skills/` stays the canonical one. Generated text files are
-written with LF on every platform, so the pre-commit hook's `#!/bin/sh` keeps a usable shebang.
+written with LF on every platform, and copied files are normalised to LF (a CRLF source checkout
+must not drag CRLF into the target), so the pre-commit hook's `#!/bin/sh` keeps a usable shebang.
 
 --dev (only for this repository installing its own contract, "eat your own dogfood"): skills,
 the checker, the templates and persona.md become relative symlinks into the source tree instead
@@ -78,10 +79,21 @@ def render_agents(name: str) -> str:
                 .replace("{{DECISIONS_DIR}}", decision_scheme(meta)[1]))
 
 
+def copy_lf(src, dst) -> None:
+    """Byte copy with CRLF normalised to LF. A CRLF source checkout (core.autocrlf=true) must not
+    drag CRLF into the target — ordnung_check arrived with 298 CR bytes in a field test on
+    2026-12-06. Files with a NUL byte are treated as binary and copied verbatim."""
+    data = Path(src).read_bytes()
+    if b"\0" not in data:
+        data = data.replace(b"\r\n", b"\n")
+    Path(dst).write_bytes(data)
+
+
 def copy_tree(src: Path, dst: Path) -> None:
     if dst.exists():
         shutil.rmtree(dst)
-    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("evals", "*-workspace", "__pycache__"))
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("evals", "*-workspace", "__pycache__"),
+                    copy_function=copy_lf)
 
 
 def place(src: Path, dst: Path, dev: bool) -> None:
@@ -95,7 +107,7 @@ def place(src: Path, dst: Path, dev: bool) -> None:
     elif src.is_dir():
         copy_tree(src, dst)
     else:
-        shutil.copy2(src, dst)
+        copy_lf(src, dst)
 
 
 def install(target: Path, persona: str, links: list[str], force: bool, dev: bool = False,

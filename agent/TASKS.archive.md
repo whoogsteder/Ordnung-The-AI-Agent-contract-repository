@@ -41,3 +41,13 @@ asks; scripts may grep it for IDs.
   `ordnung-grilling`; installer, kernel template and tests updated; CHANGELOG carries the breaking
   entry and migration; five personas bumped MINOR (commit 95147b1). Merged skills have no eval
   cases yet — T-25. pytest 54 passed, checker ok.
+- 2026-12-06 · [T-16] Rewrite README.md as an introduction: PR #23 merged (84e944a); the operator
+  reviewed and confirmed. The README is on main.
+- 2026-12-06 · [T-17] Windows install: the operator's smoke test passed — install.ps1 + --copy,
+  checker, pre-commit hook, LF discipline and harness discovery all behaved on Windows (verdict and
+  evidence in docs/field-tests/feedback_windows_install.md). The three friction items it found
+  closed into T-26.
+- 2026-12-06 · [T-26] Process the Windows install field feedback: README + install.ps1 help carry
+  the -ExecutionPolicy Bypass form; the installer normalises copied files to LF (copy_lf, three new
+  tests, 57 passed); console-codepage note; feedback file committed with the account name
+  genericised (commit 0a38fa1).

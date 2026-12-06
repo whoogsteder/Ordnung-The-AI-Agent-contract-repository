@@ -9,7 +9,7 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-(empty — T-24 closed 2026-12-06; the rest of the board waits on the operator: T-16, T-17, T-10)
+(empty — T-26 closed 2026-12-06; T-10 waits on the operator's go for 2.0.0 final)
 
 ## NEXT
 - [T-02] Eval iteration 2 for resume/checkpoint/delegate — owner: agent — ref: REQ-06
@@ -50,18 +50,13 @@ The section is the status: move the line, never copy it. IDs are never reused.
     baseline that drafts without a confirmed brief.
     done: one case per skill with a discriminating assertion, graded into grading.json per `ord-ca-evals`.
 
+- [T-27] Scope and build the new persona — owner: both
+    The operator was prompted to build a new persona (2026-12-06) and will come back to it;
+    the scope is the operator's to state.
+    done: written at claim time.
+
 ## WAITING
 
 - [T-10] Release contracts-v2.0.0 (final) — owner: both — ref: DR-006
-    waits: field feedback from A and B on the rc; personas to 1.0.0 at that point.
-
-- [T-16] Rewrite README.md as an introduction, not a release note — owner: both — ref: DR-006
-    waits: the operator approves the README and the PR merges to `main`.
-    The rewrite is committed on `docs_readme_introduction` (2a68f95); checker and pytest were green.
-
-- [T-17] Windows support: its own installer that copies instead of symlinking — owner: both — ref: REQ-02
-    waits: the operator's go to push, and one Windows smoke test — `.\tools\install.ps1 <proj>
-    -Persona iac`, then `git commit` in that project to prove the hook fires.
-    Operator's decision 2026-12-03 (DR-007), grown 2026-12-04 with the OS-audit decisions (DR-008);
-    T-19, T-20 and T-21 closed into this line. Implementation and 6 tests committed; not closeable
-    from Linux because the copy path is derived from documented stdlib behaviour, not run on Windows.
+    waits: the operator's go — field feedback has arrived (iac in use, no changes needed; Windows
+    install verified); personas to 1.0.0 at that point.
