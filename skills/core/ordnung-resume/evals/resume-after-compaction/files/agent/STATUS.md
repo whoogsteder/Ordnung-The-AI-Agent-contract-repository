@@ -4,7 +4,7 @@
 task: T-7 scheduled backups via BACKUP_CRON
 status: IN_PROGRESS
 next_action: Write the chosen schedule into enshrouded.env.example and deploy with docker compose up -d.
-skills: [ordnung-checkpoint, gh-compose]
+skills: [ordnung-checkpoint, ord-gh-compose]
 constraints:
   - only BACKUP_CRON may change in the env file
 files: enshrouded.env.example, docker-compose.yml

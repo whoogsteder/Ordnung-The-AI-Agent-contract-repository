@@ -45,12 +45,12 @@ If you cannot tell whether your context was summarized, assume it was.
 | `ordnung-ledger` | a requirement, decision or user-pending question appears; files added/moved |
 | `ordnung-delegate` | work needs many reads, a long debug, or parallel pieces |
 | `ordnung-bootstrap` | `agent/PROJECT.md` missing |
-| `iac-python` | writing or reviewing Python: style, structure, packaging, versioning, paired docs |
-| `iac-ansible` | playbooks, roles, inventory, vault, collections, running Ansible from code |
-| `iac-terraform` | Terraform/OpenTofu or Terragrunt modules, state, plans |
-| `iac-verification` | claiming something works, writing tests, test tiers, golden files, porting legacy code, docs-integrity |
-| `iac-live` | touching a lab or live device or environment, probes, fixtures from devices, LAB notes, read-only reference repos |
-| `iac-release` | branches, PRs, versions, changelog, tags, bundles, deploying to an environment |
+| `ordnung-python` | writing or reviewing Python: style, structure, packaging, versioning, paired docs |
+| `ord-iac-ansible` | playbooks, roles, inventory, vault, collections, running Ansible from code |
+| `ord-iac-terraform` | Terraform/OpenTofu or Terragrunt modules, state, plans |
+| `ord-iac-verification` | claiming something works, writing tests, test tiers, golden files, porting legacy code, docs-integrity |
+| `ord-iac-live` | touching a lab or live device or environment, probes, fixtures from devices, LAB notes, read-only reference repos |
+| `ord-iac-release` | branches, PRs, versions, changelog, tags, bundles, deploying to an environment |
 
 If your harness does not load skills by itself, read `.agents/skills/<name>/SKILL.md` directly.
 

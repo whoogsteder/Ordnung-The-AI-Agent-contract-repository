@@ -4,7 +4,7 @@ Append-only. One line per closed task, dated, with a one-line outcome. Never rea
 asks; scripts may grep it for IDs.
 
 - 2026-11-27 · [T-01] Release contracts-v2.0.0-rc.1: v1 frozen (PR #16 knowledge-base, PR #17
-  release 1.4.0, tags contracts-v1.4.0 and archive/tech-writing-v2); Zwei brought in squashed
+  release 1.4.0, tags contracts-v1.4.0 and archive/tech-writing-v2); Ordnung brought in squashed
   (PR #18, merge d2d3ebb); tag contracts-v2.0.0-rc.1 and GitHub pre-release published.
 - 2026-11-28 · [T-09] Implement batching (DR-005) and agent/estimates.md: PR #21 merged 2026-11-27
   (merge c4529aa) — checker batch slots, `ordnung-board` Batches, `iac-release` batch-PR rule,
@@ -12,3 +12,32 @@ asks; scripts may grep it for IDs.
 - 2026-11-28 · [T-07] Port the knowledge-base persona from v1: PR #20 merged 2026-11-27
   (merge 398dd8d) — `personas/knowledge-base/` with persona.md and nine `kb-*` skills, lineage rows
   with v1 tag links, README row and CHANGELOG entry. Eval cases remain T-13.
+- 2026-12-03 · [T-14] Port v1 game-hosting `python.md` into `gh-python`: PR #22 merged 2026-11-29
+  (merge a39db61) — `personas/game-hosting/skills/gh-python/`, persona 0.3.0-draft, lineage row and
+  README row current. Eval case remains T-15.
+- 2026-12-04 · [T-19] Decide the iac persona's stance on a Windows control node: operator picked (a) —
+  `personas/iac/persona.md` gained a *Host assumptions* section (POSIX or WSL control node, because
+  Ansible has none on Windows). Applied under T-17, DR-008.
+- 2026-12-04 · [T-20] Decide the PDF round-trip tool in `adv-review`: operator picked (b) — the rule
+  names the action and lists `pandoc`, `pdftotext` or a Python library as the host allows.
+  Applied under T-17.
+- 2026-12-04 · [T-21] Make the contract's own commands runnable on a Windows host: scrapped — the
+  operator chose to state the assumption once in the kernel (DR-008) rather than pay a line per
+  command in every project; the kernel line ships under T-17.
+- 2026-12-06 · [T-22] Drop the "Zwei" suffix — the project is named Ordnung: 29 tracked files
+  renamed plus the ZWEI constant → REPO_ROOT (commit 5cd9ba0, DR-009); remaining mentions are only
+  the decision and board lines retiring the name itself; pytest 54 passed, checker ok, AGENTS.md
+  re-rendered.
+- 2026-12-06 · [T-18] Fix the phantom "kernel rule 13" citation in kb-corpus: it now cites rule 12,
+  the owner's-go rule the persona actually defines (commit 5fb215d); a grep for `rule 1[3-9]`
+  across skills, personas, kernel and templates is empty; pytest 54 passed.
+- 2026-12-06 · [T-23] Generalise the persona-exclusion example in ordnung-board: the iac-release
+  citation is gone and the criterion is stated generically (commit 5fb215d); no persona-specific
+  skill or rule remains in skills/core; pytest 54 passed.
+- 2026-12-06 · [T-15] Eval case for gh-python: scrapped — gh-python merges into the generic
+  ordnung-python (DR-010); its eval rides with T-25.
+- 2026-12-06 · [T-24] Apply the skill-naming scheme (T-24, DR-010): 23 persona skills renamed
+  `ord-<prefix>-*`; `skills/generic/` created with merged `ordnung-python` and genericised
+  `ordnung-grilling`; installer, kernel template and tests updated; CHANGELOG carries the breaking
+  entry and migration; five personas bumped MINOR (commit 95147b1). Merged skills have no eval
+  cases yet — T-25. pytest 54 passed, checker ok.

@@ -40,11 +40,11 @@ If you cannot tell whether your context was summarized, assume it was.
 | `ordnung-ledger` | a requirement, decision or user-pending question appears; files added/moved |
 | `ordnung-delegate` | work needs many reads, a long debug, or parallel pieces |
 | `ordnung-bootstrap` | `agent/PROJECT.md` missing |
-| `gh-compose` | compose file, env file, images/digests, ports, volumes, Windows/Linux portability |
-| `gh-steamcmd` | acquiring/updating a Steam-distributed server, Wine/Proton variants, game licensing |
-| `gh-web-panel` | anything in the bundled control panel: auth, TLS, proxy, exposure, container control |
-| `gh-verification` | claiming something works, writing tests, adopting upstream changes |
-| `gh-operator-docs` | README, quickstart, troubleshooting, procedures, error messages |
+| `ord-gh-compose` | compose file, env file, images/digests, ports, volumes, Windows/Linux portability |
+| `ord-gh-steamcmd` | acquiring/updating a Steam-distributed server, Wine/Proton variants, game licensing |
+| `ord-gh-web-panel` | anything in the bundled control panel: auth, TLS, proxy, exposure, container control |
+| `ord-gh-verification` | claiming something works, writing tests, adopting upstream changes |
+| `ord-gh-operator-docs` | README, quickstart, troubleshooting, procedures, error messages |
 
 If your harness does not load skills by itself, read `.agents/skills/<name>/SKILL.md` directly.
 

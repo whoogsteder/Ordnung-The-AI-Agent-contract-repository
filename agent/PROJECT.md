@@ -1,7 +1,7 @@
 # PROJECT — what must stay true across tasks (≤ 80 lines; one line per entry, detail in docs/)
 
 ## Purpose
-Ordnung-Zwei: a drop-in agent contract (a kernel plus skills plus a checker) for projects run by
+Ordnung: a drop-in agent contract (a kernel plus skills plus a checker) for projects run by
 AI coding agents. It keeps agents steered through compaction, across harnesses, and across
 tactical and strategic work. Personas specialise it; this repository runs its own (DR-006).
 
@@ -14,6 +14,8 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 - REQ-05: v1 personas stay available as reference, at tag contracts-v1.4.0 (DR-006) — operator, 2026-11-25 / 2026-11-27 — active
 - REQ-06: Create and change skills with the skill-creator workflow (draft, evals, iterate) — operator, 2026-11-25 — active
 - REQ-07: Field tests run on self-hosted models too (Qwen3.8-flash via OpenCode); keep context cost low — operator, 2026-11-26 — active
+- REQ-08: The tooling installs and runs on Windows as well as Linux/macOS, without Developer Mode or admin — operator, 2026-12-03 (DR-007) — active
+- REQ-09: The contract states its host assumptions instead of paying context for every alternative — operator, 2026-12-04 (DR-008) — active
 
 ## Decisions
 <!-- Open decisions only (DR-NNN in docs/decisions/, DR-004). Accepted ones: REPO-MAP index. -->
@@ -21,7 +23,7 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 
 ## Waiting on the user
 <!-- Q-NN: the question — options — blocking what — since YYYY-MM-DD -->
-- none
+- none (Q-01 answered 2026-12-06: DR-010)
 
 ## Tracks
 <!-- name — state — tasks — detail -->
@@ -31,4 +33,4 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 - Field tests — A (advisory), B (iac); feedback log — T-04, T-05, T-09 — docs/field-tests/feedback.md
 - Persona ports from v1 — game-hosting, advisory, iac done; others not — T-06, T-07 — docs/lineage.md
 
-last_reviewed: 2026-11-27
+last_reviewed: 2026-12-06

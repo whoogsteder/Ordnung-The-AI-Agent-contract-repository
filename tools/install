@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""install — put an Ordnung-Zwei contract into a project.
+"""install — put an Ordnung contract into a project.
 
     tools/install <target-dir> --persona <name> [--link .claude/skills ...] [--force] [--dev]
+    tools/install.ps1 <target-dir> --persona <name>        (Windows: the same, with --copy)
 
 Writes into the target:
   AGENTS.md                       kernel rendered with the persona's lines (never overwritten
@@ -12,6 +13,11 @@ Writes into the target:
   agent/ordnung_check, agent/templates/, agent/persona.md, agent/ordnung.toml (kept if present)
   licenses/                       only when the project is not bootstrapped yet
 It never touches agent/PROJECT.md, STATUS.md, REPO-MAP.md or any project file.
+
+--copy (DR-007, what tools/install.ps1 passes): each --link target gets a copy of the skill tree
+instead of a symlink, because creating a symlink on Windows needs Developer Mode or admin. The
+skills then exist twice; `.agents/skills/` stays the canonical one. Generated text files are
+written with LF on every platform, so the pre-commit hook's `#!/bin/sh` keeps a usable shebang.
 
 --dev (only for this repository installing its own contract, "eat your own dogfood"): skills,
 the checker, the templates and persona.md become relative symlinks into the source tree instead
@@ -26,13 +32,22 @@ import shutil
 import sys
 from pathlib import Path
 
-ZWEI = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
 POINTER = "@AGENTS.md\n"
 COPILOT = "Follow the agent contract in AGENTS.md at the repository root before anything else.\n"
+COPY_MARKER = ".ordnung-copy"
+COPY_NOTE = ("Generated copy of .agents/skills — do not edit here.\n"
+             "Edit .agents/skills/<name>/SKILL.md and re-run the installer.\n")
+
+
+def write_lf(path: Path, text: str) -> None:
+    """Write with LF on every platform (DR-007). Path.write_text translates \\n to os.linesep,
+    which would give the pre-commit hook a CRLF shebang Git for Windows cannot exec."""
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def read_persona(name: str) -> tuple[dict[str, str], str, str]:
-    p = ZWEI / "personas" / name / "persona.md"
+    p = REPO_ROOT / "personas" / name / "persona.md"
     text = p.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     if not m:
@@ -55,7 +70,7 @@ def decision_scheme(meta: dict[str, str]) -> tuple[str, str]:
 
 def render_agents(name: str) -> str:
     meta, rules, skills = read_persona(name)
-    tmpl = (ZWEI / "kernel/AGENTS.md.tmpl").read_text(encoding="utf-8")
+    tmpl = (REPO_ROOT / "kernel/AGENTS.md.tmpl").read_text(encoding="utf-8")
     return (tmpl.replace("{{PERSONA_TITLE}}", meta["title"])
                 .replace("{{PERSONA_ROLE}}", meta["role"])
                 .replace("{{PERSONA_RULES}}", rules)
@@ -83,32 +98,46 @@ def place(src: Path, dst: Path, dev: bool) -> None:
         shutil.copy2(src, dst)
 
 
-def install(target: Path, persona: str, links: list[str], force: bool, dev: bool = False) -> list[str]:
+def install(target: Path, persona: str, links: list[str], force: bool, dev: bool = False,
+            copy: bool = False) -> list[str]:
+    """Install the contract. `copy` puts a real copy in each link target instead of a symlink
+    (DR-007: Windows cannot create symlinks without Developer Mode)."""
     done: list[str] = []
     target.mkdir(parents=True, exist_ok=True)
 
     agents = target / "AGENTS.md"
     out = agents if (force or not agents.exists()) else target / "AGENTS.md.ordnung-new"
-    out.write_text(render_agents(persona), encoding="utf-8")
+    write_lf(out, render_agents(persona))
     done.append(str(out.relative_to(target)))
 
     for rel, content in (("CLAUDE.md", POINTER), (".github/copilot-instructions.md", COPILOT)):
         p = target / rel
         if not p.exists():
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(content, encoding="utf-8")
+            write_lf(p, content)
             done.append(rel)
 
     skills = target / ".agents/skills"
     skills.mkdir(parents=True, exist_ok=True)
-    for src in [*(ZWEI / "skills/core").iterdir(), *(ZWEI / "personas" / persona / "skills").iterdir()]:
+    for src in [*(REPO_ROOT / "skills/core").iterdir(), *(REPO_ROOT / "skills/generic").iterdir(),
+                *(REPO_ROOT / "personas" / persona / "skills").iterdir()]:
         if (src / "SKILL.md").is_file():
             place(src, skills / src.name, dev)
             done.append(f".agents/skills/{src.name}")
 
     for rel in links:
         link = target / rel
-        if link.is_symlink() or not link.exists():
+        if copy:
+            if link.is_symlink():
+                link.unlink()
+            elif link.exists() and not (link / COPY_MARKER).is_file():
+                done.append(f"SKIPPED {rel}: exists and is not an Ordnung copy — merge by hand")
+                continue
+            link.parent.mkdir(parents=True, exist_ok=True)
+            copy_tree(skills, link)
+            write_lf(link / COPY_MARKER, COPY_NOTE)
+            done.append(f"{rel} (copy of .agents/skills)")
+        elif link.is_symlink() or not link.exists():
             if link.is_symlink():
                 link.unlink()
             link.parent.mkdir(parents=True, exist_ok=True)
@@ -119,40 +148,43 @@ def install(target: Path, persona: str, links: list[str], force: bool, dev: bool
 
     agent = target / "agent"
     agent.mkdir(exist_ok=True)
-    place(ZWEI / "tools/ordnung_check", agent / "ordnung_check", dev)
-    place(ZWEI / "templates/agent", agent / "templates", dev)
-    place(ZWEI / "personas" / persona / "persona.md", agent / "persona.md", dev)
+    place(REPO_ROOT / "tools/ordnung_check", agent / "ordnung_check", dev)
+    place(REPO_ROOT / "templates/agent", agent / "templates", dev)
+    place(REPO_ROOT / "personas" / persona / "persona.md", agent / "persona.md", dev)
     done += ["agent/ordnung_check", "agent/templates/", "agent/persona.md"]
 
     settings = agent / "ordnung.toml"
     if not settings.exists():
         prefix, ddir = decision_scheme(read_persona(persona)[0])
-        settings.write_text("# Ordnung-Zwei project settings, read by agent/ordnung_check\n"
-                            f'[decisions]\nprefix = "{prefix}"\ndir = "{ddir}"\n', encoding="utf-8")
+        write_lf(settings, "# Ordnung project settings, read by agent/ordnung_check\n"
+                           f'[decisions]\nprefix = "{prefix}"\ndir = "{ddir}"\n')
         done.append("agent/ordnung.toml")
 
-    if not (agent / "PROJECT.md").exists() and (ZWEI / "kernel/licenses").is_dir():
+    if not (agent / "PROJECT.md").exists() and (REPO_ROOT / "kernel/licenses").is_dir():
         if not (target / "licenses").exists() and not (target / "LICENSE").exists():
-            shutil.copytree(ZWEI / "kernel/licenses", target / "licenses")
+            shutil.copytree(REPO_ROOT / "kernel/licenses", target / "licenses")
             done.append("licenses/")
     return done
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Install an Ordnung-Zwei contract into a project.")
+    ap = argparse.ArgumentParser(description="Install an Ordnung contract into a project.")
     ap.add_argument("target", type=Path)
     ap.add_argument("--persona", required=True)
     ap.add_argument("--link", action="append", default=None,
-                    help="extra skill-dir symlink(s), default .claude/skills")
+                    help="extra skill-dir link(s), default .claude/skills")
     ap.add_argument("--force", action="store_true", help="overwrite an existing AGENTS.md")
+    ap.add_argument("--copy", action="store_true",
+                    help="copy each link target instead of symlinking it (what install.ps1 uses)")
     ap.add_argument("--dev", action="store_true",
                     help="symlink instead of copy (this repository's own contract only)")
     a = ap.parse_args(argv)
-    if not (ZWEI / "personas" / a.persona / "persona.md").is_file():
+    if not (REPO_ROOT / "personas" / a.persona / "persona.md").is_file():
         print(f"unknown persona {a.persona!r}; have: "
-              f"{', '.join(sorted(p.name for p in (ZWEI / 'personas').iterdir()))}")
+              f"{', '.join(sorted(p.name for p in (REPO_ROOT / 'personas').iterdir()))}")
         return 1
-    for line in install(a.target.resolve(), a.persona, a.link or [".claude/skills"], a.force, a.dev):
+    for line in install(a.target.resolve(), a.persona, a.link or [".claude/skills"], a.force,
+                        a.dev, a.copy):
         print(line)
     return 0
 

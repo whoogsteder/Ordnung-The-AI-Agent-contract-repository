@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). A release of the
 contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidates are
 `contracts-vX.Y.Z-rc.N`. From 2.0.0 each persona carries its own `version` in
-`personas/<p>/persona.md` (`ca-release`). Entries for 1.x describe the v1 layout
+`personas/<p>/persona.md` (`ord-ca-release`). Entries for 1.x describe the v1 layout
 (`contracts/persona/*`), browsable at tag `contracts-v1.4.0`.
 
 ## [Unreleased]
@@ -22,7 +22,7 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   - A task that proves bigger than predicted stops, leaves the batch, goes back to NEXT, and is
     logged in **`agent/estimates.md`**, which uses a fixed one-line format and has a new
     template, `templates/agent/estimates.md`.
-  - Where this lives: `ordnung-board` (Batches), `iac-release` (what may share a PR: never ops
+  - Where this lives: `ordnung-board` (Batches), `ord-iac-release` (what may share a PR: never ops
     work or live systems except dev/test hosts and, on the operator's word, acceptance; never
     production) and iac kernel rule 12.
 - **`ordnung_check`:**
@@ -32,22 +32,57 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   - `agent/estimates.md` lines must follow the DR-005 format.
 - **Eval case** `skills/core/ordnung-board/evals/batch-member-grows`: a batched dev task turns
   out to touch the production upgrade script. Written; not yet run.
-- **`gh-python`** (`personas/game-hosting/skills/gh-python/`), taking game-hosting to 0.3.0-draft:
-  the v1 persona's always-loaded `python.md`, condensed into a triggered skill — toolchain and lock
-  as reviewed supply-chain surface, src layout with env parsed once at the edge, strict typing,
-  safe-by-default APIs, secrets, container-runtime access behind one allowlisted module, pytest tiers
-  that need no Docker, the commit-blocking gate and its suppression debt. Closes the last
-  game-hosting module that was waiting on a Python panel in a field project (`docs/lineage.md`).
+- **`ordnung-python`** (`skills/generic/`): one Python skill for every project, merging the three
+  persona-specific `*-python` skills (DR-010) — toolchain and lock as reviewed supply-chain surface,
+  src/scripts/tests layout with env parsed once at the edge, strict typing with validated models at
+  the edge, safe-by-default APIs, secrets, reproducible derivatives, serving and privileged access
+  behind one allowlisted module, pytest tiers that need no Docker, the commit-blocking gate and its
+  suppression debt, and paired docs. No eval case covers it yet (T-25).
+- **Windows install** (DR-007, REQ-08): `tools/install.ps1`, a PowerShell wrapper that runs
+  `tools/install --copy`, so `.claude/skills` is a copy of `.agents/skills` rather than a symlink —
+  creating a symlink on Windows needs Developer Mode or admin, which stopped a default install
+  partway. The copy carries a `.ordnung-copy` marker, and a `.claude/skills` that is not ours is
+  skipped rather than overwritten. Also fixed for Windows: generated files (`AGENTS.md`, the pointer
+  files, `agent/ordnung.toml`, the pre-commit hook) are written with LF, because `Path.write_text`
+  would otherwise give the hook a CRLF shebang Git for Windows cannot exec, and the hook now calls
+  `python` on Windows instead of `python3`. The POSIX installer's default is unchanged — symlink,
+  same hook text as before — so installed projects need no migration.
 
 ### Changed
+- **The kernel states its shell assumption** (DR-008, REQ-09): one line saying the commands the
+  contract names assume a POSIX shell, and that on Windows they run in Git Bash or WSL, or with
+  `python` where they say `python3`. Chosen over rewriting every `python3`, `date +%FT%R` and
+  `grep … | sort -V | tail -1` in the core skills, which would cost a line per command in every
+  project. `AGENTS.md` is re-rendered; the template is 46 lines against its 80-line cap.
+  The iac persona gained a *Host assumptions* section (POSIX or WSL control node: Ansible has none on
+  Windows), and `ord-adv-review` names the round-trip action instead of `pdftotext`. All five personas
+  bump PATCH, because the kernel is shared material.
+- **README.md** rewritten as an introduction to the project rather than a 2.0 migration note: what a
+  contract is and what it does for a first-time reader, getting started in three steps, personas by
+  role and skill coverage (their versions now live only in `persona.md`, not in a stale table), the
+  layer model and the session loop, and an invitation to author a persona. The v1 pointer is one
+  section at the bottom instead of the second thing a stranger reads. `img/ordnung_logo.png` restored
+  from tag `contracts-v1.4.0`.
 - game-hosting, advisory, iac and contract-authoring go to 0.2.0-draft, because the shared
   `ordnung-board` changed.
 - **Migration** for installed projects: re-run `tools/install <project> --persona <p>`. The
   changes are additive: a board with no `batch:` lines behaves exactly as before.
+- **BREAKING — skill naming and three categories** (DR-010):
+  - Persona skills are now named `ord-<prefix>-<name>`: `ord-iac-ansible`, `ord-kb-corpus`,
+    `ord-gh-steamcmd`, `ord-adv-review`, `ord-ca-release`, and so on. Core keeps `ordnung-*`.
+  - New category `skills/generic/` ships to every project like core and never cites a persona:
+    `ordnung-python` (merges the three `*-python` skills) and `ordnung-grilling` (was
+    `adv-grilling`).
+  - All five personas bump MINOR.
+  - **Migration:** re-run `tools/install <project> --persona <p>`, then delete the old skill
+    directories from `.agents/skills/` (and re-run `tools/install.ps1` on Windows so the
+    `.claude/skills` copy refreshes). The installer adds the new names; it does not remove the
+    old ones. References to old names in `agent/` memory files are project data and are updated
+    as tasks are touched.
 
 ## [2.0.0-rc.1] - 2026-11-27
 
-Ordnung-Zwei replaces the v1 contract set. Same principle (durable state lives in files), new
+Ordnung replaces the v1 contract set. Same principle (durable state lives in files), new
 shape: a short kernel that harnesses reload, skills loaded on demand, and the memory discipline
 enforced by a script instead of remembered. Decision records DR-001..006 in `docs/decisions/`.
 
@@ -86,9 +121,9 @@ board is kept. Point references to `rules/*.md` at the skills that replace them.
 
 ## [1.4.0] - 2026-11-27
 
-The final v1 release. From 2.0.0 the repository carries Ordnung-Zwei: a short kernel in
+The final v1 release. From 2.0.0 the repository carries Ordnung: a short kernel in
 `AGENTS.md` that harnesses reload, skills loaded on demand, and checks run by a script instead of
-remembered rules. This tag freezes v1 as the reference that Zwei's `docs/lineage.md` links into.
+remembered rules. This tag freezes v1 as the reference that Ordnung's `docs/lineage.md` links into.
 The unmerged tech-writing 2.0.0 rework, superseded by document-writing, is kept as the tag
 `archive/tech-writing-v2`.
 

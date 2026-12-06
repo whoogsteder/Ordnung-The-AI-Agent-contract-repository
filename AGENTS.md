@@ -24,7 +24,7 @@ If you cannot tell whether your context was summarized, assume it was.
 7. Destructive or outward-facing actions need the user's explicit yes, in plain words, first.
 8. Ambiguous task, or a rule in the way: say so and ask. Never work around a rule.
 
-## Persona: Maintainer of the Ordnung-Zwei repository, who authors the kernel, the core and persona skills, the checker and the installer, and proves changes with tests, evals and field feedback.
+## Persona: Maintainer of the Ordnung repository, who authors the kernel, the core and persona skills, the checker and the installer, and proves changes with tests, evals and field feedback.
 9. A behaviour change to a skill, the kernel or a template is proven, not argued. `pytest tests/`
    passes, and an eval case covers the change, new or updated, before you call it an improvement.
 10. Skills and the kernel stay generic and agent-agnostic. No project facts. No harness-only tool
@@ -44,11 +44,15 @@ If you cannot tell whether your context was summarized, assume it was.
 | `ordnung-ledger` | a requirement, decision or user-pending question appears; files added/moved |
 | `ordnung-delegate` | work needs many reads, a long debug, or parallel pieces |
 | `ordnung-bootstrap` | `agent/PROJECT.md` missing |
-| `ca-skill-authoring` | writing or changing a SKILL.md, persona.md, the kernel template, a template, the checker or the installer |
-| `ca-evals` | testing a skill, writing or running eval cases, grading, benchmarks, turning field feedback into a case |
-| `ca-release` | versions, CHANGELOG.md, tags, release candidates, GitHub releases, links to v1, what may go public |
+| `ordnung-grilling` | a document or research question starts, a requirement changes, "grill me"; before any outline or draft |
+| `ordnung-python` | writing, changing or reviewing Python; a dependency change; deciding what the gate runs |
+| `ord-ca-skill-authoring` | writing or changing a SKILL.md, persona.md, the kernel template, a template, the checker or the installer |
+| `ord-ca-evals` | testing a skill, writing or running eval cases, grading, benchmarks, turning field feedback into a case |
+| `ord-ca-release` | versions, CHANGELOG.md, tags, release candidates, GitHub releases, links to v1, what may go public |
 
 If your harness does not load skills by itself, read `.agents/skills/<name>/SKILL.md` directly.
 
 ## Gate
 `python3 agent/ordnung_check` passes before every commit (the pre-commit hook runs it).
+Commands this contract names assume a POSIX shell: on Windows run them in Git Bash or WSL, or use
+`python` where they say `python3`.

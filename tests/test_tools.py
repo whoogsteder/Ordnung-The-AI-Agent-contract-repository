@@ -4,17 +4,18 @@ from __future__ import annotations
 import importlib.machinery
 import importlib.util
 import os
+import shutil
 import time
 from datetime import datetime
 from pathlib import Path
 
 import pytest
 
-ZWEI = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def load(name: str):
-    loader = importlib.machinery.SourceFileLoader(name, str(ZWEI / "tools" / name))
+    loader = importlib.machinery.SourceFileLoader(name, str(REPO_ROOT / "tools" / name))
     spec = importlib.util.spec_from_loader(name, loader)
     mod = importlib.util.module_from_spec(spec)
     loader.exec_module(mod)
@@ -32,7 +33,7 @@ def handoff(**over: str) -> str:
         "task": "T-1 add backup cron",
         "status": "IN_PROGRESS",
         "next_action": "Run docker compose config in the throwaway dir.",
-        "skills": "[ordnung-checkpoint, gh-compose]",
+        "skills": "[ordnung-checkpoint, ord-gh-compose]",
         "constraints": "\n  - do not touch live saves",
         "files": "docker-compose.yml",
         "evidence": "none",
@@ -71,8 +72,8 @@ def test_missing_project_means_not_bootstrapped(tmp_path):
 
 
 def test_shipped_templates_are_flagged_as_unfilled(tmp_path):
-    status = (ZWEI / "templates/agent/STATUS.md").read_text()
-    code, out = run(make(tmp_path, status, (ZWEI / "templates/agent/PROJECT.md").read_text()))
+    status = (REPO_ROOT / "templates/agent/STATUS.md").read_text()
+    code, out = run(make(tmp_path, status, (REPO_ROOT / "templates/agent/PROJECT.md").read_text()))
     assert code == 1 and any("placeholder" in o for o in out)
 
 
@@ -122,7 +123,7 @@ def test_cited_ids_must_resolve(tmp_path):
 
 
 def test_checkpoint_skill_must_be_listed(tmp_path):
-    code, out = run(make(tmp_path, handoff(skills="[gh-compose]"), project()))
+    code, out = run(make(tmp_path, handoff(skills="[ord-gh-compose]"), project()))
     assert code == 1 and any("ordnung-checkpoint" in o for o in out)
 
 
@@ -131,10 +132,10 @@ def test_install_renders_kernel_and_skills(tmp_path):
     agents = (tmp_path / "AGENTS.md").read_text()
     assert "{{" not in agents
     assert "Save data is the user's crown jewel" in agents
-    assert "| `gh-compose` |" in agents and "| `ordnung-resume` |" in agents
+    assert "| `ord-gh-compose` |" in agents and "| `ordnung-resume` |" in agents
     assert len(agents.splitlines()) <= check_mod.CAPS["AGENTS.md"]
     names = {p.name for p in (tmp_path / ".agents/skills").iterdir()}
-    assert {"ordnung-resume", "ordnung-checkpoint", "gh-compose"} <= names
+    assert {"ordnung-resume", "ordnung-checkpoint", "ord-gh-compose"} <= names
     assert (tmp_path / ".claude/skills/ordnung-resume/SKILL.md").is_file()
     assert not (tmp_path / ".agents/skills/ordnung-resume/evals").exists()
     assert (tmp_path / "licenses").is_dir()
@@ -147,17 +148,73 @@ def test_install_never_overwrites_existing_agents_md(tmp_path):
     assert (tmp_path / "AGENTS.md.ordnung-new").is_file()
 
 
-PERSONAS = sorted(p.parent.name for p in ZWEI.glob("personas/*/persona.md"))
+def test_copy_link_makes_a_real_directory_not_a_symlink(tmp_path):
+    """DR-007: the Windows path cannot create symlinks, so --copy duplicates the skill tree."""
+    install_mod.install(tmp_path, "iac", [".claude/skills"], force=False, copy=True)
+    link = tmp_path / ".claude/skills"
+    assert link.is_dir() and not link.is_symlink()
+    assert (link / "ord-iac-terraform" / "SKILL.md").is_file()
+    assert (link / install_mod.COPY_MARKER).is_file()
+    src = (tmp_path / ".agents/skills/ordnung-resume/SKILL.md").read_text()
+    assert (link / "ordnung-resume/SKILL.md").read_text() == src
+    assert not (link / "ordnung-resume/evals").exists()
+
+
+def test_copy_link_replaces_only_its_own_copy(tmp_path):
+    """A hand-written `.claude/skills` is never destroyed: the installer skips it until it is gone."""
+    link = tmp_path / ".claude/skills"
+    (link / "mine").mkdir(parents=True)
+    (link / "mine/SKILL.md").write_text("hand-written, not ours\n")
+    for _ in range(2):
+        done = install_mod.install(tmp_path, "iac", [".claude/skills"], force=False, copy=True)
+        assert any("SKIPPED" in d for d in done)
+        assert (link / "mine/SKILL.md").is_file() and not (link / install_mod.COPY_MARKER).exists()
+    shutil.rmtree(link)
+    install_mod.install(tmp_path, "iac", [".claude/skills"], force=False, copy=True)
+    assert (link / install_mod.COPY_MARKER).is_file()
+
+
+def test_generated_files_are_written_with_lf(tmp_path):
+    """A CRLF shebang makes the pre-commit hook unrunnable under Git for Windows (DR-007)."""
+    install_mod.install(tmp_path, "iac", [".claude/skills"], force=False)
+    for rel in ("AGENTS.md", "CLAUDE.md", "agent/ordnung.toml"):
+        assert b"\r" not in (tmp_path / rel).read_bytes(), rel
+
+
+def test_py_cmd_is_the_interpreter_the_host_actually_has(monkeypatch):
+    monkeypatch.setattr(check_mod.sys, "platform", "win32")
+    assert check_mod.py_cmd() == "python"
+    monkeypatch.setattr(check_mod.sys, "platform", "linux")
+    assert check_mod.py_cmd() == "python3"
+
+
+def test_installed_hook_is_lf_and_names_the_host_interpreter(tmp_path, monkeypatch):
+    hooked(tmp_path, None)
+    monkeypatch.setattr(check_mod.sys, "platform", "win32")
+    assert check_mod.install_hook(tmp_path) == 0
+    raw = (tmp_path / ".git/hooks/pre-commit").read_bytes()
+    assert b"\r" not in raw
+    assert b"exec python agent/ordnung_check" in raw
+
+
+def test_windows_wrapper_delegates_with_copy():
+    """install.ps1 must stay a wrapper: one installer, not two that drift."""
+    text = (REPO_ROOT / "tools/install.ps1").read_text()
+    assert "--copy" in text and '"install"' in text
+
+
+PERSONAS = sorted(p.parent.name for p in REPO_ROOT.glob("personas/*/persona.md"))
 
 
 @pytest.mark.parametrize("persona", PERSONAS)
 def test_every_skill_listed_in_kernel_exists(persona):
     import re
-    tmpl = (ZWEI / "kernel/AGENTS.md.tmpl").read_text()
-    text = (ZWEI / "personas" / persona / "persona.md").read_text()
+    tmpl = (REPO_ROOT / "kernel/AGENTS.md.tmpl").read_text()
+    text = (REPO_ROOT / "personas" / persona / "persona.md").read_text()
     listed = set(re.findall(r"^\| `([a-z-]+)` \|", tmpl + text, re.M))
-    shipped = {p.parent.name for p in [*ZWEI.glob("skills/core/*/SKILL.md"),
-                                       *ZWEI.glob(f"personas/{persona}/skills/*/SKILL.md")]}
+    shipped = {p.parent.name for p in [*REPO_ROOT.glob("skills/core/*/SKILL.md"),
+                                       *REPO_ROOT.glob("skills/generic/*/SKILL.md"),
+                                       *REPO_ROOT.glob(f"personas/{persona}/skills/*/SKILL.md")]}
     assert listed == shipped
 
 
@@ -295,21 +352,22 @@ def test_a_foreign_hook_is_left_alone(tmp_path):
 def test_root_agents_md_is_the_rendered_kernel():
     """The repo runs its own contract; re-render after kernel or persona changes:
     tools/install . --persona contract-authoring --dev --force"""
-    assert (ZWEI / "AGENTS.md").read_text() == install_mod.render_agents("contract-authoring")
+    assert (REPO_ROOT / "AGENTS.md").read_text() == install_mod.render_agents("contract-authoring")
 
 
 def test_dev_install_links_every_shipped_skill():
-    skills = ZWEI / ".agents/skills"
-    expected = {p.parent.name for p in [*ZWEI.glob("skills/core/*/SKILL.md"),
-                                        *ZWEI.glob("personas/contract-authoring/skills/*/SKILL.md")]}
+    skills = REPO_ROOT / ".agents/skills"
+    expected = {p.parent.name for p in [*REPO_ROOT.glob("skills/core/*/SKILL.md"),
+                                        *REPO_ROOT.glob("skills/generic/*/SKILL.md"),
+                                        *REPO_ROOT.glob("personas/contract-authoring/skills/*/SKILL.md")]}
     assert {p.name for p in skills.iterdir()} == expected
     assert all((skills / n).is_symlink() for n in expected)
-    assert (ZWEI / "agent/ordnung_check").resolve() == (ZWEI / "tools/ordnung_check").resolve()
+    assert (REPO_ROOT / "agent/ordnung_check").resolve() == (REPO_ROOT / "tools/ordnung_check").resolve()
 
 
 def test_lineage_links_point_at_tags():
     import re
-    text = "\n".join(p.read_text() for p in [ZWEI / "docs/lineage.md", ZWEI / "README.md"])
+    text = "\n".join(p.read_text() for p in [REPO_ROOT / "docs/lineage.md", REPO_ROOT / "README.md"])
     refs = re.findall(r"Ordnung-The-AI-Agent-contract-repository/(?:tree|blob)/([^/)\s>]+)", text)
     assert refs, "lineage must link into the v1 tag"
     assert all(r.startswith(("contracts-v", "archive/")) for r in refs), refs
@@ -339,7 +397,7 @@ def _field_name_hits(text: str) -> bool:
 
 
 def test_shipped_text_names_no_field_project():
-    hits = [str(p.relative_to(ZWEI)) for p in ZWEI.rglob("*")
+    hits = [str(p.relative_to(REPO_ROOT)) for p in REPO_ROOT.rglob("*")
             if p.is_file() and not p.is_symlink() and ".git" not in p.parts
             and not any(part.endswith("-workspace") or part == "__pycache__" for part in p.parts)
             and p.suffix in {".md", ".py", ".yaml", ".yml", ".toml", ".tmpl", ".sh", ""}

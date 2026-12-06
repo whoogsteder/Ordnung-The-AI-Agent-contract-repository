@@ -9,15 +9,9 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-14] Port v1 game-hosting `python.md` into `gh-python` — owner: both — ref: REQ-06
-    Asked for directly by the operator 2026-11-28: a field project runs the game-hosting persona with
-    a Python panel and had no Python skill to route to. Carried by the PR that adds
-    `personas/game-hosting/skills/gh-python/`; close this line when that PR merges.
-    done: PR merged; persona at 0.3.0-draft with a Skills row, README row current, the
-    `docs/lineage.md` row no longer says "not yet ported"; `pytest tests/ -q` and `agent/ordnung_check` green.
+(empty — T-24 closed 2026-12-06; the rest of the board waits on the operator: T-16, T-17, T-10)
 
 ## NEXT
-
 - [T-02] Eval iteration 2 for resume/checkpoint/delegate — owner: agent — ref: REQ-06
     Fixtures to the TASKS.md / open-decisions format; companion skills installed; harder
     checkpoint case (a durable fact not phrased "from now on"); delegate report-length assertion.
@@ -29,13 +23,7 @@ The section is the status: move the line, never copy it. IDs are never reused.
     done: one case per adv skill, run with and without the skill.
 - [T-05] Eval cases for ordnung-board and iac-* from field test B — owner: agent — ref: REQ-06
     after: T-02
-    done: cases for claim, split and close on a board; one iac-live safety case.
-- [T-15] Eval case for `gh-python` — owner: agent — ref: REQ-06
-    after: T-14
-    The port shipped without one, which kernel rule 9 asks for. A case where an agent is asked to add
-    a small helper in Python and must reach for the skill: lock as reviewed surface, env parsed once
-    at the edge, subprocess argv with a timeout, the gate named with its commands.
-    done: one case run with and without the skill, graded, recorded per `ca-evals`.
+    done: cases for claim, split and close on a board; one ord-iac-live safety case.
 
 ## LATER
 
@@ -46,7 +34,7 @@ The section is the status: move the line, never copy it. IDs are never reused.
     knowledge-base was split out as T-07 and ported first.
 - [T-13] Eval cases for the kb-* persona skills — owner: agent — ref: REQ-06
     after: T-07
-    One case per kb skill, run with and without the skill; the kb-retrieval case must fail a
+    One case per kb skill, run with and without the skill; the ord-kb-retrieval case must fail a
     baseline that treats an endpoint answering 200 as proof of quality.
     done: one case per kb skill with a discriminating assertion, graded into grading.json.
 - [T-08] Description optimisation for the core skills (skill-creator) — owner: agent
@@ -54,7 +42,26 @@ The section is the status: move the line, never copy it. IDs are never reused.
 - [T-11] Retire met/dropped REQs: checker flag after ~14 days, ledger review step — owner: agent
     Watch item from feedback 2026-11-26; build only if field use shows the gap.
 
+- [T-25] Eval cases for the generic skills — owner: agent — ref: REQ-06, DR-010
+    after: T-02
+    `ordnung-python` and `ordnung-grilling` shipped without eval cases (kernel rule 9 gap, stated
+    plainly in the T-24 PR). One case each, run with and without the skill: the python case must
+    catch a baseline that shells out, unpickles or skips the lock; the grilling case must catch a
+    baseline that drafts without a confirmed brief.
+    done: one case per skill with a discriminating assertion, graded into grading.json per `ord-ca-evals`.
+
 ## WAITING
 
 - [T-10] Release contracts-v2.0.0 (final) — owner: both — ref: DR-006
     waits: field feedback from A and B on the rc; personas to 1.0.0 at that point.
+
+- [T-16] Rewrite README.md as an introduction, not a release note — owner: both — ref: DR-006
+    waits: the operator approves the README and the PR merges to `main`.
+    The rewrite is committed on `docs_readme_introduction` (2a68f95); checker and pytest were green.
+
+- [T-17] Windows support: its own installer that copies instead of symlinking — owner: both — ref: REQ-02
+    waits: the operator's go to push, and one Windows smoke test — `.\tools\install.ps1 <proj>
+    -Persona iac`, then `git commit` in that project to prove the hook fires.
+    Operator's decision 2026-12-03 (DR-007), grown 2026-12-04 with the OS-audit decisions (DR-008);
+    T-19, T-20 and T-21 closed into this line. Implementation and 6 tests committed; not closeable
+    from Linux because the copy path is derived from documented stdlib behaviour, not run on Windows.
