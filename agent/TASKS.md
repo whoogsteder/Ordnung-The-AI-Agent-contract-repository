@@ -9,13 +9,7 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-24] Apply the skill-naming scheme — owner: both — ref: REQ-02, DR-010
-    Q-01 answered 2026-12-06: scheme A (`ord-<prefix>-*`), core keeps `ordnung-*`, new
-    `skills/generic/` category; the three `*-python` skills merge into `ordnung-python`;
-    `adv-grilling` becomes `ordnung-grilling`. Breaking; lands with 2.0.0 final.
-    done: every persona skill named `ord-<prefix>-*`; `skills/generic/` holds `ordnung-python` and
-    `ordnung-grilling`; no old skill name survives in the tree; the installer ships generic skills;
-    CHANGELOG carries the migration; pytest and ordnung_check green; AGENTS.md re-rendered.
+(empty — T-24 closed 2026-12-06; the rest of the board waits on the operator: T-16, T-17, T-10)
 
 ## NEXT
 - [T-02] Eval iteration 2 for resume/checkpoint/delegate — owner: agent — ref: REQ-06

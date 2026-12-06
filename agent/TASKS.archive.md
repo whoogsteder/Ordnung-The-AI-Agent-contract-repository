@@ -36,3 +36,8 @@ asks; scripts may grep it for IDs.
   skill or rule remains in skills/core; pytest 54 passed.
 - 2026-12-06 · [T-15] Eval case for gh-python: scrapped — gh-python merges into the generic
   ordnung-python (DR-010); its eval rides with T-25.
+- 2026-12-06 · [T-24] Apply the skill-naming scheme (T-24, DR-010): 23 persona skills renamed
+  `ord-<prefix>-*`; `skills/generic/` created with merged `ordnung-python` and genericised
+  `ordnung-grilling`; installer, kernel template and tests updated; CHANGELOG carries the breaking
+  entry and migration; five personas bumped MINOR (commit 95147b1). Merged skills have no eval
+  cases yet — T-25. pytest 54 passed, checker ok.
