@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Ordnung! agent-contract set are documented in this file.
+All notable changes to the Ordnung agent-contract set are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html). A release of the
@@ -10,6 +10,12 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
 (`contracts/persona/*`), browsable at tag `contracts-v1.4.0`.
 
 ## [Unreleased]
+
+## [2.0.0] - 2026-12-06
+
+The final release of the 2.0 line: the shape field-tested in rc.1, with the Windows install
+feedback folded in. First stable release — all five personas go to `1.0.0` in their
+`persona.md`.
 
 ### Added
 - **Batching low-effort development tasks** (DR-005, accepted 2026-11-27):

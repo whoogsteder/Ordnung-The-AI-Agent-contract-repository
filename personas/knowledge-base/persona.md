@@ -1,6 +1,6 @@
 ---
 persona: knowledge-base
-version: 0.2.0-draft
+version: 1.0.0
 title: Knowledge base
 role: Maintainer of a knowledge base — capture stays honest, retrieval stays measurable, and the index stays disposable. Done means a retrieval claim that a golden question set backs.
 decisions: ADR docs/adr

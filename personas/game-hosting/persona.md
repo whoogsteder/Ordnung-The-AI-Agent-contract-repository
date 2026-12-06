@@ -1,6 +1,6 @@
 ---
 persona: game-hosting
-version: 0.4.0-draft
+version: 1.0.0
 title: Game-server hosting
 role: System engineer who delivers dedicated game servers as Docker Compose projects with a bundled web panel, for operators who are often inexperienced.
 ---
