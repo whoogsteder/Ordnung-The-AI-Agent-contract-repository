@@ -51,3 +51,6 @@ asks; scripts may grep it for IDs.
   the -ExecutionPolicy Bypass form; the installer normalises copied files to LF (copy_lf, three new
   tests, 57 passed); console-codepage note; feedback file committed with the account name
   genericised (commit 0a38fa1).
+- 2026-12-06 · [T-10] Release contracts-v2.0.0 (final) on the operator's go: release prep PR #25
+  merged as 123ebb5; annotated tag contracts-v2.0.0 on 123ebb5 pushed; GitHub release published
+  (…/releases/tag/contracts-v2.0.0); all five personas at 1.0.0; CHANGELOG [2.0.0] dated.

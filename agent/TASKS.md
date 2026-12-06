@@ -9,10 +9,7 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-10] Release contracts-v2.0.0 (final) — owner: both — ref: DR-006
-    The operator's go came 2026-12-06 (with the push/PR of the Windows feedback, PR #24 merged).
-    done: `contracts-v2.0.0` annotated tag on the release merge commit, pushed; GitHub release
-    published; all five personas at 1.0.0; CHANGELOG `[2.0.0]` dated.
+(empty — T-10 closed and archived 2026-12-06)
 
 ## NEXT
 - [T-02] Eval iteration 2 for resume/checkpoint/delegate — owner: agent — ref: REQ-06
