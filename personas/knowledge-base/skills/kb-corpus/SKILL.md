@@ -40,7 +40,7 @@ design comes back into a caller's context wearing the costume of a search result
 1. Build the new index alongside the old one, never over it.
 2. Run the golden question set against it and commit the report (`kb-eval`).
 3. Switch by pointer or configuration, so the switch is one reversible step.
-4. Drop the old index once the owner has given the go for that change (kernel rule 13).
+4. Drop the old index once the owner has given the go for that change (kernel rule 12).
 
 ## Layout
 ```

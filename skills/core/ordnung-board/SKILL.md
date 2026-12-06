@@ -50,8 +50,8 @@ line.
 - is low effort (a few files, well understood);
 - is low risk (no stable surface, easy to revert);
 - needs no decision, and depends on no PROPOSED one;
-- is not excluded by the persona (iac: no ops work, and nothing that touches a live system —
-  `iac-release`).
+- is not excluded by the persona — a persona's kernel rules may rule out whole classes of work
+  (for example anything touching a live system); check them before proposing.
 
 Put the proposal to the operator, and wait:
 ```
