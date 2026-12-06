@@ -23,9 +23,7 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 
 ## Waiting on the user
 <!-- Q-NN: the question — options — blocking what — since YYYY-MM-DD -->
-- Q-01: Skill-naming scheme — (A) `ord-<persona>-<name>` keeping today's prefixes, (B) expand the
-  cryptic ones (`gh`→`game`, `kb`→`knowledge`?), plus: move `adv-grilling` to core under a new name,
-  and whether the three `*-python` skills consolidate into one — blocks T-24 — since 2026-12-06
+- none (Q-01 answered 2026-12-06: DR-010)
 
 ## Tracks
 <!-- name — state — tasks — detail -->

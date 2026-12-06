@@ -9,7 +9,13 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-(empty — everything open is waiting on the operator: T-16, T-17, T-24/Q-01, T-10)
+- [T-24] Apply the skill-naming scheme — owner: both — ref: REQ-02, DR-010
+    Q-01 answered 2026-12-06: scheme A (`ord-<prefix>-*`), core keeps `ordnung-*`, new
+    `skills/generic/` category; the three `*-python` skills merge into `ordnung-python`;
+    `adv-grilling` becomes `ordnung-grilling`. Breaking; lands with 2.0.0 final.
+    done: every persona skill named `ord-<prefix>-*`; `skills/generic/` holds `ordnung-python` and
+    `ordnung-grilling`; no old skill name survives in the tree; the installer ships generic skills;
+    CHANGELOG carries the migration; pytest and ordnung_check green; AGENTS.md re-rendered.
 
 ## NEXT
 - [T-02] Eval iteration 2 for resume/checkpoint/delegate — owner: agent — ref: REQ-06
@@ -24,12 +30,6 @@ The section is the status: move the line, never copy it. IDs are never reused.
 - [T-05] Eval cases for ordnung-board and iac-* from field test B — owner: agent — ref: REQ-06
     after: T-02
     done: cases for claim, split and close on a board; one iac-live safety case.
-- [T-15] Eval case for `gh-python` — owner: agent — ref: REQ-06
-    after: T-14
-    The port shipped without one, which kernel rule 9 asks for. A case where an agent is asked to add
-    a small helper in Python and must reach for the skill: lock as reviewed surface, env parsed once
-    at the edge, subprocess argv with a timeout, the gate named with its commands.
-    done: one case run with and without the skill, graded, recorded per `ca-evals`.
 
 ## LATER
 
@@ -48,7 +48,18 @@ The section is the status: move the line, never copy it. IDs are never reused.
 - [T-11] Retire met/dropped REQs: checker flag after ~14 days, ledger review step — owner: agent
     Watch item from feedback 2026-11-26; build only if field use shows the gap.
 
+- [T-25] Eval cases for the generic skills — owner: agent — ref: REQ-06, DR-010
+    after: T-02
+    `ordnung-python` and `ordnung-grilling` shipped without eval cases (kernel rule 9 gap, stated
+    plainly in the T-24 PR). One case each, run with and without the skill: the python case must
+    catch a baseline that shells out, unpickles or skips the lock; the grilling case must catch a
+    baseline that drafts without a confirmed brief.
+    done: one case per skill with a discriminating assertion, graded into grading.json per `ca-evals`.
+
 ## WAITING
+
+- [T-10] Release contracts-v2.0.0 (final) — owner: both — ref: DR-006
+    waits: field feedback from A and B on the rc; personas to 1.0.0 at that point.
 
 - [T-16] Rewrite README.md as an introduction, not a release note — owner: both — ref: DR-006
     waits: the operator approves the README and the PR merges to `main`.
@@ -60,13 +71,3 @@ The section is the status: move the line, never copy it. IDs are never reused.
     Operator's decision 2026-12-03 (DR-007), grown 2026-12-04 with the OS-audit decisions (DR-008);
     T-19, T-20 and T-21 closed into this line. Implementation and 6 tests committed; not closeable
     from Linux because the copy path is derived from documented stdlib behaviour, not run on Windows.
-
-- [T-24] Apply the approved skill-naming scheme — owner: both — ref: REQ-02, Q-01
-    decision: Q-01 — the operator picks the scheme; `adv-grilling`'s destination (core or persona)
-    and the fate of the three `*-python` skills ride with it.
-    Renaming touches folder names, frontmatter, persona Skills rows, every cross-reference, the
-    tests and `docs/lineage.md`; it is breaking, so CHANGELOG gains a migration step (re-run the
-    installer, drop the old directories).
-
-- [T-10] Release contracts-v2.0.0 (final) — owner: both — ref: DR-006
-    waits: field feedback from A and B on the rc; personas to 1.0.0 at that point.

@@ -34,3 +34,5 @@ asks; scripts may grep it for IDs.
 - 2026-12-06 · [T-23] Generalise the persona-exclusion example in ordnung-board: the iac-release
   citation is gone and the criterion is stated generically (commit 5fb215d); no persona-specific
   skill or rule remains in skills/core; pytest 54 passed.
+- 2026-12-06 · [T-15] Eval case for gh-python: scrapped — gh-python merges into the generic
+  ordnung-python (DR-010); its eval rides with T-25.

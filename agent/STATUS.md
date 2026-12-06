@@ -1,28 +1,29 @@
 # STATUS — the task in hand (≤ 40 lines; strategic facts go to PROJECT.md)
 
 ## HANDOFF
-task: T-22, T-18, T-23
-status: DONE
-next_action: Put the Q-01 skill-naming options and the pending push/PR decision to the operator.
-skills: [ordnung-checkpoint, ordnung-board, ca-skill-authoring]
+task: T-24
+status: IN_PROGRESS
+next_action: Rename the persona skills, build the generic category, prove with pytest and the checker, then push and open the PR.
+skills: [ordnung-checkpoint, ordnung-board, ca-skill-authoring, ca-release]
 constraints:
-  - Push and PR need the operator's explicit go (kernel rule 7); everything is local commits only.
-  - No skill renaming until the operator picks a scheme (Q-01); T-24 waits on it.
-files: docs/decisions/009-the-project-is-named-ordnung.md, skills/core/ordnung-board/SKILL.md, personas/knowledge-base/skills/kb-corpus/SKILL.md, tools/, tests/test_tools.py, agent/
-evidence: T-22 commit 5cd9ba0, T-18+T-23 commit 5fb215d; pytest 54 passed; ordnung_check ok; "zwei" grep finds only the decision/board lines retiring the name
-last_update: 2026-12-06T14:44
+  - DR-010 is the scheme: `ord-<prefix>-*` persona skills, core stays `ordnung-*`, `skills/generic/` for python and grilling; generic skills never cite a persona.
+  - Public repository: no field-project names, hostnames or account names in anything committed (kernel rule 11).
+  - Push and PR were authorised by the operator 2026-12-06, after the naming work lands; T-17 still needs the operator's Windows smoke test.
+files: personas/*/skills/, skills/generic/, skills/core/ordnung-board/SKILL.md, kernel/AGENTS.md.tmpl, tools/install, tools/install.ps1, tests/test_tools.py, CHANGELOG.md, docs/
+evidence: pending
+last_update: 2026-12-06T15:48
 
 ## Plan
-- [x] Naming sweep (29 files), `ZWEI` → `REPO_ROOT`, AGENTS.md re-rendered, DR-009 recorded
-- [x] T-18: kb-corpus cites rule 12; `rule 1[3-9]` grep empty across the tree
-- [x] T-23: ordnung-board's iac example generalised; no persona facts left in skills/core
-- [x] T-22, T-18, T-23 closed and archived (2026-12-06)
-- [ ] Operator: pick the skill-naming scheme (Q-01), then T-24 runs the rename
-- [ ] Operator: go/no-go on pushing `docs_readme_introduction` (now carrying T-16, T-17, T-22,
-      T-18, T-23) and the Windows smoke test T-17 needs
+- [x] The naming question answered; DR-010 recorded; Q cleared from PROJECT.md; T-24 claimed, T-25 filed
+- [ ] Merge the three `*-python` skills into `skills/generic/ordnung-python` (keep the field-hardened rules, genericise the domain bits)
+- [ ] Move `adv-grilling` to `skills/generic/ordnung-grilling`, drop its persona citations
+- [ ] Rename the other 23 persona skills to `ord-<prefix>-*`; update every reference, persona Skills row, docs, tests, evals
+- [ ] Installer ships `skills/generic/`; kernel template gains the generic rows; AGENTS.md re-rendered
+- [ ] CHANGELOG migration entry; persona version bumps; pytest + checker green; commits
+- [ ] Close T-24, push the branch, open the PR (operator authorised)
 
 ## Notes for the next action
-The branch has grown beyond its name — README rewrite, Windows install, naming cleanup, two skill
-fixes. The operator may want it split before the PR. Renaming skills (T-24) is breaking for
-installed projects; folding it into 2.0.0 final rather than disturbing field tests mid-flight is
-the leading option.
+Renaming is mechanical but broad; the merge of the three python skills is the authoring work —
+gh-python's serving/container hardening and kb-python's reproducibility rules must survive as
+generic statements. No eval case covers the merged skills yet (T-25); say that plainly in the PR
+(kernel rule 9 honesty).

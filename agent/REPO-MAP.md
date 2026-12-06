@@ -8,6 +8,7 @@
 | `.agents/skills/` | Symlinks (dev install) to `skills/core/*` and `personas/contract-authoring/skills/*`; `.claude/skills` links here |
 | `kernel/` | `AGENTS.md.tmpl` (the kernel every project gets) and `licenses/` (offered at bootstrap) |
 | `skills/core/<name>/` | Core skills shipped to every project: resume, checkpoint, board, ledger, delegate, bootstrap; `evals/<case>/` per skill |
+| `skills/generic/<name>/` | Generic skills shipped to every project, persona-independent craft (DR-010): python, grilling |
 | `personas/<p>/` | `persona.md` (frontmatter, kernel rules 9-12, skills rows, bootstrap questions) + `skills/`: game-hosting (`gh-*`), advisory (`adv-*`), iac (`iac-*`), knowledge-base (`kb-*`), contract-authoring (`ca-*`, this repo) |
 | `templates/agent/` | PROJECT, TASKS, STATUS, REPO-MAP, estimates templates copied into projects at bootstrap |
 | `img/` | `ordnung_logo.png`, the README banner (kept out of the contract itself) |
@@ -36,6 +37,7 @@
 | `docs/decisions/007-windows-install-copies-instead-of-linking.md` | ✅ ACCEPTED | Installing on Windows, `--copy`, LF output, `python` vs `python3` |
 | `docs/decisions/008-commands-assume-a-posix-shell.md` | ✅ ACCEPTED | The kernel's shell assumption, iac control node, why no per-command sweep |
 | `docs/decisions/009-the-project-is-named-ordnung.md` | ✅ ACCEPTED | The project's name: "Ordnung", the Zwei suffix dropped |
+| `docs/decisions/010-skill-naming-ord-prefix-and-generic-category.md` | ✅ ACCEPTED | Skill names (`ord-` prefix), the three categories, the generic consolidation |
 
 ## Area maps
 <!-- agent/maps/<area>.md — when to read it -->
