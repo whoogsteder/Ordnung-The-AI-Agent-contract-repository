@@ -9,25 +9,7 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-22] Drop the "Zwei" suffix — the project is named Ordnung — owner: both — ref: DR-009
-    Operator's instruction 2026-12-06: the suffix crept in with the 2.0 refactor; every reference
-    states "Ordnung" (currently version 2+). Git history and published tags keep the old spelling.
-    done: no case-insensitive "zwei" in tracked files; AGENTS.md re-rendered; `pytest tests/ -q`
-    and `python3 agent/ordnung_check` green.
-
-- [T-18] Fix the phantom "kernel rule 13" citation in `kb-corpus` — owner: agent — ref: REQ-06
-    batch: docs_readme_introduction (operator 2026-12-06)
-    `personas/knowledge-base/skills/kb-corpus/SKILL.md:43` cites kernel rule 13; the knowledge-base
-    persona defines 9-12 only, so the rule it leans on for "drop the old index" does not exist.
-    Either point it at the real rule or state the constraint inline and drop the citation.
-    done: no skill in the tree cites a rule the kernel or its persona does not define (a grep for
-    `rule 1[3-9]` is empty), `pytest tests/ -q` green.
-
-- [T-23] Generalise the persona-exclusion example in `ordnung-board` — owner: agent — ref: REQ-06
-    batch: docs_readme_introduction (operator 2026-12-06)
-    The core skill cited the iac persona's live-system exclusion (`iac-release`) — a persona fact
-    inside a core skill, which kernel rule 10 forbids. Found 2026-12-06 while scoping Q-01.
-    done: no persona-specific skill or rule cited in `skills/core/`; `pytest tests/ -q` green.
+(empty — everything open is waiting on the operator: T-16, T-17, T-24/Q-01, T-10)
 
 ## NEXT
 - [T-02] Eval iteration 2 for resume/checkpoint/delegate — owner: agent — ref: REQ-06

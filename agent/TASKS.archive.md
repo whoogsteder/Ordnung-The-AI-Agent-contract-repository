@@ -24,3 +24,13 @@ asks; scripts may grep it for IDs.
 - 2026-12-04 · [T-21] Make the contract's own commands runnable on a Windows host: scrapped — the
   operator chose to state the assumption once in the kernel (DR-008) rather than pay a line per
   command in every project; the kernel line ships under T-17.
+- 2026-12-06 · [T-22] Drop the "Zwei" suffix — the project is named Ordnung: 29 tracked files
+  renamed plus the ZWEI constant → REPO_ROOT (commit 5cd9ba0, DR-009); remaining mentions are only
+  the decision and board lines retiring the name itself; pytest 54 passed, checker ok, AGENTS.md
+  re-rendered.
+- 2026-12-06 · [T-18] Fix the phantom "kernel rule 13" citation in kb-corpus: it now cites rule 12,
+  the owner's-go rule the persona actually defines (commit 5fb215d); a grep for `rule 1[3-9]`
+  across skills, personas, kernel and templates is empty; pytest 54 passed.
+- 2026-12-06 · [T-23] Generalise the persona-exclusion example in ordnung-board: the iac-release
+  citation is gone and the criterion is stated generically (commit 5fb215d); no persona-specific
+  skill or rule remains in skills/core; pytest 54 passed.
