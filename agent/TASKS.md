@@ -27,6 +27,11 @@ The section is the status: move the line, never copy it. IDs are never reused.
     after: T-02
     The ordnung-board case `batch-member-grows` is written but never run (CHANGELOG 2.0.0); run it here.
     done: cases for claim, split and close on a board; one ord-iac-live safety case.
+- [T-13] Eval cases for the ord-kb-* persona skills — owner: agent — ref: REQ-06
+    after: T-07 (archived — ready)
+    One case per kb skill, run with and without the skill; the ord-kb-retrieval case must fail a
+    baseline that treats an endpoint answering 200 as proof of quality.
+    done: one case per kb skill with a discriminating assertion, graded into grading.json.
 
 ## LATER
 
@@ -35,11 +40,6 @@ The section is the status: move the line, never copy it. IDs are never reused.
 - [T-12] Port the remaining v1 personas (administrative, review) — owner: both
     Operator picks the order; research and document-writing are already folded into advisory.
     knowledge-base was split out as T-07 and ported first.
-- [T-13] Eval cases for the ord-kb-* persona skills — owner: agent — ref: REQ-06
-    after: T-07 (archived — ready)
-    One case per kb skill, run with and without the skill; the ord-kb-retrieval case must fail a
-    baseline that treats an endpoint answering 200 as proof of quality.
-    done: one case per kb skill with a discriminating assertion, graded into grading.json.
 - [T-08] Description optimisation for the core skills (skill-creator) — owner: agent
     after: T-02
 - [T-11] Retire met/dropped REQs: checker flag after ~14 days, ledger review step — owner: agent
