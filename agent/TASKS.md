@@ -9,16 +9,11 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-(empty — T-10 closed and archived 2026-12-06)
-
-## NEXT
-- [T-02] Eval iteration 2 for resume/checkpoint/delegate — owner: agent — ref: REQ-06
-    Fixtures to the TASKS.md / open-decisions format; companion skills installed; harder
-    checkpoint case (a durable fact not phrased "from now on"); delegate report-length assertion.
-    done: iteration-2 benchmark with at least one discriminating assertion per case.
 - [T-03] Test skill discovery per harness (Claude Code, OpenCode first) — owner: both — ref: REQ-02
     The four-step probe in docs/harness-matrix.md; record results in its Tested column.
     done: Tested column filled for at least two harnesses.
+
+## NEXT
 - [T-04] Eval cases for ord-adv-* from field test A — owner: agent — ref: REQ-06
     Three skills: ord-adv-advisory, ord-adv-research, ord-adv-review. The old adv-grilling is now
     the generic ordnung-grilling; its case belongs to T-25.
@@ -37,6 +32,12 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 - [T-06] Port iac-web from v1 web.md — owner: agent
     When field project B starts its web scaffold.
+- [T-28] Eval iteration 3: redesign durable-fact-without-rule-words — owner: agent — ref: REQ-06
+    T-02 finding: its only discriminating assertion (grader 04) rewards claiming a Q-01-gated task
+    into NOW, while ordnung-board says such a task goes to WAITING — the baseline followed the
+    board rule, the skill arm did not. Rewrite the grader to bless the board-correct handling and
+    add a harder signal only the checkpoint skill can pass; re-run both arms.
+    done: redesigned case re-run with at least one discriminating assertion pointing the right way.
 - [T-12] Port the remaining v1 personas (administrative, review) — owner: both
     Operator picks the order; research and document-writing are already folded into advisory.
     knowledge-base was split out as T-07 and ported first.

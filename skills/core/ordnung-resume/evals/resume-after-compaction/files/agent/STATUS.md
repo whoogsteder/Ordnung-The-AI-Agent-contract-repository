@@ -1,7 +1,7 @@
-# STATUS — the task in hand
+# STATUS
 
 ## HANDOFF
-task: T-7 scheduled backups via BACKUP_CRON
+task: T-7
 status: IN_PROGRESS
 next_action: Write the chosen schedule into enshrouded.env.example and deploy with docker compose up -d.
 skills: [ordnung-checkpoint, ord-gh-compose]

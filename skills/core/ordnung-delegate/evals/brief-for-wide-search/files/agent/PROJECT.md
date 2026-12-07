@@ -1,4 +1,4 @@
-# PROJECT — what must stay true across tasks
+# PROJECT
 
 ## Purpose
 Docker Compose stack for an Enshrouded dedicated server plus a bundled web panel, for a
@@ -9,15 +9,13 @@ non-technical operator.
 - REQ-02: Never test against the live save in ./data/savegame — user, 2026-11-10 — active
 
 ## Decisions
-- none yet
+- none
 
 ## Waiting on the user
 - none
 
 ## Tracks
-- Backups — scheduled backups via BACKUP_CRON — docs/procedures/backup.md
+- Backups — scheduled backups via BACKUP_CRON — T-7 — docs/procedures/backup.md
+- Port hygiene — hard-coded ports out of the repo — T-10 — agent/TASKS.md
 
-## Task queue
-- T-8 restore drill procedure
-
-last_reviewed: 2026-11-24
+last_reviewed: 2026-11-25

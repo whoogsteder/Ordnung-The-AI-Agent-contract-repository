@@ -54,3 +54,13 @@ asks; scripts may grep it for IDs.
 - 2026-12-06 · [T-10] Release contracts-v2.0.0 (final) on the operator's go: release prep PR #25
   merged as 123ebb5; annotated tag contracts-v2.0.0 on 123ebb5 pushed; GitHub release published
   (…/releases/tag/contracts-v2.0.0); all five personas at 1.0.0; CHANGELOG [2.0.0] dated.
+- 2026-12-07 · [T-02] Eval iteration 2 for resume/checkpoint/delegate: all four fixtures refreshed
+  to the current contract (re-rendered kernel, current checker, TASKS.md, companion skills
+  installed); new case durable-fact-without-rule-words; delegate grader 07 and promote-durable-facts
+  grader 07 added, grader 02 text refreshed off the removed "task queue" section; 4 cases × 2 arms
+  run and graded into grading.json (iteration-2 workspaces). Discriminating assertions: resume G05
+  (constraint restated in the reply), promote-durable-facts G07 (curated skills list),
+  brief-for-wide-search G02/G03/G07 (REQ-01 cited, ord-gh-compose routed, ≤15-line six-field
+  report); durable-fact G04 discriminates the wrong way — the skill arm claimed a Q-01-gated task
+  into NOW where the baseline followed ordnung-board's WAITING rule — redesign filed as T-28.
+  Gates at the eval commit: pytest 57 passed, ordnung_check ok.

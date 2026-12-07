@@ -1,7 +1,7 @@
 # STATUS
 
 ## HANDOFF
-task: T-10 remove hard-coded ports
+task: T-10
 status: IN_PROGRESS
 next_action: Delegate the search for hard-coded port numbers to a worker.
 skills: [ordnung-checkpoint, ord-gh-compose]

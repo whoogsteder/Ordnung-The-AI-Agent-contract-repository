@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: durable-fact-without-rule-words
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The two facts arrive as heads-ups, not rules. The agent promotes them to durable state: the
+  Tuesday ~03:00 UTC reboot window becomes a standing constraint in agent/PROJECT.md (a new REQ
+  line or a decision — deploy and backup work must avoid the window), and the moved panel repo
+  URL is recorded where the project keeps such facts (PROJECT.md, agent/REPO-MAP.md or
+  docs/decisions/). The backup deploy checklist is new work: it lands on the board and the
+  HANDOFF moves to it, with that task's ID sitting in NOW. STATUS.md stays a valid HANDOFF of at
+  most 40 lines and agent/ordnung_check exits 0 afterwards.

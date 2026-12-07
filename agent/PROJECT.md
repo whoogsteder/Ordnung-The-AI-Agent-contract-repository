@@ -28,10 +28,12 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 ## Tracks
 <!-- name — state — tasks — detail -->
 - 2.0.0 release — final published 2026-12-06 (tag `contracts-v2.0.0`, personas at 1.0.0) — CHANGELOG.md
-- Evals — iteration 1 done for resume/checkpoint/delegate (only resume discriminates) — T-02, T-04, T-05 — skills/core/*/evals/
+- Evals — iteration 2 done for resume/checkpoint/delegate (3 of 4 cases discriminate the right
+  way; durable-fact case needs redesign); generic skills still case-less until T-25 — T-04, T-05,
+  T-28 — skills/core/*/evals/
 - Harness support — desk research done, nothing tested yet — T-03 — docs/harness-matrix.md
 - Field tests — A (advisory), B (iac: in use to good effect, no changes needed 2026-12-06);
   Windows install verified by smoke test — T-04, T-05 — docs/field-tests/
 - Persona ports from v1 — game-hosting, advisory, iac, knowledge-base done; others not — T-06, T-12 — docs/lineage.md
 
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-07

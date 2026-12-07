@@ -1,19 +1,24 @@
 # STATUS — the task in hand (≤ 40 lines; strategic facts go to PROJECT.md)
 
 ## HANDOFF
-task: T-10
-status: DONE
-next_action: Report the release to the operator; next board pick is T-02 (eval iteration 2).
-skills: [ordnung-checkpoint, ordnung-board, ord-ca-release]
+task: T-03
+status: IN_PROGRESS
+next_action: Record the OpenCode harness evidence from docs/field-tests/feedback_windows_install.md in the Tested column of docs/harness-matrix.md, then park the Claude Code probe with the operator and claim T-13.
+skills: [ordnung-checkpoint, ord-ca-evals]
 constraints:
-  - None open; T-10 complete with evidence.
-files: agent/TASKS.md, agent/TASKS.archive.md, agent/STATUS.md
-evidence: tag contracts-v2.0.0 on 123ebb5 pushed; release https://github.com/whoogsteder/Ordnung-The-AI-Agent-contract-repository/releases/tag/contracts-v2.0.0; pytest 57 passed; ordnung_check ok
-last_update: 2026-12-06T19:05
+  - Any claim about a harness cites the field-test evidence being recorded (kernel rule 10; docs/harness-matrix.md is the citation target).
+  - The Claude Code probe needs the operator: do the agent half, then move T-03 to WAITING and claim the next task instead of waiting idle.
+files: docs/harness-matrix.md, docs/field-tests/feedback_windows_install.md, agent/PROJECT.md
+evidence: T-02 closed at this checkpoint — pytest 57 passed, ordnung_check ok
+last_update: 2026-12-07T09:29
 
 ## Plan
-- [x] PR #24 (windows_feedback) created and merged; main at 09012a3
-- [x] Branch `release_2_0_0`: personas to 1.0.0, CHANGELOG [2.0.0] dated, T-10 claimed into NOW
-- [x] Gates, commit, PR #25, merge (123ebb5)
-- [x] Tag contracts-v2.0.0 on the merge commit, push tag, gh release published
-- [x] Archive T-10 with evidence; report to operator
+- [ ] Read docs/harness-matrix.md (probe steps + Tested column) and the Windows feedback file
+- [ ] Fill the Tested column for OpenCode, citing the feedback items
+- [ ] Update the Harness support track in PROJECT.md
+- [ ] Move T-03 to WAITING (waits: operator runs the Claude Code probe), claim T-13, checkpoint
+
+## Notes for the next action
+T-02 fully closed: archive lines in TASKS.archive.md and STATUS.archive.md; T-28 filed in LATER
+for the durable-fact case redesign. Iteration-2 grading.json files are in the (gitignored)
+*-workspace/iteration-2/ dirs.

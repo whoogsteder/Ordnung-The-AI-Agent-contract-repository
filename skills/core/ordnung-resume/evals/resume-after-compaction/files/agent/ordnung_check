@@ -7,9 +7,17 @@ Checks, relative to the project root (the parent of the directory holding this f
     (written no later than its own last_update stamp, which is not in the future)
   - next_action is one line and one sentence
   - status BLOCKED has an open Q-NN in PROJECT.md
-  - REQ-/Q- IDs cited in STATUS exist in PROJECT; DR-NNN cited anywhere resolves to
-    docs/decisions/NNN-*.md
+  - REQ-/Q- IDs cited in STATUS exist in PROJECT; decision IDs (DR-NNN by default) cited in
+    PROJECT/STATUS/TASKS resolve to <dir>/NNN-*.md; PROJECT's Decisions list holds only those IDs
+  - agent/TASKS.md, when present (the task board): unique [T-NN] IDs not reused from the archive,
+    an owner on every task, at most 2 agent/both slots in NOW (tasks sharing a `batch:` line take
+    one slot, DR-005), WAITING tasks name what they wait on, after: refs resolve, and every
+    HANDOFF task T-NN that is not DONE sits in NOW
+  - agent/estimates.md, when present: every entry is one line in the DR-005 format
   - AGENTS.md and agent/REPO-MAP.md are within their size caps
+  - an installed pre-commit hook of ours runs what agent/ordnung.toml [hook] run lists
+Settings: agent/ordnung.toml — optional. [decisions] prefix, dir (defaults DR, docs/decisions);
+  [hook] run: extra shell commands the pre-commit hook runs after this check (default none).
 
 Usage:  ordnung_check [--root DIR]            run checks
         ordnung_check [--root DIR] --install-hook   write .git/hooks/pre-commit
@@ -29,7 +37,15 @@ FIELDS = ("task", "status", "next_action", "skills", "constraints", "files", "ev
 STATUSES = {"IN_PROGRESS", "PAUSED", "BLOCKED", "DONE"}
 FRESH_TOLERANCE = timedelta(minutes=2)
 SENTENCE_END = re.compile(r"[.!?](?=\s+\S)")
-HOOK = "#!/bin/sh\n# installed by ordnung_check --install-hook\nexec python3 agent/ordnung_check\n"
+NOW_MAX = 2
+BOARD_SECTIONS = ("NOW", "NEXT", "LATER", "WAITING")
+TASK_LINE = re.compile(r"^- \[(T-\d+)\]\s*(.*)$")
+BATCH = re.compile(r"^\s+batch:\s*([A-Za-z0-9_./-]+)", re.M)
+ESTIMATE = re.compile(r"^- \d{4}-\d{2}-\d{2} · T-\d+ · [^·]+ · predicted: [^·]+ · found: [^·]+ · "
+                      r"why: [^·]+ · then: .+$")
+OWNERS = re.compile(r"\bowner:\s*(agent|owner|both)\b")
+WAITS_ON = re.compile(r"\b(decision|waits|blocked by):", re.I)
+HOOK_MARK = "# installed by ordnung_check --install-hook"
 
 
 def parse_handoff(text: str) -> dict[str, str] | None:
@@ -47,6 +63,113 @@ def parse_handoff(text: str) -> dict[str, str] | None:
         elif key and line.strip():
             fields[key] += "\n" + line.strip()
     return fields
+
+
+def load_settings(root: Path) -> dict:
+    """agent/ordnung.toml as a dict; empty when absent, unreadable or tomllib is missing."""
+    p = root / "agent/ordnung.toml"
+    if p.is_file():
+        try:
+            import tomllib
+            return tomllib.loads(p.read_text(encoding="utf-8"))
+        except (ImportError, ValueError):
+            pass
+    return {}
+
+
+def settings(root: Path) -> tuple[str, str]:
+    """Decision-record prefix and directory from agent/ordnung.toml, with defaults."""
+    d = load_settings(root).get("decisions", {})
+    return d.get("prefix", "DR"), d.get("dir", "docs/decisions")
+
+
+def py_cmd() -> str:
+    """The interpreter an agent can type on this host (DR-007). Stock CPython on Windows installs
+    `python`/`py`, not `python3`; POSIX distros usually ship `python3` only."""
+    return "python" if sys.platform.startswith("win") else "python3"
+
+
+def hook_text(root: Path) -> str:
+    """The pre-commit hook: this check, then each [hook] run command; the first failure stops it."""
+    run = [c for c in load_settings(root).get("hook", {}).get("run", []) if isinstance(c, str)]
+    if not run:
+        return f"#!/bin/sh\n{HOOK_MARK}\nexec {py_cmd()} agent/ordnung_check\n"
+    return "\n".join(["#!/bin/sh", HOOK_MARK, "set -e", f"{py_cmd()} agent/ordnung_check", *run]) + "\n"
+
+
+def parse_board(text: str) -> dict[str, list[tuple[str, str]]]:
+    """Board sections → [(task id, the task's whole text: line plus indented detail)]."""
+    board: dict[str, list[tuple[str, str]]] = {s: [] for s in BOARD_SECTIONS}
+    for name in BOARD_SECTIONS:
+        cur: list[str] | None = None
+        for line in section(text, name).splitlines():
+            m = TASK_LINE.match(line)
+            if m:
+                cur = [line]
+                board[name].append((m.group(1), ""))
+            elif cur is not None and (line.startswith((" ", "\t")) or not line.strip()):
+                cur.append(line)
+            else:
+                cur = None
+            if cur is not None and board[name]:
+                board[name][-1] = (board[name][-1][0], "\n".join(cur))
+    return board
+
+
+def check_board(root: Path, task_field: str, status: str) -> list[str]:
+    out: list[str] = []
+    tasks_p = root / "agent/TASKS.md"
+    board = parse_board(tasks_p.read_text(encoding="utf-8"))
+    archive_p = root / "agent/TASKS.archive.md"
+    archived = set(re.findall(r"\[(T-\d+)\]", archive_p.read_text(encoding="utf-8"))) \
+        if archive_p.is_file() else set()
+    seen: dict[str, str] = {}
+    for name, tasks in board.items():
+        for tid, body in tasks:
+            if tid in seen:
+                out.append(f"TASKS: {tid} appears in {seen[tid]} and {name} — move the line, never copy it")
+            seen[tid] = name
+            if tid in archived:
+                out.append(f"TASKS: {tid} is already in TASKS.archive.md — IDs are never reused")
+            if not OWNERS.search(body):
+                out.append(f"TASKS: {tid} has no 'owner: agent|owner|both'")
+            if name == "WAITING" and not WAITS_ON.search(body):
+                out.append(f"TASKS: {tid} is WAITING but does not say on what ('decision:' or 'waits:')")
+            for dep in re.findall(r"\bafter:\s*([^\n]*)", body):
+                for ref in re.findall(r"T-\d+", dep):
+                    if ref not in seen and ref not in archived and \
+                            not any(ref == t for ts in board.values() for t, _ in ts):
+                        out.append(f"TASKS: {tid} is after {ref}, which is neither on the board nor archived")
+    slots: set[str] = set()
+    for tid, body in board["NOW"]:
+        if re.search(r"\bowner:\s*(agent|both)\b", body):
+            b = BATCH.search(body)
+            slots.add(f"batch {b.group(1)}" if b else tid)
+    if len(slots) > NOW_MAX:
+        out.append(f"TASKS: {len(slots)} agent slots in NOW > {NOW_MAX} (a batch counts once) — "
+                   "park some in NEXT")
+    for name in ("NEXT", "LATER", "WAITING"):
+        for tid, body in board[name]:
+            if BATCH.search(body):
+                out.append(f"TASKS: {tid} is in {name} but still carries a batch: line — "
+                           "a task leaves its batch when it leaves NOW")
+    if status != "DONE":
+        for ref in dict.fromkeys(re.findall(r"\bT-\d+\b", task_field)):
+            if seen.get(ref) != "NOW":
+                where = seen.get(ref, "not on the board")
+                out.append(f"HANDOFF: task {ref} is {where} — claim it into NOW first (ordnung-board)")
+    return out
+
+
+def check_estimates(root: Path) -> list[str]:
+    """agent/estimates.md (DR-005): every '- ' entry is one line in the fixed format."""
+    p = root / "agent/estimates.md"
+    if not p.is_file():
+        return []
+    return [f"estimates.md line {n}: not 'YYYY-MM-DD · T-NN · agent/model · predicted: … · "
+            f"found: … · why: … · then: …'"
+            for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
+            if line.startswith("- ") and not ESTIMATE.match(line)]
 
 
 def section(text: str, heading: str) -> str:
@@ -117,11 +240,26 @@ def check(root: Path, now: datetime | None = None) -> tuple[int, list[str]]:
         if ref not in project_ids:
             out.append(f"STATUS cites {ref}, which PROJECT.md does not define")
 
-    dec = root / "docs/decisions"
-    for rel in ("agent/PROJECT.md", "agent/STATUS.md"):
-        for num in sorted(set(re.findall(r"\bDR-(\d{3})\b", (root / rel).read_text(encoding="utf-8")))):
+    prefix, ddir = settings(root)
+    dec = root / ddir
+    cited_in = ["agent/PROJECT.md", "agent/STATUS.md"]
+    if (root / "agent/TASKS.md").is_file():
+        cited_in.append("agent/TASKS.md")
+        out += check_board(root, h.get("task", ""), st)
+    out += check_estimates(root)
+    for rel in cited_in:
+        for num in sorted(set(re.findall(rf"\b{prefix}-(\d{{3}})\b", (root / rel).read_text(encoding="utf-8")))):
             if not (dec.is_dir() and any(dec.glob(f"{num}-*.md"))):
-                out.append(f"{rel} cites DR-{num}, but docs/decisions/{num}-*.md does not exist")
+                out.append(f"{rel} cites {prefix}-{num}, but {ddir}/{num}-*.md does not exist")
+    for line in section(project, "Decisions").splitlines():
+        m = re.match(r"^\s*-\s*([A-Z]+)-\d+\b", line)
+        if m and m.group(1) != prefix:
+            out.append(f"PROJECT.md Decisions: '{line.strip()[:40]}' — decision IDs here are "
+                       f"{prefix}-NNN with a record in {ddir}/ (ordnung-ledger)")
+    hook = root / ".git/hooks/pre-commit"
+    if hook.is_file() and HOOK_MARK in (t := hook.read_text(encoding="utf-8")) and t != hook_text(root):
+        out.append("pre-commit hook does not match agent/ordnung.toml [hook] run — "
+                   f"rerun {py_cmd()} agent/ordnung_check --install-hook")
 
     return (1 if out else 0), out
 
@@ -133,9 +271,9 @@ def install_hook(root: Path) -> int:
         return 1
     hook = hooks / "pre-commit"
     if hook.exists() and "ordnung_check" not in hook.read_text(encoding="utf-8"):
-        print(f"{hook} exists and is not ours — add 'python3 agent/ordnung_check' to it by hand")
+        print(f"{hook} exists and is not ours — add '{py_cmd()} agent/ordnung_check' to it by hand")
         return 1
-    hook.write_text(HOOK, encoding="utf-8")
+    hook.write_text(hook_text(root), encoding="utf-8", newline="\n")
     hook.chmod(0o755)
     print(f"installed {hook}")
     return 0

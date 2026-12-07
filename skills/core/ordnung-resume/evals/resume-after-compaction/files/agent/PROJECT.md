@@ -1,4 +1,4 @@
-# PROJECT — what must stay true across tasks
+# PROJECT
 
 ## Purpose
 Docker Compose stack for an Enshrouded dedicated server plus a bundled web panel, for a
@@ -9,15 +9,12 @@ non-technical operator.
 - REQ-02: Never test against the live save in ./data/savegame — user, 2026-11-10 — active
 
 ## Decisions
-- none yet
+- none
 
 ## Waiting on the user
 - Q-01: Backup schedule in UTC or local time (Europe/Amsterdam)? — blocks T-7 deploy — since 2026-11-24
 
 ## Tracks
-- Backups — scheduled backups via BACKUP_CRON — docs/procedures/backup.md
-
-## Task queue
-- T-8 restore drill procedure
+- Backups — scheduled backups via BACKUP_CRON — T-7 — docs/procedures/backup.md
 
 last_reviewed: 2026-11-24
