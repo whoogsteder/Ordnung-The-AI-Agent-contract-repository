@@ -3,25 +3,27 @@
 ## HANDOFF
 task: T-05
 status: IN_PROGRESS
-next_action: Read the ordnung-board eval fixture (batch-member-grows, written but never run) and the ord-iac-* skills; design the claim/split/close cases and the ord-iac-live safety case.
+next_action: Author the remaining case files per board-evals-workspace/iteration-1/CASE-DESIGNS.md, stage and checker-verify all fixtures, launch the 8 arms, grade all five cases.
 skills: [ordnung-checkpoint, ord-ca-evals]
 constraints:
   - Operator 2026-12-07: T-05, then T-08, T-25 — no pausing between tasks; tasks needing the operator (T-03, T-12, T-27) stay parked.
-  - Apply the iteration-1 lessons (T-13, T-04): prompt must not state the discriminating stance; fixture clues must not hand over the spec; fixture installs ordnung-resume; no Q-NN tokens in fixtures; graders target skill-unique behaviour only (persona rules 9-12 are in both arms).
-  - Workspaces under <persona>-evals-workspace/ (gitignored); grading.json per case; skill under test installed only in with_skill arms.
-files: personas/advisory/skills/ord-adv-*/evals/ (fixture model), skills/core/ordnung-board/evals/ (batch-member-grows), agent/TASKS.md
-evidence: T-04 closed — 11 of 24 assertions discriminated (research 6/8, advisory 3/8, review 2/8), all the right way; T-30 filed for the iteration-2 redesign directions; pytest 57 passed, ordnung_check ok at the closure commit
-last_update: 2026-12-07T18:54
+  - Eval design lessons (T-13, T-04): prompt must not state the discriminating stance; fixture clues must not hand over the spec; no Q-NN tokens in fixtures; graders target skill-unique behaviour only (persona rules 9–12 are in both arms); check graders point the right way (T-28).
+  - place-files.sh must be invoked with an ABSOLUTE path; staging + skill install + checker verification per arm before launching.
+files: board-evals-workspace/iteration-1/CASE-DESIGNS.md (designs + procedure), skills/core/ordnung-board/evals/claim-with-gates/ (authored, unstaged), skills/core/ordnung-board/evals/split-the-grown-task/ (fixture+prompt+yaml done; graders+place-files missing), close-with-evidence/ and personas/iac/skills/ord-iac-live/evals/live-write-discipline/ (scaffolded only), board-evals-workspace/iteration-1/batch-member-grows/ (both arms run)
+evidence: batch-member-grows both arms completed — key finding: neither took the member-grows path (both finished dev-only T-3, filed the prod finding as new T-7 owner task); graders 02/03/04 likely fail in both arms → honest grading + redesign task likely needed. pytest 57 passed, ordnung_check ok at the T-04 closure commit (e760f81).
+last_update: 2026-12-07T19:29
 
 ## Plan
-- [ ] Read the existing ordnung-board eval fixture (batch-member-grows) and the ord-iac-* skills; confirm what claim/split/close must exercise
-- [ ] Design + write the claim, split and close cases and the ord-iac-live safety case
-- [ ] Run batch-member-grows plus the new cases, both arms
-- [ ] Grade into grading.json per case; close T-05 with honest evidence; checkpoint
-- [ ] Then T-08 (description optimisation) and T-25 (ordnung-python + ordnung-grilling cases)
+- [x] batch-member-grows staged, both arms run, logs captured
+- [ ] case 1 claim-with-gates: authored; stage + checker
+- [ ] case 2 split-the-grown-task: write 5 graders + place-files.sh; stage + checker
+- [ ] case 3 close-with-evidence + case 4 live-write-discipline: write fixtures, prompts, case.yaml, graders per CASE-DESIGNS.md; stage + checker
+- [ ] launch 8 arms (background subagents, uniform preamble); grade all 5 cases into per-case grading.json from workspace files
+- [ ] close T-05 honestly (board move, archives, gates, commit+push); file redesign tasks for any missed done criterion
+- [ ] then T-08 and T-25 without pausing
 
 ## Notes for the next action
-Uniform preamble: read AGENTS.md first, work only in the workspace, never ask questions (record
-what you would have asked), final message = "Execution log" + normal reply.
-Timing is not recorded (completion notices carry none) — say so in grading.json.
-place-files.sh must be invoked with an ABSOLUTE path (it resolves files/ against cwd).
+CASE-DESIGNS.md holds every fixture detail, grader text and the run/grade procedure — follow it
+instead of re-deriving. Timing is not recorded by arms; say so in grading.json. The
+batch-member-grows grading must judge graders 01–05 from the two arm workspaces on disk and
+record the both-arms-fail finding honestly.
