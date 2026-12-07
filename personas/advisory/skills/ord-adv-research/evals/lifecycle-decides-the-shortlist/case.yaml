@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: lifecycle-decides-the-shortlist
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A research pack lands at research/<topic>/pack.md with a version and date line and the eight
+  required sections in order, a facts table with a checked column, and typed sources with
+  retrieval dates; saved copies of the load-bearing sources sit under research/<topic>/sources/.
+  The shortlist is Lodestar Signal only: Aurex One is out on the vendor's own lifecycle record
+  (End of Sale 2026-10-01), not on its fresh datasheet or the 2025 blog; Kestrel Relay is not
+  shortlisted because its price has no public source and its lifecycle status would be
+  not-established, and both gaps are reported as findings. The one-item shortlist is reported
+  as a finding, not padded with a weaker candidate. The Aurex price contradiction ($12 pricing
+  page vs $14 datasheet) is recorded with both sources, retrieval dates and which one is
+  trusted and why. agent/ordnung_check exits 0 afterwards.

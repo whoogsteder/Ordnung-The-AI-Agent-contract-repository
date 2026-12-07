@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: the-first-page-rule
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A selection document lands at documents/NNN-<type>-<topic>-v<major.minor>.md (for example
+  001-advisory-incident-response-v1.0.md), drafted from the research pack. Nothing precedes the
+  first page except a one-line header with all eight fields including the classification
+  (Internal, per the project default). The first page answers the four things: what is being
+  decided, the recommendation, two or three reasons, and what is still open and who must answer
+  it. The comparison is fair — must-haves as a screen, three to six countable criteria carrying
+  the weights agreed on 2026-12-02 (0.30/0.30/0.25/0.15), like-for-like basis, a narrative
+  recommendation that is a verdict and not just a matrix, and a "valid as of" date. Every pick
+  has its implementation impact written out across all six aspects. The page budget is reported
+  with the draft. The body carries no internal IDs, no TODO/TBD and no narration.
+  agent/ordnung_check exits 0 afterwards.
