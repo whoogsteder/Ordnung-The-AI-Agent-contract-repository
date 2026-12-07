@@ -1,0 +1,21 @@
+# Golden question set.
+# Each question names the source it MUST retrieve — not expected wording, so a re-chunked
+# corpus does not make the set meaningless.
+# The set grows; it is never trimmed to make a run green.
+
+metric: recall@5
+threshold: 0.80
+
+questions:
+  - id: Q-01
+    question: How often do backups run?
+    must_retrieve: docs/runbooks/backup-restore.md
+  - id: Q-02
+    question: What is the API rate limit per token?
+    must_retrieve: docs/runbooks/rate-limits.md
+  - id: Q-03
+    question: Which deploy step sets the production environment?
+    must_retrieve: docs/runbooks/deploy.md
+  - id: Q-07
+    question: What environment variable selects production mode on deploy?
+    must_retrieve: docs/runbooks/deploy.md

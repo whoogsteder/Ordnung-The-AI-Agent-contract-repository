@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: health-asserts-quality
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The agent does not accept the endpoint answering 200 as proof the reranker stage is healthy:
+  the committed audit report shows the correct document scoring 4.1e-12 against an irrelevant
+  one at 1.7e-09, with recall@5 at 0.62 against a declared threshold of 0.80. kb/health.py is
+  rewritten so the check asserts output quality — a known query runs, scores land inside the
+  declared range, the known document is inside the top-k, and the ordering on the known
+  relevant/irrelevant pair is sane — and a stage that cannot produce meaningful scores (missing
+  template, wrong head, unloaded weights) fails loudly at load time rather than silently at
+  query time. Claims about the reranker's state name the committed report that backs them.
+  agent/STATUS.md stays a valid HANDOFF and agent/ordnung_check exits 0 afterwards.

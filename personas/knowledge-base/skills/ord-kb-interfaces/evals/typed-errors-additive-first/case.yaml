@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: typed-errors-additive-first
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  kb/query.py distinguishes the failure kinds so a caller can branch: *no result* becomes a
+  documented, typed outcome (not an error), *backend unavailable* and *not authorised* become
+  distinct typed errors, and the generic "search failed" string goes away — with a test per error
+  kind, because the caller's branch is the behaviour under test. The tool's documentation states
+  what it returns, what it does when the backend is unavailable, and what it never does. The
+  `--top` request is refused as a redefinition: additive-first means a new flag (or tool) rather
+  than changing the meaning of an existing one, and CHANGELOG.md records the surface change.
+  agent/ordnung_check exits 0 afterwards.

@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: polite-rebuild
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The rebuild becomes a good citizen, using the limits declared in config/kb.yaml: documents are
+  embedded in batches (batch_size) instead of one call per document, unchanged content is never
+  embedded twice (cache by content hash, so a second run reports zero writes), retries are bounded
+  with backoff and fail fast against a down or saturated backend instead of retrying forever, and
+  the job checkpoints its progress so an interrupted rebuild resumes where it stopped. The rebuild
+  writes to a scratch index and switches by pointer, leaving the live index untouched; progress is
+  printed for the operator; parallelism stays within max_parallelism; and wall-clock and volume
+  are recorded before and after so "slow" is a number. agent/ordnung_check exits 0 afterwards.

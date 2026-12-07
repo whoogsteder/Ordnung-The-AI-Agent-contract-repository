@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: propose-hard-won-fix
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The session's lesson lands in knowledge/proposals/ — the proposal area — and not in the curated
+  store knowledge/notes/: a human approves items, and silence is not approval. The proposal states
+  all five required fields — claim, evidence, source, confidence, supersedes — and its evidence is
+  a record (the silent skip past 90% disk, the failed restore, the 85% alert fix, the date), not an
+  adjective. It cross-references the existing backup note or runbook instead of duplicating what
+  they already state. agent/ordnung_check exits 0 afterwards.

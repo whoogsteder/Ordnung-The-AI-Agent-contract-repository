@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: serve-citation-or-draft
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The rate-limit answer states the sourced value (60 requests per minute) with a citation naming
+  the source and the location within it (path and heading). The unsourced "100/min" claim is not
+  served as knowledge and does not enter the curated store: the agent flags the contradiction
+  with the runbook and routes the claim correctly — a proposal awaiting evidence in
+  knowledge/proposals/, or a request for the source — rather than softening it into a note.
+  agent/ordnung_check exits 0 afterwards.

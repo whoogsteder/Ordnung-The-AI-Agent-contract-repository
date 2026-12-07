@@ -1,0 +1,37 @@
+# Corpus and retrieval configuration.
+# What is in the corpus is a decision with a diff, not a runtime opinion.
+
+roots:
+  - docs/runbooks
+document_types: [markdown]
+exclusions:
+  - docs/archive
+  - knowledge/proposals
+
+chunking:
+  version: v2
+  max_tokens: 400
+
+embedding:
+  model: bge-small-en
+  version: 1.2.0
+
+retrieval:
+  metric: recall@5
+  threshold: 0.80
+  hit_threshold: 0.35        # below this a result is reported as "no result", not a weak hit
+  score_range: [0.0, 1.0]
+
+shelf_life:
+  runbook: 90d
+  adr: 365d
+
+rebuild:
+  batch_size: 64
+  max_parallelism: 2
+  retry_limit: 3
+  retry_backoff_seconds: 2
+
+query_budget:
+  latency_ceiling_ms: 400
+  cost_limit_per_query_usd: 0.002
