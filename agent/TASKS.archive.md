@@ -64,3 +64,18 @@ asks; scripts may grep it for IDs.
   report); durable-fact G04 discriminates the wrong way — the skill arm claimed a Q-01-gated task
   into NOW where the baseline followed ordnung-board's WAITING rule — redesign filed as T-28.
   Gates at the eval commit: pytest 57 passed, ordnung_check ok.
+- 2026-12-07 · [T-13] Eval cases for the ord-kb-* persona skills — eight cases authored under
+  personas/knowledge-base/skills/ord-kb-*/evals/ (dc2a7a8), run as 8 cases × 2 arms in
+  subagent workspaces (kb-evals-workspace/, gitignored) and graded into per-case grading.json.
+  Result: only 2 of 8 cases discriminated the right way — capture G2 (five-field proposal shape:
+  confidence + explicit supersedes exists only in ord-kb-capture) and polite-rebuild G4
+  (scratch-build + CURRENT-pointer isolation exists only in ord-kb-resource-discipline). The
+  other six passed in both arms: kernel + companions + fixture clues carry the behaviour (per-case
+  reasons in each grading.json findings). The retrieval case's done criterion — fail a baseline
+  that treats endpoint-200 as proof of quality — is missed by design: the prompt states the
+  correct stance and the committed audit report hands over the numbers, so the baseline passed
+  all five assertions. Closed split, not as fully done: iteration-2 redesign of the six cases +
+  fixture fixes (install ordnung-resume; rename golden-question IDs off Q-NN) filed as T-29.
+  Run reliability: five arms needed retries on infrastructure timeouts ("Timed out waiting for
+  response headers"), recorded in each grading.json runs.sample. Gates at closure: pytest 57
+  passed, ordnung_check ok.

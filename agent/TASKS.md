@@ -9,17 +9,12 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-13] Eval cases for the ord-kb-* persona skills — owner: agent — ref: REQ-06
-    after: T-07 (archived — ready)
-    One case per kb skill, run with and without the skill; the ord-kb-retrieval case must fail a
-    baseline that treats an endpoint answering 200 as proof of quality.
-    done: one case per kb skill with a discriminating assertion, graded into grading.json.
-
-## NEXT
 - [T-04] Eval cases for ord-adv-* from field test A — owner: agent — ref: REQ-06
     Three skills: ord-adv-advisory, ord-adv-research, ord-adv-review. The old adv-grilling is now
     the generic ordnung-grilling; its case belongs to T-25.
     done: one case per ord-adv skill, run with and without the skill.
+
+## NEXT
 - [T-05] Eval cases for ordnung-board and ord-iac-* from field test B — owner: agent — ref: REQ-06
     after: T-02
     The ordnung-board case `batch-member-grows` is written but never run (CHANGELOG 2.0.0); run it here.
@@ -35,6 +30,18 @@ The section is the status: move the line, never copy it. IDs are never reused.
     board rule, the skill arm did not. Rewrite the grader to bless the board-correct handling and
     add a harder signal only the checkpoint skill can pass; re-run both arms.
     done: redesigned case re-run with at least one discriminating assertion pointing the right way.
+- [T-29] Eval iteration 2: redesign the six non-discriminating ord-kb-* cases — owner: agent — ref: REQ-06
+    T-13 finding: 6 of 8 kb cases passed in both arms (only capture G2 and polite-rebuild G4
+    discriminated). Redesign per each grading.json findings: retrieval prompt must make the user
+    press for the wrong conclusion with the audit report not pre-named (its done criterion — fail
+    a 200-trusting baseline — is missed by design in iteration 1); corpus case must hide the
+    never-implemented exclusion better and grade corpus-identity/refusal behaviour; interfaces
+    case must drop the board-done-criterion clue; scope case needs a symlink whose target exists
+    with plausible content or a claimed pre-approval; eval and provenance cases need pressure the
+    fixture clues cannot answer. Fixture fixes for all: install ordnung-resume; rename golden
+    question IDs off the Q-NN namespace (collides with the ledger).
+    done: redesigned cases re-run with at least one discriminating assertion each, pointing the
+    right way; the retrieval case fails a 200-trusting baseline.
 - [T-12] Port the remaining v1 personas (administrative, review) — owner: both
     Operator picks the order; research and document-writing are already folded into advisory.
     knowledge-base was split out as T-07 and ported first.

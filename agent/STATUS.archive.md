@@ -23,3 +23,25 @@ Findings worth keeping:
 - durable-fact G04 discriminates the wrong way (skill arm claimed a Q-01-gated task into NOW;
   baseline followed ordnung-board's WAITING rule) → T-28.
 - Grading judgments are per-assertion in the four grading.json files, including caveats.
+
+## 2026-12-07 — T-13 Eval cases for the ord-kb-* persona skills
+
+Final HANDOFF: task T-13 DONE (split — see T-29). Evidence: 8 cases × 2 arms run and graded —
+grading.json in `kb-evals-workspace/iteration-1/<case>/` (gitignored); pytest 57 passed;
+ordnung_check ok at the closure commit.
+
+Plan (completed):
+- [x] Authored eight cases (one per ord-kb-* skill) on one shared base fixture (support-runbooks
+      KB project, ADR decision scheme via agent/ordnung.toml), companions installed in both arms
+- [x] Ran 16 arms in subagent workspaces; five retries on infrastructure timeouts, all re-staged
+      clean (recorded in each grading.json runs.sample)
+- [x] Graded all eight cases into grading.json with per-assertion passed/evidence/discriminating
+      plus findings
+
+Findings worth keeping:
+- Only capture G2 (five-field proposal shape) and polite-rebuild G4 (scratch+CURRENT-pointer
+  isolation) discriminated; the other six cases' behaviour is carried by kernel + companions +
+  fixture clues (per-case reasons in the grading.json findings).
+- The retrieval case cannot fail a 200-trusting baseline as written — the prompt states the
+  correct stance and the audit report hands over the numbers. Redesign direction recorded in its
+  grading.json and filed as T-29, alongside fixture fixes (ordnung-resume install, Q-ID rename).
