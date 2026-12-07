@@ -1,8 +1,9 @@
 # How agents find and load skills
 
-Status: desk research, 2026-11-26. Every row below comes from the vendor's documentation (linked)
-unless marked *reported*. None of it has been tested in a real session yet; the "Check" column says
-how to test it, and the test results belong in the last column.
+Status: desk research 2026-11-26; first test results in — see the Test log (OpenCode: the
+2026-12-06 Windows field test and a 2026-12-07 session observation). Every row below comes from
+the vendor's documentation (linked) unless marked *reported*; tested facts cite the Test log. The
+"Check" column says how to test a row, and the test results belong in the last column.
 
 ## The short version
 
@@ -34,13 +35,50 @@ how to test it, and the test results belong in the last column.
 | GitHub Copilot (CLI, cloud agent, VS Code / Visual Studio / JetBrains agent mode) | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.copilot/skills/`, `~/.agents/skills/` | Agent decides; `SKILL.md` is injected into the context. Support differs by IDE version (*reported*: some VS Code harnesses list only `.github/skills/`) | Ask the agent; `gh skill` (preview) lists installed skills | – |
 | Cursor (2.4+) | `.agents/skills/`, `.cursor/skills/`, plus `.claude/skills/` and `.codex/skills/` for compatibility; searches recursively | `~/.agents/skills/` (some pages also give `~/.cursor/skills/`) | Agent decides; a nested folder applies only to the files beneath it | Settings → Rules/Skills | – |
 | Gemini CLI | `.gemini/skills/` and the alias `.agents/skills/` (the alias wins on a name clash) | `~/.gemini/skills/`, `~/.agents/skills/` | `activate_skill` tool, chosen by the model; the user is asked to approve | `/skills list` | – |
-| OpenCode | `.opencode/skills/`, plus `.claude/skills/` and `.agents/skills/`, walking up to the git worktree root | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `skill` tool, chosen by the model. `OPENCODE_DISABLE_EXTERNAL_SKILLS=1` switches off the `.claude`/`.agents` paths, and the Claude path support has changed between versions | `opencode debug skill` | – |
+| OpenCode | `.opencode/skills/`, plus `.claude/skills/` and `.agents/skills/`, walking up to the git worktree root | `~/.config/opencode/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | `skill` tool, chosen by the model. `OPENCODE_DISABLE_EXTERNAL_SKILLS=1` switches off the `.claude`/`.agents` paths, and the Claude path support has changed between versions | `opencode debug skill` | 2026-12-06 + 2026-12-07: discovery, kernel injection and post-compaction resume observed — see Test log |
+
+## Test log
+
+Probe results per harness: date, harness and OS, what was observed, and the evidence. The probe
+steps are the four listed under "To test per harness" below.
+
+### OpenCode — 2026-12-06, Windows (field smoke test)
+
+Evidence: `docs/field-tests/feedback_windows_install.md`, an operator session on OpenCode (Coder),
+PowerShell 5.x, Python 3.15.1, Git for Windows 2.51.0.
+
+- **Steps 1–2 (install, discovery):** `tools/install.ps1 -Persona iac` (the `--copy` path, DR-007)
+  installed 13 skills under `.agents/skills/` plus a marked copy under `.claude/skills/`; the
+  OpenCode session "automatically picked up the new `AGENTS.md` kernel and all 13 skills (they
+  appeared as available skills with their trigger descriptions, and the kernel's instructions were
+  injected)" — feedback item 9, which the operator called the strongest "it works" signal of the
+  test; "Zero extra wiring was needed" (What worked). Whether any skill was listed twice through
+  the two paths was not recorded.
+- **Steps 3–4 ("resume" trigger; forced compaction):** not covered by the field test.
+
+### OpenCode — 2026-12-07, Linux (maintainer-session observation)
+
+Evidence: this repository's OpenCode session (the one that ran eval iteration 2), compacted
+mid-run; observed directly by the agent in that session, who reported it into this log.
+
+- **Discovery:** every one of the 11 skills under `.agents/skills/` appeared in the session's
+  available-skills list exactly once, with its frontmatter `description` — although this repo also
+  carries `.claude/skills/` holding the same skills. No duplicate listing, no harm observed: that
+  answers the dual-path question for OpenCode (see the first bullet under "What this means").
+- **Activation:** the `skill` tool loaded `ordnung-resume`, `ordnung-checkpoint` and `ord-ca-evals`
+  on demand; the kernel's first line ("load `ordnung-resume` before any other action") was
+  followed.
+- **Step 4 behaviour, arrived at naturally:** after the context compaction, the continued
+  session's first action was loading `ordnung-resume` — the defences of the "Compaction" bullet
+  below held in a real session, without a forced `/compact`.
+- **Not covered:** an explicit "list your skills" request (step 2) and a forced compaction.
 
 ## What this means for Ordnung
 
 - **Keep the canonical copy in `.agents/skills/` and keep the symlink.** One copy of the files
   serves all six harnesses. A harness that reads both paths (Copilot, Cursor, OpenCode) may list
-  each skill twice. To test: check whether that happens, and whether it does any harm.
+  each skill twice. To test: check whether that happens, and whether it does any harm. OpenCode,
+  2026-12-07: no duplicate listing observed with both paths present (Test log).
 - **Do not add `.github/skills` or `.cursor/skills` copies.** Every harness that reads one of those
   also reads `.agents/skills` or `.claude/skills`.
 - **Descriptions do the routing.** For persona skills, the `description` is the only thing the model

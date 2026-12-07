@@ -9,9 +9,11 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-03] Test skill discovery per harness (Claude Code, OpenCode first) — owner: both — ref: REQ-02
-    The four-step probe in docs/harness-matrix.md; record results in its Tested column.
-    done: Tested column filled for at least two harnesses.
+- [T-13] Eval cases for the ord-kb-* persona skills — owner: agent — ref: REQ-06
+    after: T-07 (archived — ready)
+    One case per kb skill, run with and without the skill; the ord-kb-retrieval case must fail a
+    baseline that treats an endpoint answering 200 as proof of quality.
+    done: one case per kb skill with a discriminating assertion, graded into grading.json.
 
 ## NEXT
 - [T-04] Eval cases for ord-adv-* from field test A — owner: agent — ref: REQ-06
@@ -22,11 +24,6 @@ The section is the status: move the line, never copy it. IDs are never reused.
     after: T-02
     The ordnung-board case `batch-member-grows` is written but never run (CHANGELOG 2.0.0); run it here.
     done: cases for claim, split and close on a board; one ord-iac-live safety case.
-- [T-13] Eval cases for the ord-kb-* persona skills — owner: agent — ref: REQ-06
-    after: T-07 (archived — ready)
-    One case per kb skill, run with and without the skill; the ord-kb-retrieval case must fail a
-    baseline that treats an endpoint answering 200 as proof of quality.
-    done: one case per kb skill with a discriminating assertion, graded into grading.json.
 
 ## LATER
 
@@ -61,4 +58,8 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## WAITING
 
-(empty)
+- [T-03] Test skill discovery per harness (Claude Code, OpenCode first) — owner: both — ref: REQ-02
+    waits: operator runs the Claude Code probe (four-step probe in docs/harness-matrix.md)
+    OpenCode half done 2026-12-07: Tested column + Test log filled from the Windows field test and
+    the 2026-12-07 session observation.
+    done: Tested column filled for at least two harnesses.

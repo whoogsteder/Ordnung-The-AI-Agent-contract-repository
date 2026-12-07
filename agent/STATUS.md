@@ -1,24 +1,26 @@
 # STATUS — the task in hand (≤ 40 lines; strategic facts go to PROJECT.md)
 
 ## HANDOFF
-task: T-03
+task: T-13
 status: IN_PROGRESS
-next_action: Record the OpenCode harness evidence from docs/field-tests/feedback_windows_install.md in the Tested column of docs/harness-matrix.md, then park the Claude Code probe with the operator and claim T-13.
+next_action: Read the eight ord-kb-* skills and any knowledge-base field feedback, then write one eval case per skill (fixture, prompt, graders), starting with the retrieval case that must fail a 200-is-quality baseline.
 skills: [ordnung-checkpoint, ord-ca-evals]
 constraints:
-  - Any claim about a harness cites the field-test evidence being recorded (kernel rule 10; docs/harness-matrix.md is the citation target).
-  - The Claude Code probe needs the operator: do the agent half, then move T-03 to WAITING and claim the next task instead of waiting idle.
-files: docs/harness-matrix.md, docs/field-tests/feedback_windows_install.md, agent/PROJECT.md
-evidence: T-02 closed at this checkpoint — pytest 57 passed, ordnung_check ok
-last_update: 2026-12-07T09:29
+  - The ord-kb-retrieval case must fail a baseline that treats an endpoint answering 200 as proof of quality.
+  - Operator 2026-12-07: after T-13 comes T-04, T-05, T-08, T-25 — no pausing between tasks.
+  - One case per kb skill (eight total), each with a discriminating assertion; grading.json per case; workspaces gitignored.
+files: personas/knowledge-base/skills/, agent/TASKS.md, agent/STATUS.md
+evidence: T-03 agent half recorded in docs/harness-matrix.md Test log; gates green at that commit
+last_update: 2026-12-07T09:34
 
 ## Plan
-- [ ] Read docs/harness-matrix.md (probe steps + Tested column) and the Windows feedback file
-- [ ] Fill the Tested column for OpenCode, citing the feedback items
-- [ ] Update the Harness support track in PROJECT.md
-- [ ] Move T-03 to WAITING (waits: operator runs the Claude Code probe), claim T-13, checkpoint
+- [ ] Read the eight ord-kb-* SKILL.md files + knowledge-base persona.md; check for existing evals and field feedback
+- [ ] Design one case per skill; the retrieval case's fixture must make "endpoint answers 200" a tempting false proof
+- [ ] Write fixtures/prompts/graders (schema per the three core-skill cases); place-files.sh per case
+- [ ] Run 8 cases × 2 arms in subagents; grade into grading.json
+- [ ] Close T-13; then T-04 (ord-adv-*), T-05 (board + ord-iac-*), T-08, T-25
 
 ## Notes for the next action
-T-02 fully closed: archive lines in TASKS.archive.md and STATUS.archive.md; T-28 filed in LATER
-for the durable-fact case redesign. Iteration-2 grading.json files are in the (gitignored)
-*-workspace/iteration-2/ dirs.
+T-03 went to WAITING (Claude Code probe is the operator's); its OpenCode half is in the harness
+matrix Test log with both evidence sources cited. T-28 (durable-fact case redesign) is filed in
+LATER from the T-02 finding.
