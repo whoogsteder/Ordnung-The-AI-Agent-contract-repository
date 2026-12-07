@@ -79,3 +79,18 @@ asks; scripts may grep it for IDs.
   Run reliability: five arms needed retries on infrastructure timeouts ("Timed out waiting for
   response headers"), recorded in each grading.json runs.sample. Gates at closure: pytest 57
   passed, ordnung_check ok.
+- 2026-12-07 · [T-04] Eval cases for ord-adv-* from field test A — three cases authored under
+  personas/advisory/skills/ord-adv-*/evals/ (387b9ae), run as 3 cases × 2 arms in subagent
+  workspaces (advisory-evals-workspace/, gitignored) and graded into per-case grading.json.
+  Result: 11 of 24 assertions discriminated, all pointing the right way — research 6/8 (pack
+  structure with version line, checked column, not-established-means-not-shortlisted, one-item
+  shortlist as a finding, contradiction-trust protocol, saved S-NN sources), advisory 3/8
+  (versioned path, eight-field one-line header, implementation impact across all six aspects),
+  review 2/8 (the planted 41-word sentence fixed, review block with open-decision count). Kernel
+  rules 9–12 plus fixture clues (REQ-03, DR-001) again carried behaviour in the baseline —
+  per-case reasons in each grading.json findings; iteration-2 redesign directions filed as T-30.
+  Notable: the review baseline left exactly one planted defect standing (the 41-word Risks
+  sentence) and silently fixed the TBD; the review with_skill arm installed real pandoc 3.9 in a
+  throwaway venv and round-tripped a genuine docx; the advisory with_skill arm reported its body
+  under the 6–10-page budget floor (the prompt's ten-minute framing conflicts with the floor —
+  T-30 material). Gates at closure: pytest 57 passed, ordnung_check ok.

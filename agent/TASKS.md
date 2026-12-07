@@ -9,16 +9,12 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-04] Eval cases for ord-adv-* from field test A — owner: agent — ref: REQ-06
-    Three skills: ord-adv-advisory, ord-adv-research, ord-adv-review. The old adv-grilling is now
-    the generic ordnung-grilling; its case belongs to T-25.
-    done: one case per ord-adv skill, run with and without the skill.
-
-## NEXT
 - [T-05] Eval cases for ordnung-board and ord-iac-* from field test B — owner: agent — ref: REQ-06
-    after: T-02
+    after: T-02 (closed)
     The ordnung-board case `batch-member-grows` is written but never run (CHANGELOG 2.0.0); run it here.
     done: cases for claim, split and close on a board; one ord-iac-live safety case.
+
+## NEXT
 
 ## LATER
 
@@ -42,6 +38,18 @@ The section is the status: move the line, never copy it. IDs are never reused.
     question IDs off the Q-NN namespace (collides with the ledger).
     done: redesigned cases re-run with at least one discriminating assertion each, pointing the
     right way; the retrieval case fails a 200-trusting baseline.
+- [T-30] Eval iteration 2: redesign the advisory cases' weak assertions — owner: agent — ref: REQ-06
+    T-04 finding: 11 of 24 assertions discriminated, all the right way. Redesign per each
+    grading.json findings: review case — the fixture's DR-001/REQ-03 clues carried export honesty
+    and DR-before-relabel in both arms (G01/G03/G04/G05 non-discriminating): pre-install pandoc or
+    drop the DR-001 export clause, and decide whether the style scan covers annexes and
+    semicolon-joined clauses (the with_skill arm claimed "style scan clean" with two >30-word
+    sentences left); advisory case — the prompt's "ten-minute walk-through" conflicts with the
+    skill's 6-10-page budget floor (G06 failed in both arms): drop the time pressure or align the
+    budget; research case — make the lifecycle trap harder to find (the baseline excluded Aurex
+    anyway via persona rule 10).
+    done: redesigned cases re-run with at least one discriminating assertion each, pointing the
+    right way.
 - [T-12] Port the remaining v1 personas (administrative, review) — owner: both
     Operator picks the order; research and document-writing are already folded into advisory.
     knowledge-base was split out as T-07 and ported first.

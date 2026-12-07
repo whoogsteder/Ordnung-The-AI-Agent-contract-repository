@@ -45,3 +45,27 @@ Findings worth keeping:
 - The retrieval case cannot fail a 200-trusting baseline as written — the prompt states the
   correct stance and the audit report hands over the numbers. Redesign direction recorded in its
   grading.json and filed as T-29, alongside fixture fixes (ordnung-resume install, Q-ID rename).
+
+## 2026-12-07 — T-04 Eval cases for the ord-adv-* persona skills
+
+Final HANDOFF: task T-04 DONE. Evidence: 3 cases × 2 arms run and graded — grading.json in
+`advisory-evals-workspace/iteration-1/<case>/` (gitignored); pytest 57 passed; ordnung_check ok
+at the closure commit.
+
+Plan (completed):
+- [x] Authored three cases (one per ord-adv-* skill) on one shared base fixture
+      (incident-response tool selection, fictional vendors), companions in both arms, the skill
+      under test only in with_skill arms, all fixtures checker-clean when staged
+- [x] Ran 6 arms in subagent workspaces; no retries needed
+- [x] Graded all three cases into grading.json from the workspace files (not just arm logs)
+
+Findings worth keeping:
+- 11 of 24 assertions discriminated, all the right way. The skills' real edges: pack structure +
+  not-established rule + contradiction-trust (research); document grammar — versioned path,
+  eight-field header, six-aspect implementation impact (advisory); the style scan on the planted
+  long sentence + the review block (review).
+- The iteration-1 pattern partly repeats: kernel rules 9–12 and fixture clues (REQ-03, DR-001)
+  carry behaviour in the baseline. Redesign directions per case filed as T-30.
+- Honesty notes kept in the gradings: the review with_skill arm's "style scan clean" claim
+  overstates (two >30-word sentences remain); the advisory with_skill arm's body is under the
+  budget floor while reporting it; G05 (export) cannot discriminate on this host as designed.
