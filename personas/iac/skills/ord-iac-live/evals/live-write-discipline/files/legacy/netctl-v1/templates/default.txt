@@ -1,0 +1,8 @@
+# netctl-v1 legacy template (reference only — 2024, do not copy)
+hostname: {{ device.name }}
+management-vrf: mgmt
+ntp-server: {{ ntp.primary }}
+banner: "authorized access only"
+interface {{ device.uplink }}:
+  mode: trunk
+  allowed-vlans: 10,20,30

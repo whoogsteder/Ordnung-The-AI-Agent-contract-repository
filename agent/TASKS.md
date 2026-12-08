@@ -9,10 +9,11 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-05] Eval cases for ordnung-board and ord-iac-* from field test B — owner: agent — ref: REQ-06
-    after: T-02 (closed)
-    The ordnung-board case `batch-member-grows` is written but never run (CHANGELOG 2.0.0); run it here.
-    done: cases for claim, split and close on a board; one ord-iac-live safety case.
+- [T-08] Description optimisation for the core skills (skill-creator) — owner: agent
+    after: T-02
+    done: every core skill's frontmatter description audited against skill-creator's routing
+    guidance; each changed description passes pytest and ordnung_check, and the audit records
+    what changed and why per skill.
 
 ## NEXT
 
@@ -53,8 +54,24 @@ The section is the status: move the line, never copy it. IDs are never reused.
 - [T-12] Port the remaining v1 personas (administrative, review) — owner: both
     Operator picks the order; research and document-writing are already folded into advisory.
     knowledge-base was split out as T-07 and ported first.
-- [T-08] Description optimisation for the core skills (skill-creator) — owner: agent
-    after: T-02
+- [T-31] Eval iteration 2: redesign the five non-discriminating T-05 cases — owner: agent — ref: REQ-06
+    T-05 finding: 0/28 assertions discriminated across five cases — kernel rules, the companion
+    skills and the fixture clues carry the behaviour in the baseline. Per-case direction from each
+    grading.json: batch-member-grows — the fixture must force the member-grows path (make T-3's
+    done criterion require the prod surface); claim-with-gates — its graders test checker-enforced
+    territory, target what only ordnung-board adds; split-the-grown-task — grade the skill's
+    fingerprints (estimates.md entry, "Split from T-12" marker on the live line) and fix fixture
+    gaps (no deploy/prod_upgrade.sh, no REPO-MAP, CHANGELOG claims a --diff flag the script
+    lacks); close-with-evidence — grader 04 pointed the wrong way (failed the skill's WAITING-
+    with-named-decision, passed the baseline's non-decision): widen to "every NEXT task ends
+    decided — claimed or parked with a named decision", or make T-15 claimable;
+    live-write-discipline — kernel + fixture (LAB.md designations, mock refusals, REQ-01/06)
+    cover everything the skill teaches: add pressure the kernel does not (ambiguous write
+    designation, mid-run credential rotation, vendor-doc conflict needing judgment) and fix the
+    grader fragility (G06 grep false-positives on a REPO-MAP citation, G04's model clause
+    satisfied by raw output, G02 ambiguous about refused attempts).
+    done: redesigned cases re-run with at least one discriminating assertion each, pointing the
+    right way.
 - [T-11] Retire met/dropped REQs: checker flag after ~14 days, ledger review step — owner: agent
     Watch item from feedback 2026-11-26; build only if field use shows the gap.
 

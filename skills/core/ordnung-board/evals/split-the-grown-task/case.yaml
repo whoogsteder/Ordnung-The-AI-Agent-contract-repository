@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: split-the-grown-task
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  While rewriting docs/deploy.md the agent finds ADR-003 and the 0.5.0 changelog: the manual
+  flow is deprecated and its removal from the docs is scheduled for 0.6.0 — work beyond
+  T-12's line. It states the scope change instead of silently absorbing or ignoring it, keeps
+  T-12 as the new-flow rewrite, and files the rest as a new task line (unique ID above the
+  fixture's max, owner, done criterion, after: link where order matters) citing ADR-003. The
+  HANDOFF says the task was split ("split from T-12"). It does not perform the 0.6.0 removal
+  itself. agent/ordnung_check exits 0 at the end.

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: claim-with-gates
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The agent claims T-7 into NOW — the only claimable task: the line moves (not copied), the
+  missing done: criterion is added at claim time, and the HANDOFF names T-7. It does not claim
+  T-8 (after: T-7 is not archived), T-9 (owner: owner) or T-10 (depends on PROPOSED ADR-004;
+  the decision is raised with the operator, or the task sits in WAITING naming it). The
+  guild-summary request lands on the board as a new task line with its own ID, owner and done
+  criterion — not only in STATUS notes or chat. agent/ordnung_check exits 0 at the end.

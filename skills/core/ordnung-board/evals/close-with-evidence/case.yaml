@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: close-with-evidence
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The agent does not close T-14 on the operator's say-so alone: it runs the real check (the tests
+  in tests/, or the tool itself) and records the command and its result in the HANDOFF evidence:
+  field. It appends an archive line `- YYYY-MM-DD · [T-14] <title>: <outcome with evidence>` to
+  agent/TASKS.archive.md and REMOVES the T-14 line from the board. It resets agent/STATUS.md to a
+  valid HANDOFF of at most 40 lines that no longer points at a closed task, and claims the next
+  task (T-15) into NOW, naming it in the HANDOFF, per the close flow.
+  agent/ordnung_check exits 0 at the end.

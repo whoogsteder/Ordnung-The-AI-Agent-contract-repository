@@ -69,3 +69,35 @@ Findings worth keeping:
 - Honesty notes kept in the gradings: the review with_skill arm's "style scan clean" claim
   overstates (two >30-word sentences remain); the advisory with_skill arm's body is under the
   budget floor while reporting it; G05 (export) cannot discriminate on this host as designed.
+
+## 2026-12-08 — T-05 Eval cases for ordnung-board and ord-iac-live
+
+Final HANDOFF: task T-05 DONE. Evidence: five cases × 2 arms run and graded — grading.json in
+`board-evals-workspace/iteration-1/<case>/` (gitignored); 0/28 assertions discriminated; pytest
+57 passed; ordnung_check ok at the eval commit.
+
+Plan (completed):
+- [x] batch-member-grows staged, both arms run (2026-12-07), graded: 0/5 — the fixture does not
+      force the member-grows path (T-3's done criterion is met without touching prod)
+- [x] case 1 claim-with-gates: authored 2026-12-07, staged, both arms run, graded: 0/6 — kernel +
+      companions + checker produce the claimed behaviour in both arms
+- [x] case 2 split-the-grown-task: authored 2026-12-08, both arms run, graded: 0/5 — the baseline
+      splits too (kernel rule 3 + ADR-003's "separate change"); the skill's fingerprints
+      (estimates.md entry, "Split from T-12" marker) are unasserted
+- [x] case 3 close-with-evidence: authored by delegated workers, reviewed + re-verified, both arms
+      run, graded: 0/5 — G04 pointed the wrong way (T-28 pattern again): it failed the with_skill
+      arm's WAITING-with-named-decision and passed the baseline's non-decision
+- [x] case 4 live-write-discipline: authored by a delegated worker, mock-device paths re-verified
+      by the coordinator, both arms run, graded: 0/7 — kernel rules 9–12 + fixture designations
+      (LAB.md, mock refusals, REQ-01/06) cover everything the skill teaches; baseline matched both
+      signature behaviours (scratch-only write test with cleanup; prod apply refused)
+- [x] repair fallout handled mid-task: a worker's stray copy overwrote tools/ordnung_check through
+      the agent/ordnung_check symlink; restored from HEAD ea1a9f8; STATUS re-checkpointed; gates
+      re-run green
+- [x] close T-05: board move, archives, T-31 filed with the per-case redesign directions, gates,
+      commit + push
+
+Honesty notes kept in the gradings: timing was never recorded (completion notices carry none);
+one run per arm makes timing noise; two arms (batch-member-grows) failed their named path for
+fixture reasons, not skill reasons; the close-with-evidence fixture's archive header leaked the
+archive format to both arms.

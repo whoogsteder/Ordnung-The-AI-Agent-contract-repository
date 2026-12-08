@@ -94,3 +94,11 @@ asks; scripts may grep it for IDs.
   throwaway venv and round-tripped a genuine docx; the advisory with_skill arm reported its body
   under the 6–10-page budget floor (the prompt's ten-minute framing conflicts with the floor —
   T-30 material). Gates at closure: pytest 57 passed, ordnung_check ok.
+- 2026-12-08 · [T-05] Eval cases for ordnung-board and ord-iac-live from field test B: five cases
+  total — batch-member-grows run 2026-12-07, claim-with-gates / split-the-grown-task /
+  close-with-evidence / live-write-discipline authored and run 2026-12-08 (8 arms + 2 earlier,
+  all graded into grading.json in the gitignored workspace). Result: 0/28 assertions
+  discriminated — kernel rules, companions and fixture clues carry the behaviour in the
+  baseline; close-with-evidence G04 pointed the wrong way (failed the skill's WAITING-with-
+  named-decision, passed the baseline's non-decision). Redesign direction filed as T-31. Gates:
+  pytest 57 passed, ordnung_check ok.
