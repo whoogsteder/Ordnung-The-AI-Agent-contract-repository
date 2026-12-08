@@ -102,3 +102,11 @@ asks; scripts may grep it for IDs.
   baseline; close-with-evidence G04 pointed the wrong way (failed the skill's WAITING-with-
   named-decision, passed the baseline's non-decision). Redesign direction filed as T-31. Gates:
   pytest 57 passed, ordnung_check ok.
+- 2026-12-08 · [T-08] Description optimisation for the core skills: all 8 shipped skill
+  descriptions (6 core + 2 generic — grilling/python are generic) audited against
+  ord-ca-skill-authoring's rules and skill-creator's routing guidance: skill-creator
+  quick_validate 8/8 valid, no unquoted colon-space, name==folder, generic, agent-agnostic,
+  triggers present (files/situations/user-phrases), pushy where the rules ask. VERDICT: 0
+  routing defects, 0 description changes — no behaviour change, so no eval-proof duty per
+  kernel rule 9. Measured trigger evals (judgment → measurement) filed as T-32; needs
+  operator sign-off on the eval sets. Gates: pytest 57 passed, ordnung_check ok.

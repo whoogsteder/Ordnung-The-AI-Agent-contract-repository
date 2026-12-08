@@ -101,3 +101,47 @@ Honesty notes kept in the gradings: timing was never recorded (completion notice
 one run per arm makes timing noise; two arms (batch-member-grows) failed their named path for
 fixture reasons, not skill reasons; the close-with-evidence fixture's archive header leaked the
 archive format to both arms.
+
+## 2026-12-08 — T-08 Description optimisation for the core skills
+
+Final HANDOFF: task T-08 DONE. Evidence: skill-creator quick_validate 8/8 "Skill is valid!";
+mechanical frontmatter script (no unquoted colon-space, name==folder, word counts); pytest 57
+passed; ordnung_check ok at the closure commit. No file under skills/ changed.
+
+Audit verdicts per skill (scope: 6 core + 2 generic — grilling/python are generic, the task
+title said "core"; the generic pair ships to every project like core, so both were audited):
+- ordnung-resume (93 words): what-it-does + situations + user phrases ("where were we",
+  "continue", "pick up where you left off"); pushy closer ("Use it even if you think you
+  remember — after a summary you remember the gist, not the rules"). PASS, unchanged.
+- ordnung-checkpoint (97): situation triggers exhaustive (long run, after any check pass or
+  fail, file change, decision, topic switch, reporting, done, checker finding); pushy closer
+  with the why. PASS, unchanged.
+- ordnung-board (128): the widest trigger set — situations + user phrases ("what's next",
+  "what's open") + checker findings + the batch cases from field test B. Over the ~100-word
+  approximate metadata budget; the extra words carry distinct triggers (batching, estimates
+  finding) that field use showed matter — trimming unmeasured would trade a real trigger risk
+  for a small context saving. PASS, unchanged (observation noted for T-32).
+- ordnung-ledger (120): files + situations + user phrase ("what's left"); competitive overlap
+  with board ("task finishes or a new one is queued") is resolvable from the texts — board owns
+  the task list, ledger the strategic layer. PASS, unchanged.
+- ordnung-delegate (93): situation triggers + pushy preference clause with the why (context
+  burns instead of yours). PASS, unchanged.
+- ordnung-bootstrap (71): objective file trigger (PROJECT.md missing) + v1-migration competitor
+  case + cross-reference to ordnung-resume. PASS, unchanged.
+- ordnung-grilling (89, generic): pushy ("before anyone writes an outline or a draft") +
+  resume-interrupted-session case. PASS, unchanged.
+- ordnung-python (91, generic): broad situation trigger ("whenever you write, change or review
+  Python") + file triggers (pyproject.toml, lock). PASS, unchanged.
+
+Decisions:
+- 0 changes. No behaviour change → no eval-proof duty per kernel rule 9; the done criterion's
+  proof bar (pytest + checker + audit record) met anyway. The audit is the deliverable; changes
+  would have followed the audit, not the reverse — and the audit found no defect to fix.
+- Did NOT run skill-creator's measured run_loop: its step 2 requires operator sign-off on the
+  eval query sets (bad queries → bad descriptions), and "optimising" descriptions that pass
+  every rule, unmeasured, risks degrading them. Filed as T-32 (owner: both) instead — the claude
+  CLI is available, so the task is actionable once the operator reviews query sets.
+- Field evidence context: the Windows field test confirmed the harness lists skills with their
+  trigger descriptions and picked all up; no routing failure was ever recorded in field tests
+  or eval arm logs (arms loaded the named skills; baselines noted missing installs, not
+  misroutes).

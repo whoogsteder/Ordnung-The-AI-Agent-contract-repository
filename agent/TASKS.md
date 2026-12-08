@@ -9,11 +9,13 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-08] Description optimisation for the core skills (skill-creator) — owner: agent
+- [T-25] Eval cases for the generic skills — owner: agent — ref: REQ-06, DR-010
     after: T-02
-    done: every core skill's frontmatter description audited against skill-creator's routing
-    guidance; each changed description passes pytest and ordnung_check, and the audit records
-    what changed and why per skill.
+    `ordnung-python` and `ordnung-grilling` shipped without eval cases (kernel rule 9 gap, stated
+    plainly in the T-24 PR). One case each, run with and without the skill: the python case must
+    catch a baseline that shells out, unpickles or skips the lock; the grilling case must catch a
+    baseline that drafts without a confirmed brief.
+    done: one case per skill with a discriminating assertion, graded into grading.json per `ord-ca-evals`.
 
 ## NEXT
 
@@ -74,14 +76,15 @@ The section is the status: move the line, never copy it. IDs are never reused.
     right way.
 - [T-11] Retire met/dropped REQs: checker flag after ~14 days, ledger review step — owner: agent
     Watch item from feedback 2026-11-26; build only if field use shows the gap.
-
-- [T-25] Eval cases for the generic skills — owner: agent — ref: REQ-06, DR-010
-    after: T-02
-    `ordnung-python` and `ordnung-grilling` shipped without eval cases (kernel rule 9 gap, stated
-    plainly in the T-24 PR). One case each, run with and without the skill: the python case must
-    catch a baseline that shells out, unpickles or skips the lock; the grilling case must catch a
-    baseline that drafts without a confirmed brief.
-    done: one case per skill with a discriminating assertion, graded into grading.json per `ord-ca-evals`.
+- [T-32] Measured trigger evals for the shipped skill descriptions (skill-creator run_loop) — owner: both — ref: REQ-06, REQ-07
+    T-08's audit found 0 routing defects by rule inspection; this task would replace the judgment
+    with measurement. Needs the operator's sign-off on the eval query sets first (skill-creator
+    step 2 — bad queries lead to bad descriptions); the claude CLI is available (2026-12-08).
+    Per skill: ~20 realistic queries (8–10 should-trigger incl. competitor cases, rest near-miss
+    should-not), 3 runs each, up to 5 optimisation iterations; apply a best_description only if it
+    beats the current one on the held-out test split.
+    done: each skill's description confirmed by test-set score or improved with a measured win;
+    any changed description passes pytest and ordnung_check.
 
 - [T-27] Scope and build the new persona — owner: both
     The operator was prompted to build a new persona (2026-12-06) and will come back to it;
