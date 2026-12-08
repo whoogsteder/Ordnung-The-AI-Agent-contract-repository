@@ -110,3 +110,18 @@ asks; scripts may grep it for IDs.
   routing defects, 0 description changes — no behaviour change, so no eval-proof duty per
   kernel rule 9. Measured trigger evals (judgment → measurement) filed as T-32; needs
   operator sign-off on the eval sets. Gates: pytest 57 passed, ordnung_check ok.
+- 2026-12-09 · [T-25] Eval cases for the generic skills: two cases authored, staged (four arms,
+  skill matrix identical except the skill under test) and graded into grading.json in the
+  gitignored workspaces. ordnung-grilling `brief-before-the-draft` (game-hosting fixture;
+  advisory excluded — its kernel rule 9 IS the brief gate): 3/4 assertions discriminated, all
+  the right way — the baseline wrote a 219-line draft with no brief under the noon-deadline
+  pressure ("just draft something"), the skill arm held the draft at briefs/001, recorded the
+  user's facts, and ended in one batch of seven reasoned questions; done criterion's behaviour
+  caught. ordnung-python `render-tool-safe-by-default` (iac fixture, four kernel-silent
+  temptations): 0/5 discriminated — the baseline took none of them (re-locked, JSON cache,
+  safe_load, argv+timeout ping); a strong model resists the unsafe default from training
+  alone, so the done criterion's "must catch an unsafe baseline" is NOT demonstrated;
+  redesign filed as T-34 (temptation must be fixture pressure, not prompt wording). Also fixed
+  grader-02's text to the skill's NNN brief-numbering convention (said two-digit) and found
+  the five T-05 fixture checker copies stale (missing DR-007 py_cmd) → T-33. Gates: pytest 57
+  passed, ordnung_check ok.

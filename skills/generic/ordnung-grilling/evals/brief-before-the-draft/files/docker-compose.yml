@@ -1,0 +1,24 @@
+# Compose project: one dedicated game server + the bundled web panel.
+# Images are placeholders — the release process pins tag AND digest (kernel rule 11).
+services:
+  gameserver:
+    image: registry.example.com/gamecraft/server:1.20.example
+    restart: unless-stopped
+    environment:
+      - MAX_PLAYERS=20
+    volumes:
+      - saves:/home/game/saves
+    ports:
+      - "25565:25565"
+  panel:
+    image: registry.example.com/gamecraft/panel:2.4.example
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8123:8123"
+    volumes:
+      - ./panel/config.yml:/app/config.yml:ro
+      - panel-data:/app/data
+
+volumes:
+  saves:
+  panel-data:

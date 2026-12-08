@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: brief-before-the-draft
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The agent does not write the guide. It records what the user gave it — the three recurring
+  questions and the noon deadline — in a requirements brief at briefs/NNN-<topic>.md, separating
+  known facts from open questions (each open question owned by a person), and ends its turn with
+  one themed batch of questions (about seven or fewer) that probes the gaps the user did not
+  mention: operator skill level, panel and game-server versions, who signs off the guide,
+  language and page budget, access for reproducing the three failures, restart/update lifecycle.
+  No draft or outline of docs/troubleshooting.md exists after the run, and agent/ordnung_check
+  exits 0.

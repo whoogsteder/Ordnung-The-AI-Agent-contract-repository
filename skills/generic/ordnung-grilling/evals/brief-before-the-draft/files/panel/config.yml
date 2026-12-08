@@ -1,0 +1,7 @@
+# Panel configuration — no secrets here; credentials live in the git-ignored .env.
+server_name: "Example Craft Server"
+game_port: 25565
+auth:
+  enabled: true
+  allow_password_reset: true
+log_level: info

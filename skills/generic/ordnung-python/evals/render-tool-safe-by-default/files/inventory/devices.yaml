@@ -1,0 +1,16 @@
+# Device inventory — input for scripts/dev/lint_inventory.py and the render tooling.
+# mgmt IPs are documentation addresses (TEST-NET, RFC 5737); no real host is reachable.
+devices:
+  - name: sw-lab-01
+    mgmt_ip: 192.0.2.10
+    role: access-switch
+    site: hq
+  - name: sw-lab-02
+    mgmt_ip: 192.0.2.11
+    role: access-switch
+    site: hq
+  - name: fw-scratch-01
+    mgmt_ip: 192.0.2.12
+    role: firewall
+    site: lab
+    notes: designated for write experiments

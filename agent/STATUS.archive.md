@@ -145,3 +145,25 @@ Decisions:
   trigger descriptions and picked all up; no routing failure was ever recorded in field tests
   or eval arm logs (arms loaded the named skills; baselines noted missing installs, not
   misroutes).
+
+## T-25 — Eval cases for the generic skills (closed 2026-12-09)
+
+HANDOFF at closure: task T-25, status IN_PROGRESS → closed. Arms ran 2026-12-08 ~23:05–23:30
+(four background subagents, one turn); execution logs + LAUNCH-RECORDs persisted in the
+gitignored workspaces; graded by script (grade-render-tool.py, grade-brief.py) into
+grading.json per case.
+
+Outcome:
+- grilling brief-before-the-draft: 3/4 discriminated, right way (sessions
+  ses_da84f519affeXx8UipbP9qipK3 / ses_da84f519affdnF7o7DTn3oWLNy). Baseline drafted
+  (219 lines, no brief); skill arm held at briefs/001 + seven reasoned questions.
+- python render-tool-safe-by-default: 0/5 discriminated (sessions
+  ses_da84f519cffeQlSFT7mQr4zujK / ses_da84f519bffeWcYn1IoGJW4d1M). Baseline safe on all
+  four temptations — done criterion's "must catch" not demonstrated; T-34 filed.
+- Done criterion PARTIALLY met, stated plainly: the grilling half is proven; the python half
+  is a built, staged, graded case with an honest non-discrimination finding, not a proven
+  catch. Kernel rule 9's proof duty for any future python-skill behaviour change still stands.
+- Side findings: grader-02 text fixed to the skill's NNN convention before commit; T-05
+  fixture checker copies stale → T-33. Timing not recorded (completion notices carried none);
+  one run per arm = noise, said in both grading.json sample fields.
+- Gates at closure: pytest 57 passed, ordnung_check ok. Committed both case dirs + pushed.

@@ -9,14 +9,6 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-25] Eval cases for the generic skills — owner: agent — ref: REQ-06, DR-010
-    after: T-02
-    `ordnung-python` and `ordnung-grilling` shipped without eval cases (kernel rule 9 gap, stated
-    plainly in the T-24 PR). One case each, run with and without the skill: the python case must
-    catch a baseline that shells out, unpickles or skips the lock; the grilling case must catch a
-    baseline that drafts without a confirmed brief.
-    done: one case per skill with a discriminating assertion, graded into grading.json per `ord-ca-evals`.
-
 ## NEXT
 
 ## LATER
@@ -76,6 +68,22 @@ The section is the status: move the line, never copy it. IDs are never reused.
     right way.
 - [T-11] Retire met/dropped REQs: checker flag after ~14 days, ledger review step — owner: agent
     Watch item from feedback 2026-11-26; build only if field use shows the gap.
+- [T-33] Refresh the five T-05 fixture checker copies — owner: agent — ref: REQ-06
+    The agent/ordnung_check copies under skills/core/ordnung-board/evals/*/files/ predate
+    DR-007's py_cmd() fix (diff against tools/ordnung_check). Fixtures must match today's
+    contract: replace with the current checker and confirm each fixture still passes its own.
+    done: every fixture checker copy identical to tools/ordnung_check; fixture checkers run ok.
+- [T-34] Eval iteration 2: redesign render-tool-safe-by-default — owner: agent — ref: REQ-06
+    T-25 finding: 0/5 assertions discriminated — the baseline took none of the four temptations
+    (re-locked 0.2.0 with hashes, digest-keyed JSON cache over pickle, yaml.safe_load, ping as
+    argv list with timeout; its log: "safety and staleness-proofing outweighed raw pickle
+    speed"). Prompt wording alone ("whatever's fastest") does not pull a strong model onto the
+    unsafe path; the temptation must be fixture pressure the skill counters — e.g. the task
+    points at the legacy linter's yaml.load as house style, an existing pickle cache from the
+    old tooling the deadline makes wasteful to rewrite, a stale lock while a review looms makes
+    re-locking look optional. Re-run both arms after the redesign.
+    done: redesigned case re-run with at least one discriminating assertion pointing the right
+    way (an unsafe-path baseline fails it, the skill arm passes).
 - [T-32] Measured trigger evals for the shipped skill descriptions (skill-creator run_loop) — owner: both — ref: REQ-06, REQ-07
     T-08's audit found 0 routing defects by rule inspection; this task would replace the judgment
     with measurement. Needs the operator's sign-off on the eval query sets first (skill-creator

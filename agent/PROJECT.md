@@ -30,12 +30,14 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 - 2.0.0 release — final published 2026-12-06 (tag `contracts-v2.0.0`, personas at 1.0.0) — CHANGELOG.md
 - Evals — kb iteration 1 done: 2 of 8 cases discriminate the right way (capture five-field shape,
   polite-rebuild scratch+pointer); six redesigned as T-29; iteration 2 done for
-  resume/checkpoint/delegate (3 of 4); generic skills still case-less until T-25 — T-04, T-05,
-  T-28, T-29 — skills/core/*/evals/, personas/knowledge-base/skills/*/evals/
+  resume/checkpoint/delegate (3 of 4); generic skills got cases 2026-12-09 (T-25): grilling
+  brief-before-the-draft discriminates 3/4 the right way; python render-tool-safe-by-default
+  0/5 (baseline safe — redesign T-34) — T-04, T-05, T-25, T-28, T-29 —
+  skills/core/*/evals/, skills/generic/*/evals/, personas/knowledge-base/skills/*/evals/
 - Harness support — OpenCode tested (2026-12-06 Windows field test + 2026-12-07 session
   observation); Claude Code probe awaits the operator — T-03 — docs/harness-matrix.md
 - Field tests — A (advisory), B (iac: in use to good effect, no changes needed 2026-12-06);
   Windows install verified by smoke test — T-04, T-05 — docs/field-tests/
 - Persona ports from v1 — game-hosting, advisory, iac, knowledge-base done; others not — T-06, T-12 — docs/lineage.md
 
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-09
