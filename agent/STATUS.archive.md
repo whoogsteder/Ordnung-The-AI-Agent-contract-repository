@@ -167,3 +167,13 @@ Outcome:
   fixture checker copies stale → T-33. Timing not recorded (completion notices carried none);
   one run per arm = noise, said in both grading.json sample fields.
 - Gates at closure: pytest 57 passed, ordnung_check ok. Committed both case dirs + pushed.
+
+## 2026-12-13 — T-27 Scope and build the new persona (indie-dev)
+- [x] Grill the operator for the persona scope (two rounds; briefs/001-indie-dev-persona.md).
+- [x] Operator confirmed the brief: "Yes, the brief looks good, please continue".
+- [x] Write personas/indie-dev/persona.md (rules 9–12, no persona skills, bootstrap questions).
+- [x] Fix tools/install for personas without a skills/ directory (saw the failing test first).
+- [x] CHANGELOG [Unreleased], README persona row, REPO-MAP rows, PROJECT track line.
+- Final HANDOFF: task T-27, status DONE. Evidence: pytest 59 passed; ordnung_check ok;
+  render check 61 lines ≤ 80 cap with 8 skills installed (2026-12-13T11:19).
+- Open: changes not committed yet; operator to decide on commit/PR.

@@ -125,3 +125,11 @@ asks; scripts may grep it for IDs.
   grader-02's text to the skill's NNN brief-numbering convention (said two-digit) and found
   the five T-05 fixture checker copies stale (missing DR-007 py_cmd) → T-33. Gates: pytest 57
   passed, ordnung_check ok.
+- 2026-12-13 · [T-27] Scope and build the new persona: indie-dev 1.0.0 written
+  (personas/indie-dev/persona.md) from the operator-confirmed brief
+  (briefs/001-indie-dev-persona.md — "Yes, the brief looks good, please continue").
+  Autonomous taskboard style as in iac; batched code PRs ~3h; security changes straight
+  to a PR; deployment PRs held for the operator; self-merge only with recorded permission.
+  Installer fixed to tolerate a persona without a skills/ directory (failing test seen
+  first, then green). Gates: pytest 59 passed, ordnung_check ok. CHANGELOG, README,
+  REPO-MAP, PROJECT track updated. Not yet committed.

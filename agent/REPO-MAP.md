@@ -9,12 +9,13 @@
 | `kernel/` | `AGENTS.md.tmpl` (the kernel every project gets) and `licenses/` (offered at bootstrap) |
 | `skills/core/<name>/` | Core skills shipped to every project: resume, checkpoint, board, ledger, delegate, bootstrap; `evals/<case>/` per skill |
 | `skills/generic/<name>/` | Generic skills shipped to every project, persona-independent craft (DR-010): python, grilling |
-| `personas/<p>/` | `persona.md` (frontmatter, kernel rules 9-12, skills rows, bootstrap questions) + `skills/`: game-hosting (`gh-*`), advisory (`adv-*`), iac (`iac-*`), knowledge-base (`kb-*`), contract-authoring (`ca-*`, this repo) |
+| `personas/<p>/` | `persona.md` (frontmatter, kernel rules 9-12, skills rows, bootstrap questions) + `skills/` (optional): game-hosting (`gh-*`), advisory (`adv-*`), iac (`iac-*`), knowledge-base (`kb-*`), contract-authoring (`ca-*`, this repo), indie-dev (no persona skills) |
 | `templates/agent/` | PROJECT, TASKS, STATUS, REPO-MAP, estimates templates copied into projects at bootstrap |
 | `img/` | `ordnung_logo.png`, the README banner (kept out of the contract itself) |
 | `tools/` | `ordnung_check` (the contract gate, stdlib), `install` (puts a contract into a project; `--dev` for this repo, `--copy` for Windows) and `install.ps1` (the Windows wrapper, DR-007) |
 | `tests/test_tools.py` | Tests for the checker, the installer and repo integrity (`uv run --with pytest --no-project python -m pytest tests/ -q`) |
 | `agent/` | This repo's memory: PROJECT, TASKS, STATUS, REPO-MAP; `ordnung.toml`; symlinks `ordnung_check`, `templates`, `persona.md` |
+| `briefs/` | Requirements briefs from grilling sessions (001 = indie-dev persona, T-27) |
 | `docs/decisions/` | Decision records DR-NNN (`ordnung-ledger`) |
 | `*-workspace/` | Eval run outputs (git-ignored); never read them during other work |
 
@@ -29,6 +30,7 @@
 | `docs/lineage.md` | ✅ | Porting from v1, or looking up what v1 did; links into tag contracts-v1.4.0 |
 | `docs/field-tests/feedback.md` | ✅ | Operator reports from field projects and their outcomes |
 | `docs/field-tests/feedback_windows_install.md` | ✅ | The 2026-12-06 Windows smoke test: verdict, evidence, three friction items |
+| `briefs/001-indie-dev-persona.md` | ✅ | Requirements brief for the indie-dev persona (T-27); operator-confirmed 2026-12-13 |
 | `docs/decisions/001-kernel-plus-skills.md` | ✅ ACCEPTED | Kernel size, what goes in a skill, skill location |
 | `docs/decisions/002-three-memory-layers.md` | ✅ ACCEPTED | STATUS/PROJECT/TASKS roles, caps, the checker |
 | `docs/decisions/003-task-board-is-core.md` | ✅ ACCEPTED | The board, NOW cap |
