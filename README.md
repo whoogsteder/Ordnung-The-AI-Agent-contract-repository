@@ -86,6 +86,7 @@ its `persona.md`.
 | [`advisory`](personas/advisory/) | Technical writer and analyst who works out the requirements with you, researches from checked sources, and writes documents a busy reader can decide from | the requirements brief as a gate, research packs, advisory and design drafting, review before hand-over |
 | [`knowledge-base`](personas/knowledge-base/) | Knowledge-base maintainer: capture stays honest, retrieval stays measurable, the index stays disposable | provenance, corpus and rebuilds, scope, the query path, golden-question evaluation, propose-then-approve capture, SemVer'd interfaces, shared-backend resource discipline |
 | [`contract-authoring`](personas/contract-authoring/) | Maintainer of this repository, who authors the kernel, skills, checker and installer, and proves changes with tests and evals | skill authoring, evals and grading, releases and what may go public |
+| [`indie-dev`](personas/indie-dev/) | Software developer who builds low-stakes projects — games, tools, experiments — autonomously, keeping the operator informed through the task board and threshold-based PRs rather than per-task review | the core memory loop plus the generic grilling and python skills; batched code PRs (~3h), security changes straight to a PR, deployment PRs held for the operator |
 
 All of them share the same core: `ordnung-resume`, `ordnung-checkpoint`, `ordnung-board`,
 `ordnung-ledger`, `ordnung-delegate`, `ordnung-bootstrap`.

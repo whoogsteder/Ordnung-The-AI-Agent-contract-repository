@@ -91,13 +91,13 @@ The section is the status: move the line, never copy it. IDs are never reused.
     Per skill: ~20 realistic queries (8–10 should-trigger incl. competitor cases, rest near-miss
     should-not), 3 runs each, up to 5 optimisation iterations; apply a best_description only if it
     beats the current one on the held-out test split.
+    2026-12-13: operator went through the descriptions and confirmed the method — go-ahead.
+    The sign-off gate is on the query sets: draft the per-skill query sets and show them to
+    the operator before any measurement runs.
     done: each skill's description confirmed by test-set score or improved with a measured win;
     any changed description passes pytest and ordnung_check.
 
-- [T-27] Scope and build the new persona — owner: both
-    The operator was prompted to build a new persona (2026-12-06) and will come back to it;
-    the scope is the operator's to state.
-    done: written at claim time.
+
 
 ## WAITING
 

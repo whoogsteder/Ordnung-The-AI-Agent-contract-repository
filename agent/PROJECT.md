@@ -39,5 +39,7 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
 - Field tests — A (advisory), B (iac: in use to good effect, no changes needed 2026-12-06);
   Windows install verified by smoke test — T-04, T-05 — docs/field-tests/
 - Persona ports from v1 — game-hosting, advisory, iac, knowledge-base done; others not — T-06, T-12 — docs/lineage.md
+- New personas — indie-dev 1.0.0 added 2026-12-13 (T-27; brief 001 confirmed by the operator,
+  "Yes, the brief looks good, please continue") — personas/indie-dev/, briefs/001-indie-dev-persona.md
 
 last_reviewed: 2026-12-09

@@ -11,6 +11,20 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
 
 ## [Unreleased]
 
+### Added
+- **`indie-dev` persona** (1.0.0): autonomous development for low-stakes projects — games, tools,
+  experiments. Same taskboard discipline as iac, but code work is batched and pushed as it
+  finishes, with a PR about every 3 hours (or sooner when a PR unblocks development);
+  security-related changes go straight into a PR of their own; deployment or infrastructure tasks
+  get a PR held for the operator's merge; self-merge only with permission recorded in the memory
+  files, restated on every resume. Ships the core skills plus the generic `ordnung-grilling` and
+  `ordnung-python`; no persona-specific skills. Scope confirmed by the operator 2026-12-13
+  (`briefs/001-indie-dev-persona.md`).
+
+### Fixed
+- **`tools/install`**: a persona with no `skills/` directory (indie-dev ships none) no longer
+  crashes the install. Backward compatible — behaviour unchanged for personas with skills.
+
 ## [2.0.0] - 2026-12-06
 
 The final release of the 2.0 line: the shape field-tested in rc.1, with the Windows install
