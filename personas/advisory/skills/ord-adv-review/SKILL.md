@@ -1,6 +1,6 @@
 ---
 name: ord-adv-review
-description: Review, release and export for advisory and design documents — the four checks before any draft is handed over (fact check against sources, cold reader check, style scan, integrity), using an independent reviewer worker, the review block reported with the draft, classification labels and the content scan at release, choosing and round-tripping the output format (Markdown source, docx, PDF via pandoc). Use this before handing any draft or research pack to the user, before writing that a document or fact is checked, when exporting, and when releasing or sending a document out.
+description: Review, release and export for advisory and design documents — the five checks before any draft is handed over (fact check against sources, cold reader check, style scan, integrity, layout of the rendered pages), using an independent reviewer worker, the review block reported with the draft, classification labels and the content scan at release, choosing and round-tripping the output format (Markdown source, docx, PDF via pandoc). Use this before handing any draft or research pack to the user, when an export looks messy or has no table of contents, before writing that a document or fact is checked, when exporting, and when releasing or sending a document out.
 ---
 
 # Review, release and export
@@ -8,7 +8,7 @@ description: Review, release and export for advisory and design documents — th
 The author reads what they meant to write, not what is on the page. So a separate reviewer does
 the fact check and the reader check whenever the harness can run a worker.
 
-## The four checks, before every draft goes to the user
+## The five checks, before every draft goes to the user
 1. **Fact check.** Re-open the source of every load-bearing fact and confirm that the document
    matches it. For a selection, include the must-have check table.
 2. **Reader check.** Read the document as its stated reader would, with no prior context.
@@ -18,11 +18,24 @@ the fact check and the reader check whenever the harness can run a worker.
    placeholders, agent narration and sentences over 30 words in the body.
 4. **Integrity.** Cross-references resolve, figures exist and are referred to, every cited source
    is in the source list, and facts shared with other documents agree.
+5. **Layout, on the rendered output.** An export can pass a text round-trip and still look
+   broken, so look at the pages. Render the export to PDF. If you can read images, render the
+   first three pages, one page with a table that crosses a page break and the first annex page,
+   and look at them. If you can't, read the PDF's layout text (`pdftotext -layout`) and the
+   export's own structure (paragraphs, footer, table header rows) instead. It fails if:
+   - a paragraph breaks mid-sentence, or one sentence is spread over several paragraphs;
+   - the table of contents is missing or empty;
+   - the classification label is missing from a footer;
+   - a table crossing a page has no repeated header row;
+   - the first page runs onto page two;
+   - an annex does not start on a new page.
+
+   Count the body's pages from the rendered PDF; never estimate them.
 
 ## Using a reviewer worker
 Use `ordnung-delegate`. Give the reviewer:
 - the draft, the confirmed brief, the research pack and its sources, and the stated reader;
-- these four checks, verbatim;
+- these five checks, verbatim;
 - the fence "do not edit the document; report findings only".
 
 Integrate what it finds and fix the draft. Re-run any check whose result changed.
@@ -30,7 +43,7 @@ Integrate what it finds and fix the draft. Re-run any check whose result changed
 ## The review block
 Report it with the draft, and put the same line in the HANDOFF `evidence:` field. For example:
 
-`Review: facts 14/14 checked; must-have check pass (2 options x 12 must-haves); reader check: 3 terms defined, 2 sentences split; body 8 pages (budget 8); integrity clean.`
+`Review: facts 14/14 checked; must-have check pass (2 options x 12 must-haves); reader check: 3 terms defined, 2 sentences split; body 8 pages rendered (budget 8); integrity clean; layout: 5 pages inspected, clean.`
 
 Also say how many decisions are still open: "Open decisions: 3 (1 changes the recommendation).
 Assumptions: 2."
@@ -73,5 +86,5 @@ A label never authorises sending. Sending or uploading happens only on the user'
 - **Round-trip every export.** Extract the text with whatever extractor the host has — `pandoc
   out.docx -t plain`, or for PDF `pdftotext`, `pandoc`, or a Python library — then
   confirm that the headings, tables, figures and classification footer survived. Report the command
-  and its result.
+  and its result. The round-trip proves the content survived; check 5 proves it reads.
 - Never fake an export, and never ship a file whose extension doesn't match its content.

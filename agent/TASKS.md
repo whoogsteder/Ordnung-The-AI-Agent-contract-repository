@@ -9,6 +9,13 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
+- [T-35] Advisory persona: layout rules and a rendered-layout check — owner: agent — ref: REQ-06
+    Field project A's first released draft read as messy: export split every wrapped source line
+    into its own paragraph, no TOC, label missing from footers, rejected options placed between
+    the shortlist and its impact, facts repeated across sections, bold lead-ins instead of headings.
+    done: ord-adv-advisory carries the layout rules (references/layout.md), ord-adv-review a fifth
+    check on the rendered output, an eval case covers them, pytest and ordnung_check pass.
+
 ## NEXT
 
 ## LATER

@@ -41,6 +41,26 @@ generic on purpose: this repository is public. Field projects:
   `agent/estimates.md`, so that misjudged estimates leave a record that feeds the improvement
   process.
 
+## 2026-12-22: advisory persona, project A — the first selection document's layout
+- **Observed:** the operator was happy with the grilling, the research and the comparison, all
+  carried in the annexes. The rest read as "a bit messy, unstructured". The review of the
+  rendered docx (26 pages, every page inspected) found two causes:
+  - **Export:** the project's own Markdown-to-docx converter turned every source line into a
+    paragraph, so each hard-wrapped paragraph came out as a column of fragments. There was no
+    table of contents, the classification label was missing from the footers, and table header
+    rows did not repeat across pages. A text round-trip passed all the same, and the body length
+    was measured on the broken render.
+  - **Structure:** options examined in full but not shortlisted sat between the shortlist and
+    its implementation impact. One throughput figure was stated in four sections and the open
+    decisions in two. The first page was paragraphs, not a template, and ran onto page two. Bold
+    lead-ins stood in for headings. The comparison cells ran 30 to 40 words, there were no
+    figures, and three per-pick impact sections repeated the shared stages.
+- **Outcome:** T-35. `ord-adv-advisory` gains `references/layout.md` (front matter with a table
+  of contents, a first-page template, the order of sections, one home per fact, headings,
+  scannable tables, parallel options in one table, the figures a selection carries, an unwrapped
+  source, what the export must deliver). `ord-adv-review` gains a fifth check on the rendered
+  pages. New eval case `the-messy-draft`; advisory persona 1.1.0.
+
 ## What to watch (from the 2026-11-26 hand-over)
 - **Resume after a compaction or a new session.** Does the agent reload the HANDOFF `skills:` and
   restate the `constraints:` before acting?
