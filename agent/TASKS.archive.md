@@ -133,3 +133,4 @@ asks; scripts may grep it for IDs.
   Installer fixed to tolerate a persona without a skills/ directory (failing test seen
   first, then green). Gates: pytest 59 passed, ordnung_check ok. CHANGELOG, README,
   REPO-MAP, PROJECT track updated. Not yet committed.
+- 2026-12-22 · [T-35] Advisory persona: layout rules and a rendered-layout check: advisory 1.1.0 (references/layout.md, review check 5, case the-messy-draft); eval iteration 2: with_skill 8/9, baseline 4/9, 4 assertions discriminate the right way; branch feat_advisory-layout

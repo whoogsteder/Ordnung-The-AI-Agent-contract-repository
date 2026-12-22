@@ -9,16 +9,16 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## NOW
 
-- [T-35] Advisory persona: layout rules and a rendered-layout check — owner: agent — ref: REQ-06
-    Field project A's first released draft read as messy: export split every wrapped source line
-    into its own paragraph, no TOC, label missing from footers, rejected options placed between
-    the shortlist and its impact, facts repeated across sections, bold lead-ins instead of headings.
-    done: ord-adv-advisory carries the layout rules (references/layout.md), ord-adv-review a fifth
-    check on the rendered output, an eval case covers them, pytest and ordnung_check pass.
-
 ## NEXT
 
 ## LATER
+
+- [T-36] Eval iteration 3: redesign the-messy-draft's weak assertions — owner: agent — ref: REQ-06
+    T-35 finding: 4 of 9 discriminated, all the right way. G02 fails in both arms (the fixture's
+    DR-001 already carries --toc; no page-break convention to grade); G06/G07 pass in both. Fix
+    the fixture: dates ahead of the run clock, drop the unbacked SAML clause or grade it as a trap.
+    Check 5 (rendered layout) needs its own ord-adv-review case once the eval host has pandoc.
+    done: redesigned case re-run with G02, G06, G07 discriminating the right way or replaced.
 
 - [T-06] Port iac-web from v1 web.md — owner: agent
     When field project B starts its web scaffold.
