@@ -3,18 +3,17 @@
 ## HANDOFF
 task: none
 status: DONE
-next_action: ask the operator whether to commit the T-27 changes and which task to pick up next
-skills: [ordnung-checkpoint, ordnung-board]
+next_action: Ask the operator whether to push feat_advisory-layout and open its PR, then which task to pick up next.
+skills: [ordnung-checkpoint, ordnung-board, ord-ca-release]
 constraints:
-  - none
+  - Push and PR only on the operator's yes (kernel rule 7)
 files: none
-evidence: pytest 59 passed; ordnung_check ok (2026-12-13T11:19)
-last_update: 2026-12-13T11:19
+evidence: T-35 closed; pytest 59 passed; ordnung_check ok; the-messy-draft iteration 2 with_skill 8/9, baseline 4/9 (2026-12-22T12:39)
+last_update: 2026-12-22T12:39
 
 ## Plan
 - [x] all done — see agent/STATUS.archive.md
 
 ## Notes for the next action
-T-27 closed and archived; its changes are uncommitted. NEXT is empty — candidates from
-LATER: T-33 (fixture checker refresh), T-28/29/30/31/34 (eval redesigns), T-32 (draft the
-query sets for operator review).
+T-35 is committed on feat_advisory-layout, not pushed. Iteration-3 redesign of its case is T-36
+in LATER. Candidates for NEXT as before: T-33, T-28/29/30/31/34, T-32, plus T-36.

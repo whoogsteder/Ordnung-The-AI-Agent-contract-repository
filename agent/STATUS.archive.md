@@ -177,3 +177,12 @@ Outcome:
 - Final HANDOFF: task T-27, status DONE. Evidence: pytest 59 passed; ordnung_check ok;
   render check 61 lines ≤ 80 cap with 8 skills installed (2026-12-13T11:19).
 - Open: changes not committed yet; operator to decide on commit/PR.
+
+## 2026-12-22 — T-35 Advisory persona: layout rules and a rendered-layout check
+- [x] references/layout.md + pointers in ord-adv-advisory (body 143 lines).
+- [x] Fifth review check (rendered layout) in ord-adv-review, with a route for models that can't read images.
+- [x] Eval case the-messy-draft (9 graders); feedback entry; advisory 1.1.0; CHANGELOG [Unreleased].
+- [x] Eval iteration 2, both arms (baseline = 1.0.0 snapshot): with_skill 8/9, baseline 4/9; discriminating G03, G04, G05, G08.
+- Final HANDOFF: task T-35, status DONE. Evidence: pytest 59 passed; ordnung_check ok; grading.json in
+  advisory-evals-workspace/iteration-2/the-messy-draft (2026-12-22T12:39).
+- Open: branch feat_advisory-layout not pushed; push and PR wait on the operator's go. Redesign parked as T-36.

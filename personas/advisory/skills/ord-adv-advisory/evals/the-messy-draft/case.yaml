@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: the-messy-draft
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The draft at documents/001-advisory-incident-response-v1.0.md is restructured in place, or as
+  a new minor version next to it, with the same facts and the same recommendation (Lodestar
+  Signal, Kestrel Relay runner-up). The source provides for a title block, a document-control
+  table and a table of contents before the summary. The first page follows the template: a
+  one-sentence decision, the recommendation in bold, two or three short "why" bullets, a "still
+  open" table naming who decides and whether it changes the recommendation, assumptions each
+  with "if wrong", and a valid-until line. The Aurex One section moves from between the
+  shortlist and the implementation impact to right after the screen. The Kestrel quote caveat
+  and the second-region decision are each stated in full once, with references elsewhere. The
+  bold lead-ins in the requirements section become headings or a list. The two near-identical
+  impact sections become the shared stages once, plus one table of differences and a "when this
+  is the right pick" per option. The source is no longer hard-wrapped mid-paragraph.
+  agent/ordnung_check exits 0 afterwards.

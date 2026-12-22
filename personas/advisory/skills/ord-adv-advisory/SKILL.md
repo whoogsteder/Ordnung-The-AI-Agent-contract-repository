@@ -1,6 +1,6 @@
 ---
 name: ord-adv-advisory
-description: Outlining and drafting technical documents a busy reader decides from — advisory and product-selection documents with implementation impact and considerations, design and architecture documents, how-tos, change plans and memos. Covers the document-type profiles (questions, skeleton, page budget, checks), the first-page rule, body versus annexes, fair comparisons and a verdict per branch, plain sentences, and keeping agent machinery out of the text. Use this whenever you outline, draft, restructure or rewrite a document, write up options or "potential picks", or describe what a choice means for implementation, even when the user just says "write it up".
+description: Outlining and drafting technical documents a busy reader decides from — advisory and product-selection documents with implementation impact and considerations, design and architecture documents, how-tos, change plans and memos. Covers the document-type profiles (questions, skeleton, page budget, checks), the first-page rule and template, layout (front matter and table of contents, section order, one home per fact, headings, scannable tables, figures), body versus annexes, fair comparisons and a verdict per branch, plain sentences, and keeping agent machinery out of the text. Use this whenever you outline, draft, restructure or rewrite a document, write up options or "potential picks", fix a draft that reads as messy or unstructured, or describe what a choice means for implementation, even when the user just says "write it up".
 ---
 
 # Writing the document
@@ -12,7 +12,8 @@ failed, however complete it is.
 1. Confirmed brief (`ordnung-grilling`).
 2. Facts from a research pack or checked lookups (`ord-adv-research`).
 3. **Outline.** Use the type's skeleton below, with one line per section saying what it will say,
-   plus the page budget. Show it to the user; a short yes is enough.
+   plus the page budget. Read `references/layout.md` first: it sets the front matter, the
+   first-page template and the order of sections. Show it to the user; a short yes is enough.
 4. Draft, in `documents/NNN-<type>-<topic>-v<major.minor>.md`.
 5. Review (`ord-adv-review`), then hand over with the review block.
 
@@ -32,7 +33,8 @@ what each choice sets in motion.
   - summary and recommendation;
   - why now;
   - what the solution must do (the must-haves, in plain words);
-  - the options considered and how they were screened;
+  - the options considered and how they were screened, then the options examined in full but
+    not shortlisted;
   - the shortlist compared;
   - implementation impact per pick (see below);
   - risks;
@@ -103,7 +105,8 @@ For each shortlisted option, write these in prose, with a table where it compare
   - what is still open, and who must answer it.
 
   Nothing comes before it except a one-line header (`id | title | version | status | date | owner |
-  audience | classification`).
+  audience | classification`); in an export, that header becomes the title block and the table of
+  contents (`references/layout.md`). Write the page as the template there, not as paragraphs.
 - **The body stands on its own.** Detail goes into annexes and is never deleted: the full longlist,
   the must-have check with its sources, the matrices, the open-decision register, the sources and a
   change note.
@@ -126,6 +129,9 @@ For each shortlisted option, write these in prose, with a table where it compare
   lookups and comparisons. Diagrams suit components and flows: keep them as Mermaid or PlantUML
   source next to the rendered image. Every figure gets a caption that states its conclusion, and
   the text refers to it.
+- **Lay it out for scanning** (`references/layout.md`): each fact stated in full once, headings
+  instead of bold lead-ins, short table cells with captions, parallel options in one table, one
+  line per paragraph in the source.
 - **Rewrite; don't amend.** When an input changes, rewrite the affected sections whole. One line in
   the change note records the change.
 
@@ -133,3 +139,5 @@ For each shortlisted option, write these in prose, with a table where it compare
 Check the draft yourself first:
 - Read each section's first sentence on its own. Together, those sentences should tell the story.
 - Grep the body for IDs, TODO and sentences over 30 words, and fix every hit.
+- List every number and named gate in the body, with the sections it appears in. Anything stated
+  in full in more than one section gets one home and a reference elsewhere.

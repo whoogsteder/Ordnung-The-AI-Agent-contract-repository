@@ -21,6 +21,24 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   `ordnung-python`; no persona-specific skills. Scope confirmed by the operator 2026-12-13
   (`briefs/001-indie-dev-persona.md`).
 
+### Changed
+- **`advisory` persona** (1.0.0 → 1.1.0): layout rules from the project A field review
+  (`docs/field-tests/feedback.md`, 2026-12-22).
+  - `ord-adv-advisory` gains `references/layout.md`: front matter with a document-control table
+    and a table of contents, a first-page template, near misses placed right after the screen,
+    one home per fact, headings instead of bold lead-ins, short table cells with captions,
+    parallel options in one table, the figures a selection document carries, one line per
+    paragraph in the Markdown source, and what every export must deliver. The skill body points
+    at it from the outline step, the first-page rule and the page rules, and the self-check now
+    lists repeated numbers and gates.
+  - `ord-adv-review` gains a fifth check: layout on the rendered output (paragraphs whole, a
+    populated table of contents, the label in every footer, repeated table headers, a one-page
+    summary, annexes on a new page). It works from page images, or from layout text for a model
+    that can't read images. The body's page count comes from the rendered PDF.
+  - New eval case `ord-adv-advisory/evals/the-messy-draft`.
+  - Backward compatible: no checker, template or memory-file change. Installed projects pick it
+    up with a re-install.
+
 ### Fixed
 - **`tools/install`**: a persona with no `skills/` directory (indie-dev ships none) no longer
   crashes the install. Backward compatible — behaviour unchanged for personas with skills.

@@ -13,6 +13,13 @@ The section is the status: move the line, never copy it. IDs are never reused.
 
 ## LATER
 
+- [T-36] Eval iteration 3: redesign the-messy-draft's weak assertions — owner: agent — ref: REQ-06
+    T-35 finding: 4 of 9 discriminated, all the right way. G02 fails in both arms (the fixture's
+    DR-001 already carries --toc; no page-break convention to grade); G06/G07 pass in both. Fix
+    the fixture: dates ahead of the run clock, drop the unbacked SAML clause or grade it as a trap.
+    Check 5 (rendered layout) needs its own ord-adv-review case once the eval host has pandoc.
+    done: redesigned case re-run with G02, G06, G07 discriminating the right way or replaced.
+
 - [T-06] Port iac-web from v1 web.md — owner: agent
     When field project B starts its web scaffold.
 - [T-28] Eval iteration 3: redesign durable-fact-without-rule-words — owner: agent — ref: REQ-06
