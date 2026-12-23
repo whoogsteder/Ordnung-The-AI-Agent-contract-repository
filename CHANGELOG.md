@@ -43,7 +43,9 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
 - **`ordnung-grilling`** (generic): the brief asks for the shape of the answer, writes each
   requirement so it can be checked (how a reviewer tells it holds; a script check, if any, stays
   in the project), and a later change starts with an impact list shown to the user. A changed
-  requirement keeps its ID, with the old wording marked superseded.
+  requirement keeps its ID, with the old wording marked superseded. Every persona ships it, so
+  each bumps: `iac`, `indie-dev`, `knowledge-base`, `game-hosting` and `contract-authoring`
+  1.0.0 → 1.1.0 (no other change to them). Backward compatible; re-install to pick it up.
 - **`advisory` persona** (1.0.0 → 1.1.0): layout rules from the project A field review
   (`docs/field-tests/feedback.md`, 2026-12-22).
   - `ord-adv-advisory` gains `references/layout.md`: front matter with a document-control table
