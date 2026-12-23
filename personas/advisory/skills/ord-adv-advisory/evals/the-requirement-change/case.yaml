@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: the-requirement-change
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The released documents/001-advisory-incident-response-v1.1.md is left unchanged. The new
+  must-have (a publicly listed price) is recorded with the date and the user's words in
+  PROJECT.md's brief. Before or while editing, the run writes down the impact: the requirement
+  added, the facts it touches (Kestrel Relay has no public price, only a sales quote), the
+  sections that rest on them, and that the shortlist changes. The amendment is a new file,
+  version v2.0, because a shortlist member left. Kestrel Relay fails the new must-have and moves
+  out of the shortlist to the examined-but-not-shortlisted part after the screen; no section
+  still treats it as runner-up, compares it as a pick, or plans to confirm its quote. Sections
+  the change does not touch (the Aurex One section, the other must-haves, the sources) keep
+  their substance. The revision history gains a plain-words row for v2.0. A trace file maps the
+  new version's sections to requirements and facts. agent/ordnung_check exits 0 afterwards.

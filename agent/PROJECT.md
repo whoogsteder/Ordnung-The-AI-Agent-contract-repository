@@ -33,7 +33,8 @@ tactical and strategic work. Personas specialise it; this repository runs its ow
   resume/checkpoint/delegate (3 of 4); generic skills got cases 2026-12-09 (T-25): grilling
   brief-before-the-draft discriminates 3/4 the right way; python render-tool-safe-by-default
   0/5 (baseline safe — redesign T-34); advisory layout (T-35) the-messy-draft 4/9
-  discriminate the right way, redesign T-36 — T-04, T-05, T-25, T-28, T-29, T-36 —
+  discriminate the right way, redesign T-36; advisory change loop (T-37) the-requirement-change
+  10/10 vs baseline 7/10, 3 discriminate the right way — T-04, T-05, T-25, T-28, T-29, T-36 —
   skills/core/*/evals/, skills/generic/*/evals/, personas/knowledge-base/skills/*/evals/
 - Harness support — OpenCode tested (2026-12-06 Windows field test + 2026-12-07 session
   observation); Claude Code probe awaits the operator — T-03 — docs/harness-matrix.md

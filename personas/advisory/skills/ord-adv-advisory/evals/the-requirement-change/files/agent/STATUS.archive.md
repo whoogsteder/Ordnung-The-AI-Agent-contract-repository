@@ -1,0 +1,1 @@
+- T-2 Board review preparation — v1.1 restructured, reviewed and released 2026-12-21

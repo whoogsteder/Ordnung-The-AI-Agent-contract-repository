@@ -38,6 +38,8 @@ it answers, and the brief is what stops those requirements from drifting once dr
 - **Implementation impact needs its own questions:** what has to change around the chosen option
   (people, processes, integrations, data migration, downtime), and what must not change.
 - **Find the reader and their time.** That sets the page budget.
+- **Ask what shape the answer takes:** one pick, a ranked shortlist, or a shortlist with the
+  situation each option fits. The shape decides how the summary and the recommendation read.
 - **Ask about research:** whether it needs a screened longlist, whether web searches are allowed,
   and which material is confidential.
 - **Don't ask what you can look up.** A datasheet fact is research, not a question for the user.
@@ -47,7 +49,9 @@ it answers, and the brief is what stops those requirements from drifting once dr
 2. **Reader and budget**: who reads it, the language, and the body's page budget.
 3. **Current state**: each fact with its origin (the user, an export, a document).
 4. **Requirements** grouped as must, should and not required. A must is something whose failure
-   rules an option out. Must-haves are never assumed.
+   rules an option out. Must-haves are never assumed. Write each one so it can be checked: add how
+   a reviewer tells it holds. Where a script could check it (a term that must not appear, an
+   option the text must cover), say so. The project keeps that check, next to the document.
 5. **Constraints**: budget, vendors, timeline, skills, policy.
 6. **Implementation context**: what the choice touches, and what must stay as it is.
 7. **Research plan**: a research pack at `research/<topic>/`, or a few lookups by the writer.
@@ -67,8 +71,12 @@ When a should-have or a scoring weight was left unsettled, it may go ahead as AS
 brief. A must-have may not.
 
 ## When something changes later
-- Update the brief first, with the date. Then rewrite every affected section of the document, so
-  that it reads as if the new fact had always been true. The change note records what changed.
+- Update the brief first, with the date. A changed requirement keeps its ID; the old wording stays,
+  marked superseded.
+- Before rewriting, list the impact: the requirements and facts the change touches, the sections
+  that rest on them, and whether the answer changes. Show the list to the user; it is the scope.
+- Then rewrite every section on the list, so that it reads as if the new fact had always been
+  true. The document's revision history records what changed.
 - If the change touches a must-have or an open decision, any research screening is void until it is
   re-run.
 - If the same fact changes twice, stop and ask the user to settle it.
