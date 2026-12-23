@@ -41,6 +41,21 @@ generic on purpose: this repository is public. Field projects:
   `agent/estimates.md`, so that misjudged estimates leave a record that feeds the improvement
   process.
 
+## 2026-12-23: advisory persona, project A — keeping the advisory current
+- **Observed:** after the layout fix the operator found the document "way more readable", and
+  asked for less weight on one winning product and more on the shortlist as a whole. They want to
+  run the advisory like a code project: new requirements or scope changes go to an agent, which
+  amends the released document.
+- **Gap:** the persona wrote a first version well but had no change loop. Nothing listed the
+  impact of a change before the rewrite, nothing mapped requirements and facts to sections,
+  version numbers had no meaning, the reader got no revision history, nothing flagged stale
+  sources, and "make a recommendation" forced a single pick.
+- **Operator's ruling on tests:** mechanical checks of layout and budgets may ship. A test for one
+  product's function must never land verbatim in a skill; an agent may write such checks for a
+  given advisory, in that project.
+- **Action:** advisory 1.2.0 (T-37) — `references/change.md`, the document lint, the answer shape
+  in grilling and the selection profile.
+
 ## 2026-12-22: advisory persona, project A — the first selection document's layout
 - **Observed:** the operator was happy with the grilling, the research and the comparison, all
   carried in the annexes. The rest read as "a bit messy, unstructured". The review of the

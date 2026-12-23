@@ -22,6 +22,30 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
   (`briefs/001-indie-dev-persona.md`).
 
 ### Changed
+- **`advisory` persona** (1.1.0 → 1.2.0): keep a released advisory current as requirements
+  change, run like a code project (`docs/field-tests/feedback.md`, 2026-12-23).
+  - `ord-adv-advisory` gains `references/change.md`: a trace file per document (section →
+    requirements, facts, decisions), the change loop (record the change, list the impact and
+    show it before editing, amend whole sections, review the amendment), version meaning (major
+    when the answer changes: a pick, a shortlist member, the order or a branch; minor otherwise),
+    a plain-words revision history as the last annex and a redline offer for a major version, and
+    project-owned check files. The selection profile asks for the shape of the answer: one pick, a
+    ranked shortlist, or a shortlist with the situation each fits; the first-page template follows
+    that shape.
+  - `ord-adv-review` ships `scripts/doc_lint.py` (stdlib only): hard-wrapped paragraphs, the
+    header, IDs in the body, leftover markers, a passed valid-until date, the revision history,
+    the body word count, facts without a source, sources past an age limit, trace gaps, and the
+    project's own forbid/require checks from a TOML file. The skill runs it before the five
+    checks and suggests it in the gate (`[hook] run`). New section: reviewing an amendment.
+  - New eval case `ord-adv-advisory/evals/the-requirement-change`; `tests/test_doc_lint.py`.
+  - Backward compatible: no checker, template or memory-file change. Installed projects pick it
+    up with a re-install.
+- **`ordnung-grilling`** (generic): the brief asks for the shape of the answer, writes each
+  requirement so it can be checked (how a reviewer tells it holds; a script check, if any, stays
+  in the project), and a later change starts with an impact list shown to the user. A changed
+  requirement keeps its ID, with the old wording marked superseded. Every persona ships it, so
+  each bumps: `iac`, `indie-dev`, `knowledge-base`, `game-hosting` and `contract-authoring`
+  1.0.0 → 1.1.0 (no other change to them). Backward compatible; re-install to pick it up.
 - **`advisory` persona** (1.0.0 → 1.1.0): layout rules from the project A field review
   (`docs/field-tests/feedback.md`, 2026-12-22).
   - `ord-adv-advisory` gains `references/layout.md`: front matter with a document-control table

@@ -1,6 +1,6 @@
 ---
 name: ord-adv-advisory
-description: Outlining and drafting technical documents a busy reader decides from — advisory and product-selection documents with implementation impact and considerations, design and architecture documents, how-tos, change plans and memos. Covers the document-type profiles (questions, skeleton, page budget, checks), the first-page rule and template, layout (front matter and table of contents, section order, one home per fact, headings, scannable tables, figures), body versus annexes, fair comparisons and a verdict per branch, plain sentences, and keeping agent machinery out of the text. Use this whenever you outline, draft, restructure or rewrite a document, write up options or "potential picks", fix a draft that reads as messy or unstructured, or describe what a choice means for implementation, even when the user just says "write it up".
+description: Outlining and drafting technical documents a busy reader decides from — advisory and product-selection documents with implementation impact and considerations, design and architecture documents, how-tos, change plans and memos. Covers the document-type profiles (questions, skeleton, page budget, checks), the first-page rule and template, layout (front matter and table of contents, section order, one home per fact, headings, scannable tables, figures), body versus annexes, fair comparisons and a verdict per branch, plain sentences, and keeping agent machinery out of the text. Use this whenever you outline, draft, restructure or rewrite a document, write up options or "potential picks", fix a draft that reads as messy or unstructured, describe what a choice means for implementation, or amend an existing or released document because a requirement, fact or scope changed (impact list, trace file, version number, revision history), even when the user just says "write it up" or "update the advisory".
 ---
 
 # Writing the document
@@ -14,12 +14,14 @@ failed, however complete it is.
 3. **Outline.** Use the type's skeleton below, with one line per section saying what it will say,
    plus the page budget. Read `references/layout.md` first: it sets the front matter, the
    first-page template and the order of sections. Show it to the user; a short yes is enough.
+   Write the trace file with it (`references/change.md`).
 4. Draft, in `documents/NNN-<type>-<topic>-v<major.minor>.md`.
 5. Review (`ord-adv-review`), then hand over with the review block.
 
 Record each step in the HANDOFF. When a document moves through `brief`, `outline`, `draft`,
 `in-review`, `released` or `superseded`, update its line in the PROJECT.md track. Once a document
-is released it is never edited: a correction is a new version.
+is released it is never edited: any change is a new version, made with the loop in
+`references/change.md` (impact list, amendment, review of the amendment, version number).
 
 ## Document types
 Each profile gives what to ask about (feed this to `ordnung-grilling`), the body's skeleton, the page
@@ -28,9 +30,10 @@ budget and the checks.
 **Advisory with picks and implementation impact.** This is the selection document, extended with
 what each choice sets in motion.
 - **Ask about:** the current state and how it is known; what must and must not change; growth;
-  vendor and supplier limits; the operating model and skills; budget and timeline; who decides.
+  vendor and supplier limits; the operating model and skills; budget and timeline; who decides;
+  the shape of the answer (one pick, a ranked shortlist, or a shortlist with the situation each fits).
 - **Body:**
-  - summary and recommendation;
+  - summary and the answer, in the agreed shape;
   - why now;
   - what the solution must do (the must-haves, in plain words);
   - the options considered and how they were screened, then the options examined in full but
@@ -93,8 +96,10 @@ For each shortlisted option, write these in prose, with a table where it compare
   the user before scoring.
 - Compare like for like: the same edition, deployment model and price basis. Note any difference.
 - Describe every option at the same depth, and from the same kind of source.
-- **Make a recommendation.** If an open decision changes it, give the recommendation per branch.
-  Name what would change it. A matrix with no narrative is not a verdict.
+- **Give the answer in the shape the brief agreed.** One pick: the pick and its runners-up. A
+  ranked shortlist: the order and what separates each step. A shortlist with fit per situation:
+  each option with the situation it suits and what tips the choice. If an open decision changes
+  the answer, give it per branch. Name what would change it. A matrix is not a verdict.
 - State the date the comparison is valid to: "valid as of <date>".
 
 ## The page
@@ -108,8 +113,8 @@ For each shortlisted option, write these in prose, with a table where it compare
   audience | classification`); in an export, that header becomes the title block and the table of
   contents (`references/layout.md`). Write the page as the template there, not as paragraphs.
 - **The body stands on its own.** Detail goes into annexes and is never deleted: the full longlist,
-  the must-have check with its sources, the matrices, the open-decision register, the sources and a
-  change note.
+  the must-have check with its sources, the matrices, the open-decision register, the sources and,
+  last, the revision history.
 - **Stay within the page budget.** Report with every draft, for example: "Body: 7 pages (budget
   8). Annexes: 4."
 - **Sentences:**
@@ -132,8 +137,8 @@ For each shortlisted option, write these in prose, with a table where it compare
 - **Lay it out for scanning** (`references/layout.md`): each fact stated in full once, headings
   instead of bold lead-ins, short table cells with captions, parallel options in one table, one
   line per paragraph in the source.
-- **Rewrite; don't amend.** When an input changes, rewrite the affected sections whole. One line in
-  the change note records the change.
+- **Rewrite; don't patch.** When an input changes, list the impact first, then rewrite each
+  affected section whole (`references/change.md`). The revision history records the change.
 
 ## Before you hand it to review
 Check the draft yourself first:

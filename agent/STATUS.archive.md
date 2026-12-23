@@ -186,3 +186,7 @@ Outcome:
 - Final HANDOFF: task T-35, status DONE. Evidence: pytest 59 passed; ordnung_check ok; grading.json in
   advisory-evals-workspace/iteration-2/the-messy-draft (2026-12-22T12:39).
 - Open: branch feat_advisory-layout not pushed; push and PR wait on the operator's go. Redesign parked as T-36.
+
+## 2026-12-23 — T-37 Advisory 1.2.0
+- [x] change.md, skill edits, grilling; doc_lint + 76 tests (pytest 135 passed)
+- [x] the-requirement-change: run 1 8/10 exposed impact list overwritten in STATUS; fixed; run 2 10/10; baseline 7/10

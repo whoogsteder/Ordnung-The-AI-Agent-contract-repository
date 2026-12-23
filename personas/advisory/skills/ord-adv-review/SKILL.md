@@ -1,12 +1,23 @@
 ---
 name: ord-adv-review
-description: Review, release and export for advisory and design documents — the five checks before any draft is handed over (fact check against sources, cold reader check, style scan, integrity, layout of the rendered pages), using an independent reviewer worker, the review block reported with the draft, classification labels and the content scan at release, choosing and round-tripping the output format (Markdown source, docx, PDF via pandoc). Use this before handing any draft or research pack to the user, when an export looks messy or has no table of contents, before writing that a document or fact is checked, when exporting, and when releasing or sending a document out.
+description: Review, release and export for advisory and design documents — the five checks before any draft is handed over (fact check against sources, cold reader check, style scan, integrity, layout of the rendered pages), the document lint (hard wraps, IDs in the body, a passed valid-until, unsourced or stale facts, trace gaps, the project's own checks), reviewing an amendment to a released document, using an independent reviewer worker, the review block reported with the draft, classification labels and the content scan at release, choosing and round-tripping the output format (Markdown source, docx, PDF via pandoc). Use this before handing any draft or research pack to the user, when an export looks messy or has no table of contents, before writing that a document or fact is checked, when a document is amended to a new version, when exporting, and when releasing or sending a document out.
 ---
 
 # Review, release and export
 
 The author reads what they meant to write, not what is on the page. So a separate reviewer does
 the fact check and the reader check whenever the harness can run a worker.
+
+## The document lint, first
+Run `scripts/doc_lint.py` from this skill's folder on the Markdown source:
+`python3 <skill>/scripts/doc_lint.py <document> --pack <pack> --trace <trace> --project agent/PROJECT.md --checks <checks.toml>`
+Leave out the options whose file the project doesn't have. The lint covers the mechanical part
+of checks 3 and 4: hard-wrapped paragraphs, IDs in the body, leftover markers, a passed
+valid-until date, facts without a source, sources past their age limit, trace gaps and the
+project's own checks. Its docstring lists every check. Fix every FAIL. It replaces none of the
+five checks: a clean lint says nothing about whether the text is true or reads well. Put the
+command in the gate (`agent/ordnung.toml`, `[hook] run`), so a commit that breaks the document
+stops.
 
 ## The five checks, before every draft goes to the user
 1. **Fact check.** Re-open the source of every load-bearing fact and confirm that the document
@@ -40,6 +51,18 @@ Use `ordnung-delegate`. Give the reviewer:
 
 Integrate what it finds and fix the draft. Re-run any check whose result changed.
 
+## Reviewing an amendment
+A change to a released document gets its own review (`ord-adv-advisory`, `references/change.md`):
+- Check 1 covers every fact in a changed line and every fact in a section on the impact list.
+- Checks 2 to 5 cover the whole document. A change in one section can contradict another.
+- Every section on the impact list changed, and no section off it did. Explain any exception, or
+  fix the list.
+- The version number follows the rule: major when the answer changed. The revision history has a
+  row for this version, and the trace file matches the new text.
+
+Add a line to the review block, for example: `amendment: impact list 5 sections, 5 changed, 0
+off-list; v1.2 → v2.0 (shortlist changed)`.
+
 ## The review block
 Report it with the draft, and put the same line in the HANDOFF `evidence:` field. For example:
 
@@ -68,6 +91,8 @@ The label goes in the header line and on page one.
 
 **At release:**
 - Check the label is present everywhere, including the export footers.
+- Re-open every source the lint reports as past its age limit, or tell the user which facts are
+  stale.
 - Run the content scan for the tier:
   - for every tier: no credentials, keys or personal ID numbers;
   - for `Public`: also no client names, internal hostnames, contract amounts, NDA material or

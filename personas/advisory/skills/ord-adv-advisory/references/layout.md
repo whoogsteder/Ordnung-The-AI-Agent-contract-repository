@@ -8,7 +8,8 @@ The rules below fix the failures seen in the field.
 ## Front matter
 In the Markdown source, the one-line header comes first. In every export, it becomes:
 1. the title;
-2. a document-control table with the header's eight fields, plus "valid until" for a selection;
+2. a document-control table with the header's eight fields, plus "valid until" for a selection
+   and the latest revision-history row;
 3. a table of contents down to heading level 2, annexes included;
 4. the first page, starting on a new page.
 
@@ -18,7 +19,9 @@ The first-page rule still holds: nothing comes before the summary except this fr
 A summary written as paragraphs hides the recommendation in the second paragraph and the reasons
 inside sentences. Use these blocks, in this order:
 - **Decision.** One sentence.
-- **Recommendation.** The pick in bold, then the runners-up in one line.
+- **Recommendation**, in the shape the brief agreed. One pick: the pick in bold, then the
+  runners-up in one line. A ranked shortlist: the options in order, one line each. A shortlist
+  with fit per situation: one line per option, "<option> — when <situation>".
 - **Why.** Two or three bullets, at most 25 words each.
 - **Still open.** A table: question | who decides | does it change the recommendation?
 - **Assumptions.** Bullets, each ending "if wrong: ...".
