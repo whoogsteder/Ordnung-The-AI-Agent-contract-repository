@@ -135,3 +135,4 @@ asks; scripts may grep it for IDs.
   REPO-MAP, PROJECT track updated. Not yet committed.
 - 2026-12-22 · [T-35] Advisory persona: layout rules and a rendered-layout check: advisory 1.1.0 (references/layout.md, review check 5, case the-messy-draft); eval iteration 2: with_skill 8/9, baseline 4/9, 4 assertions discriminate the right way; branch feat_advisory-layout
 - 2026-12-23 · [T-37] Advisory 1.2.0 — change loop, trace file, version meaning, answer shape, doc_lint; the-requirement-change with_skill 10/10 (run 2), baseline 7/10
+- 2026-12-23 · [T-38] doc_lint: accept extra header fields and written-out dates (D1, D6, D7); advisory 1.2.1; pytest 146 passed; field document lints clean; branch fix_doc-lint-header-dates

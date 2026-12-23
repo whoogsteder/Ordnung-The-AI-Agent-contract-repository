@@ -64,6 +64,13 @@ contract set is an annotated tag `contracts-vX.Y.Z` on `main`; release candidate
     up with a re-install.
 
 ### Fixed
+- **`advisory` persona** (1.2.0 → 1.2.1): `ord-adv-review`'s `doc_lint.py` no longer flags a
+  legitimate header and date style found in the first field run (`docs/field-tests/feedback.md`,
+  2026-12-23). D1 accepts a header with fields after the eighth (a project's "valid until", say),
+  so a long header is no longer read as a body sentence by D6. D7 reads dates written out in
+  English (`28 February 2027`, `28 Feb 2027`, `February 28, 2027`) as well as YYYY-MM-DD, and takes
+  the first date after the words "valid until", so a later "compared on" date no longer counts as
+  the end date. Eleven new tests.
 - **`tools/install`**: a persona with no `skills/` directory (indie-dev ships none) no longer
   crashes the install. Backward compatible — behaviour unchanged for personas with skills.
 

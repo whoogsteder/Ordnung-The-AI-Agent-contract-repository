@@ -3,16 +3,17 @@
 ## HANDOFF
 task: none
 status: DONE
-next_action: PR open for feat_advisory-change-loop; wait for the operator's review.
+next_action: PR open for fix_doc-lint-header-dates (advisory 1.2.1); wait for the operator's review.
 skills: [ordnung-checkpoint, ordnung-board, ord-ca-release]
 constraints:
   - Push and PR only on the operator's yes (kernel rule 7)
 files: none
-evidence: T-37 closed; pytest 135 passed; ordnung_check ok; the-requirement-change with_skill 10/10 (run 2), baseline 7/10 (2026-12-23T13:26)
-last_update: 2026-12-23T13:41
+evidence: T-38 closed; pytest 146 passed; ordnung_check ok; doc_lint on the field document 0 fail, 0 warn (2026-12-23T15:50)
+last_update: 2026-12-23T15:50
 
 ## Plan
 - [x] all done — see agent/STATUS.archive.md
 
 ## Notes for the next action
-T-37 is committed on feat_advisory-change-loop, not pushed. Open question for the operator: the
+T-38 fixes the lint false positives from the first field run (a ninth header field, written-out
+dates). Committed on fix_doc-lint-header-dates.

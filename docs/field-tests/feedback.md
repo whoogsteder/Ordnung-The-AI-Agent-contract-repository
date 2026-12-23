@@ -55,6 +55,12 @@ generic on purpose: this repository is public. Field projects:
   given advisory, in that project.
 - **Action:** advisory 1.2.0 (T-37) — `references/change.md`, the document lint, the answer shape
   in grilling and the selection profile.
+- **First lint run on the field document (after install):** two false positives against a
+  legitimate project style. The header carried a ninth field (the valid-until date), which D1
+  rejected and D6 then read as a 31-word sentence; the valid-until date was written out
+  ("28 February 2027"), which D7 could not read, and the line also named the comparison date.
+  Fixed in advisory 1.2.1 (T-38): extra header fields allowed, English written dates read, and
+  the first date after "valid until" taken as the end date. The field document then lints clean.
 
 ## 2026-12-22: advisory persona, project A — the first selection document's layout
 - **Observed:** the operator was happy with the grilling, the research and the comparison, all
