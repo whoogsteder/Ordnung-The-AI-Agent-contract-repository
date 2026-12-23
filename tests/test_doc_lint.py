@@ -151,6 +151,8 @@ def test_clean_run_exits_zero_and_prints_summary_last(tmp_path, capsys):
 @pytest.mark.parametrize("header", [
     "001 | A title | v1.1 | draft | 2026-12-01 | team | board | Internal",
     "| 001 | A title | 2.0 | draft | 2026-12-01 | team | board | Internal |",
+    # a project may add fields after the eighth, such as a valid-until date
+    "001 | A title | v1.1 | draft | 1 December 2026 | team | board | Internal | 30 June 2027",
 ])
 def test_header_with_eight_fields_and_version_passes(tmp_path, header):
     doc = CLEAN_DOC.replace(CLEAN_DOC.splitlines()[0], header)
@@ -161,6 +163,7 @@ def test_header_with_eight_fields_and_version_passes(tmp_path, header):
     "001 | A title | v1.1 | draft | 2026-12-01 | team | board",           # seven fields
     "001 | A title | draft | draft | 2026-12-01 | team | board | Internal",  # no version
     "001 | A title | v1.1 | draft | | team | board | Internal",             # empty field
+    "001 | A title | v1.1 | draft | 2026-12-01 | team | board | Internal | | x",  # empty extra
     "Choosing a ticket relay",                                              # no header at all
 ])
 def test_bad_header_fails(tmp_path, header):
@@ -267,6 +270,43 @@ def test_valid_until_heading_reads_the_end_date_below(tmp_path):
     doc = CLEAN_DOC.replace("Valid until 2027-06-30.", heading)
     assert "D7" not in codes(run(tmp_path, doc, today=date(2026, 12, 23)))
     assert "D7" in codes(run(tmp_path, doc, today=date(2027, 7, 1)))
+
+
+def test_long_header_is_not_read_as_a_sentence(tmp_path):
+    header = ("001 | A title with quite a few words in it to make the line long | v1.1 | draft | "
+              "1 December 2026 | the platform engineering team | the board and the leads | "
+              "Internal, contains client names | 30 June 2027 (comparison as of 1 December)")
+    found = run(tmp_path, CLEAN_DOC.replace(CLEAN_DOC.splitlines()[0], header))
+    assert "D1" not in codes(found)
+    assert "D6" not in codes(found, "WARN")
+
+
+@pytest.mark.parametrize("written", [
+    "30 June 2027", "30 Jun 2027", "June 30, 2027", "30 june 2027", "Sept 30, 2027",
+])
+def test_valid_until_accepts_written_dates(tmp_path, written):
+    doc = CLEAN_DOC.replace("Valid until 2027-06-30.", f"**Valid until** {written}.")
+    assert "D7" not in codes(run(tmp_path, doc, today=date(2026, 12, 23)))
+    assert "D7" in codes(run(tmp_path, doc, today=date(2027, 12, 1)), "FAIL")
+
+
+def test_valid_until_takes_the_first_date_after_the_words(tmp_path):
+    line = "**Valid until** 28 February 2027, for a comparison made on 26 November 2026."
+    doc = CLEAN_DOC.replace("Valid until 2027-06-30.", line)
+    assert "D7" not in codes(run(tmp_path, doc, today=date(2026, 12, 23)))
+    assert "D7" in codes(run(tmp_path, doc, today=date(2027, 3, 1)), "FAIL")
+
+
+def test_valid_until_ignores_a_date_before_the_words(tmp_path):
+    line = "Compared on 2026-01-04; valid until 2027-06-30."
+    doc = CLEAN_DOC.replace("Valid until 2027-06-30.", line)
+    assert "D7" not in codes(run(tmp_path, doc, today=date(2026, 12, 23)))
+
+
+def test_valid_until_impossible_written_date_fails(tmp_path):
+    doc = CLEAN_DOC.replace("Valid until 2027-06-30.", "Valid until 31 February 2027.")
+    found = run(tmp_path, doc)
+    assert any("invalid date" in f.message for f in found if f.code == "D7")
 
 
 # ---- D8 revision history -------------------------------------------------------------------------

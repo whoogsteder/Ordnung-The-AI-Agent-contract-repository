@@ -18,8 +18,9 @@ Fenced code blocks (``` or ~~~) and HTML comments are never read as prose.
 
 Document checks (always run):
   D1 FAIL  The first non-blank line is the header `id | title | version | status | date | owner |
-           audience | classification`: eight pipe-separated, non-empty fields, the version like
-           `v1.2` or `1.2`. If the header sits lower down, the FAIL names its line and the rest
+           audience | classification`: at least eight pipe-separated, non-empty fields, the
+           version like `v1.2` or `1.2`. A project may add fields after the eighth (a "valid
+           until" date, say). If the header sits lower down, the FAIL names its line and the rest
            of the checks use it.
   D3 FAIL  A hard-wrapped paragraph: a prose line that continues the prose, list item or quote on
            the line above. One finding per paragraph, at its first continuation line. Lines
@@ -28,8 +29,11 @@ Document checks (always run):
            Annexes may cite them.
   D5 FAIL  A TODO, TBD, FIXME or XXX marker (upper case, whole word) anywhere in the file.
   D6 WARN  A sentence of more than 30 words in body prose (headings, tables and code skipped).
-  D7 FAIL  The "valid until" date (the last YYYY-MM-DD on the "valid until" line, or on the
-           next non-blank line when "valid until" is a heading) is before today (--today). WARN when no "valid until" line exists or it carries no date.
+  D7 FAIL  The "valid until" date (the first date after the words "valid until" on that line;
+           when "valid until" is a heading without a date, the last date on the next non-blank
+           line) is before today (--today). A date is
+           YYYY-MM-DD or written out in English: `28 February 2027`, `28 Feb 2027` or
+           `February 28, 2027`. WARN when no "valid until" line exists or it carries no date.
   D8 WARN  No heading containing "revision history" or "change note"; or the header's version
            does not appear in that section.
   D9 INFO  The body word count; FAIL when `max_body_words` is set and exceeded.
@@ -87,6 +91,16 @@ DEFAULT_ANNEX = re.compile(r"^#{1,2}\s+(Annex|Appendix)\b", re.IGNORECASE)
 INTERNAL_ID_RE = re.compile(r"\b(?:REQ|F|S|T|DR|ADR|Q)-\d{2,}\b")
 MARKER_RE = re.compile(r"\b(?:TODO|TBD|FIXME|XXX)\b")
 DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+MONTHS = {name: n for n, names in enumerate(
+    (("january", "jan"), ("february", "feb"), ("march", "mar"), ("april", "apr"), ("may",),
+     ("june", "jun"), ("july", "jul"), ("august", "aug"), ("september", "sep", "sept"),
+     ("october", "oct"), ("november", "nov"), ("december", "dec")), start=1) for name in names}
+_MONTH = "|".join(sorted(MONTHS, key=len, reverse=True))
+ANY_DATE_RE = re.compile(
+    r"\b(?:(?P<iso>\d{4}-\d{2}-\d{2})"
+    rf"|(?P<d1>\d{{1,2}})\s+(?P<m1>{_MONTH})\.?,?\s+(?P<y1>\d{{4}})"
+    rf"|(?P<m2>{_MONTH})\.?\s+(?P<d2>\d{{1,2}}),?\s+(?P<y2>\d{{4}}))\b",
+    re.IGNORECASE)
 SOURCE_ID_RE = re.compile(r"\bS-\d+\b")
 FACT_ID_RE = re.compile(r"\bF-\d+\b")
 REQ_ID_RE = re.compile(r"\bREQ-\d+\b")
@@ -249,7 +263,7 @@ def header_fields(line: str) -> list[str] | None:
 
 
 def find_header(lines: Sequence[str], kinds: Sequence[str]) -> int | None:
-    """Return the index of the first eight-field header line near the top, if any."""
+    """Return the index of the first header line (eight or more fields) near the top, if any."""
     for i, line in enumerate(lines[:HEADER_SEARCH_LINES]):
         if kinds[i] in ("code", "fence", "comment"):
             continue
@@ -259,7 +273,7 @@ def find_header(lines: Sequence[str], kinds: Sequence[str]) -> int | None:
         if kinds[i] == "heading" and i and lines[i].lstrip().startswith("##"):
             return None
         fields = header_fields(line)
-        if fields is not None and len(fields) == len(HEADER_FIELDS):
+        if fields is not None and len(fields) >= len(HEADER_FIELDS):
             return i
     return None
 
@@ -286,7 +300,7 @@ def load_document(path: Path, config: Config, report: Report) -> Document:
 
 # ---- document checks ----------------------------------------------------------------------------
 def check_header(doc: Document, first: int | None, idx: int | None, report: Report) -> None:
-    """D1: the first non-blank line is the eight-field header with a version number."""
+    """D1: the first non-blank line is the header (eight or more fields) with a version number."""
     expected = " | ".join(HEADER_FIELDS)
     if idx is None:
         report.add("FAIL", "D1", doc.path, (first or 0) + 1 if first is not None else 0,
@@ -297,7 +311,9 @@ def check_header(doc: Document, first: int | None, idx: int | None, report: Repo
                    f"header found here, but it must be the first non-blank line (line "
                    f"{(first or 0) + 1})")
     fields = header_fields(doc.lines[idx]) or []
-    for name, value in zip(HEADER_FIELDS, fields, strict=True):
+    names = list(HEADER_FIELDS) + [f"field {n}" for n in range(len(HEADER_FIELDS) + 1,
+                                                                 len(fields) + 1)]
+    for name, value in zip(names, fields, strict=True):
         if not value:
             report.add("FAIL", "D1", doc.path, idx + 1, f"header field `{name}` is empty")
     version = fields[HEADER_FIELDS.index("version")]
@@ -378,6 +394,17 @@ def check_sentences(doc: Document, report: Report) -> None:
                            f"\"{preview} ...\"")
 
 
+def parse_date(match: re.Match[str]) -> date:
+    """Turn an ANY_DATE_RE match into a date; ValueError when no such day exists."""
+    if match.group("iso"):
+        return date.fromisoformat(match.group("iso"))
+    if match.group("m1"):
+        day, month, year = match.group("d1"), match.group("m1"), match.group("y1")
+    else:
+        day, month, year = match.group("d2"), match.group("m2"), match.group("y2")
+    return date(int(year), MONTHS[month.lower().rstrip(".")], int(day))
+
+
 def check_valid_until(doc: Document, today: date, report: Report) -> None:
     """D7: the "valid until" date exists and is not in the past."""
     seen = False
@@ -386,20 +413,21 @@ def check_valid_until(doc: Document, today: date, report: Report) -> None:
         if position < 0 or doc.kinds[i] in ("code", "comment"):
             continue
         seen = True
-        target = line
-        if doc.kinds[i] == "heading" and not DATE_RE.search(line):
-            # "### Valid until" as a heading: the date sits on the next non-blank line.
-            following = (s for s in doc.lines[i + 1:] if s.strip())
-            target = next(following, "")
-        dates = list(DATE_RE.finditer(target))
-        # "Valid as of <date>, to <date>": the last date on the line is the end date.
-        match = dates[-1] if dates else None
+        after = line[position + len(VALID_UNTIL):]
+        dates = list(ANY_DATE_RE.finditer(after))
+        # "Valid until <date>, for a comparison made on <date>": the first date is the end date.
+        match = dates[0] if dates else None
+        if match is None and doc.kinds[i] == "heading":
+            # "### Valid until" as a heading: the date sits on the next non-blank line, and in
+            # "Valid as of <date>, to <date>" the last date is the end date.
+            following = next((s for s in doc.lines[i + 1:] if s.strip()), "")
+            dates = list(ANY_DATE_RE.finditer(following))
+            match = dates[-1] if dates else None
         if match is None:
-            report.add("WARN", "D7", doc.path, i + 1,
-                       "\"valid until\" line carries no YYYY-MM-DD date")
+            report.add("WARN", "D7", doc.path, i + 1, "\"valid until\" line carries no date")
             continue
         try:
-            until = date.fromisoformat(match.group(0))
+            until = parse_date(match)
         except ValueError:
             report.add("FAIL", "D7", doc.path, i + 1, f"invalid date `{match.group(0)}`")
             continue
